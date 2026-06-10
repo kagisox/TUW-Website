@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Brand" name="Website — Gatherings" subtitle="Filterable events, formats, host-a-circle" viewport="1300x900" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gatherings — The Unfinished Work</title>
+<meta name="description" content="Small, structured meetings where neighbors learn one part of the representation system together. Find a gathering near you, or host your own.">
+<link rel="icon" href="../assets/logo/favicon.svg">
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="../foundations.css">
+<link rel="stylesheet" href="site.css">
+<style>
+  .filters { display:flex; gap:10px; flex-wrap:wrap; }
+  .filter { font-family:var(--font-sans); font-weight:700; font-size:13px; letter-spacing:0.04em;
+    padding:9px 16px; border-radius: var(--radius-pill); border:1.5px solid var(--stone-300);
+    background:transparent; color:var(--ink-soft); cursor:pointer; transition: all var(--dur-fast); }
+  .filter:hover { border-color:var(--navy-700); color:var(--ink); }
+  .filter.is-on { background:var(--navy-900); border-color:var(--navy-900); color:var(--cream); }
+  .event { display:grid; grid-template-columns:84px 1fr auto; gap:22px; align-items:center;
+    background:var(--bg-elevated); border:1px solid var(--border); border-radius: var(--radius-md);
+    padding:20px 22px; transition: box-shadow var(--dur-base), border-color var(--dur-base); }
+  .event:hover { box-shadow: var(--shadow-md); border-color:var(--stone-300); }
+  .event__date { text-align:center; background:var(--navy-900); color:var(--cream); border-radius: var(--radius-sm); padding:12px 0; }
+  .event__date .m { font-family:var(--font-sans); font-weight:800; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:var(--steel-300); }
+  .event__date .d { font-family:var(--font-display); font-weight:800; font-size:30px; line-height:1; color:var(--cream); }
+  .event__meta { font-family:var(--font-serif); color:var(--ink-soft); font-size:15px; margin-top:4px; display:flex; gap:14px; flex-wrap:wrap; }
+  .event__meta span { display:inline-flex; align-items:center; gap:6px; }
+  @media (max-width:680px){ .event{ grid-template-columns:64px 1fr; } .event__cta{ grid-column:2; justify-self:start; } }
+</style>
+</head>
+<body data-page="gatherings">
+
+<div id="site-nav"></div>
+
+<section class="phero">
+  <div class="phero__photo photo photo--duo"><img src="../assets/photos/gathering-table.jpg" alt=""></div>
+  <div class="phero__inner">
+    <span class="eyebrow eyebrow--light">Democracy is a team sport</span>
+    <h1 class="h-xl on-dark" style="margin:18px 0 0;">Gatherings</h1>
+    <p class="lede" style="color:var(--sand); margin-top:20px;">Two hours. A dozen neighbors. One part of the
+      machine. A gathering is where knowledge becomes trust — and strangers become a community that can act.</p>
+    <div class="btn-row" style="margin-top:28px;">
+      <a class="btn btn--stamp btn--lg" href="#upcoming">See what's coming up</a>
+      <a class="btn btn--outline btn--lg" href="#host" style="color:var(--cream);border-color:var(--steel-400);">Host a circle</a>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section">
+  <div class="wrap">
+    <div class="reveal" style="max-width:680px;">
+      <span class="eyebrow">What actually happens</span>
+      <h2 class="h-lg" style="margin:14px 0 0;">No experience. No party line. Just citizens.</h2>
+    </div>
+    <div class="grid grid-4 reveal" style="margin-top:42px;">
+      <div class="tile"><div class="tile__icon" data-icon="users-three" data-size="34"></div><h3 class="h-md" style="font-size:18px;">1 · Show up</h3><p>Come as you are — curious is the only prerequisite.</p></div>
+      <div class="tile"><div class="tile__icon" data-icon="book-open" data-size="34"></div><h3 class="h-md" style="font-size:18px;">2 · Learn one part</h3><p>A host walks the room through a single piece of the machine.</p></div>
+      <div class="tile"><div class="tile__icon" data-icon="chats-circle" data-size="34"></div><h3 class="h-md" style="font-size:18px;">3 · Talk it through</h3><p>Small-group discussion — your questions, your district, your story.</p></div>
+      <div class="tile"><div class="tile__icon" data-icon="hand-heart" data-size="34"></div><h3 class="h-md" style="font-size:18px;">4 · Leave with one thing</h3><p>Everyone goes home with a single, concrete next step.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- UPCOMING -->
+<section class="section" id="upcoming" style="background:var(--bg-subtle); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+  <div class="wrap">
+    <div class="reveal" style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:18px; margin-bottom:30px;">
+      <div>
+        <span class="eyebrow">Upcoming</span>
+        <h2 class="h-lg" style="margin:14px 0 0;">Find your room.</h2>
+      </div>
+      <div class="filters" id="filters">
+        <button class="filter is-on" data-f="all">All</button>
+        <button class="filter" data-f="person">In person</button>
+        <button class="filter" data-f="online">Online</button>
+        <button class="filter" data-f="host">Host training</button>
+      </div>
+    </div>
+    <div class="reveal" id="eventlist" style="display:flex; flex-direction:column; gap:14px;">
+
+      <div class="event" data-type="person">
+        <div class="event__date"><div class="m">Jun</div><div class="d">12</div></div>
+        <div><div class="h-md" style="font-size:19px; margin:0;">How a primary really works</div>
+          <div class="event__meta"><span><span data-icon="map-pin" data-size="15"></span>Columbus, OH · Whetstone Library</span><span><span data-icon="clock" data-size="15"></span>6:30pm</span><span class="tag">In person</span></div></div>
+        <a class="btn btn--sm event__cta" href="#" onclick="return false">RSVP</a>
+      </div>
+
+      <div class="event" data-type="online">
+        <div class="event__date"><div class="m">Jun</div><div class="d">18</div></div>
+        <div><div class="h-md" style="font-size:19px; margin:0;">Maps &amp; power: redistricting 101</div>
+          <div class="event__meta"><span><span data-icon="compass" data-size="15"></span>Online · Open to all</span><span><span data-icon="clock" data-size="15"></span>8:00pm ET</span><span class="tag tag--steel">Online</span></div></div>
+        <a class="btn btn--sm event__cta" href="#" onclick="return false">RSVP</a>
+      </div>
+
+      <div class="event" data-type="host">
+        <div class="event__date"><div class="m">Jun</div><div class="d">25</div></div>
+        <div><div class="h-md" style="font-size:19px; margin:0;">Host training: start a circle</div>
+          <div class="event__meta"><span><span data-icon="graduation-cap" data-size="15"></span>Online · For new hosts</span><span><span data-icon="clock" data-size="15"></span>7:00pm ET</span><span class="tag tag--red">Host training</span></div></div>
+        <a class="btn btn--sm event__cta" href="#" onclick="return false">Register</a>
+      </div>
+
+      <div class="event" data-type="person">
+        <div class="event__date"><div class="m">Jul</div><div class="d">09</div></div>
+        <div><div class="h-md" style="font-size:19px; margin:0;">Money &amp; the megaphone</div>
+          <div class="event__meta"><span><span data-icon="map-pin" data-size="15"></span>Madison, WI · Central Library</span><span><span data-icon="clock" data-size="15"></span>6:00pm</span><span class="tag">In person</span></div></div>
+        <a class="btn btn--sm event__cta" href="#" onclick="return false">RSVP</a>
+      </div>
+
+      <div class="event" data-type="online">
+        <div class="event__date"><div class="m">Jul</div><div class="d">16</div></div>
+        <div><div class="h-md" style="font-size:19px; margin:0;">Better ballots: RCV &amp; approval voting</div>
+          <div class="event__meta"><span><span data-icon="compass" data-size="15"></span>Online · Open to all</span><span><span data-icon="clock" data-size="15"></span>8:00pm ET</span><span class="tag tag--steel">Online</span></div></div>
+        <a class="btn btn--sm event__cta" href="#" onclick="return false">RSVP</a>
+      </div>
+
+      <div class="event" data-type="person">
+        <div class="event__date"><div class="m">Jul</div><div class="d">22</div></div>
+        <div><div class="h-md" style="font-size:19px; margin:0;">The 21% problem, in your county</div>
+          <div class="event__meta"><span><span data-icon="map-pin" data-size="15"></span>Phoenix, AZ · Burton Barr Library</span><span><span data-icon="clock" data-size="15"></span>6:30pm</span><span class="tag">In person</span></div></div>
+        <a class="btn btn--sm event__cta" href="#" onclick="return false">RSVP</a>
+      </div>
+
+    </div>
+    <p class="reveal" style="font-family:var(--font-serif); font-style:italic; color:var(--ink-faint); margin-top:24px;">Don't see your city? <a href="#host">Host the first one.</a></p>
+  </div>
+</section>
+
+<!-- FORMATS -->
+<section class="section">
+  <div class="wrap">
+    <div class="reveal" style="max-width:680px; margin-bottom:38px;">
+      <span class="eyebrow">Choose your format</span>
+      <h2 class="h-lg" style="margin:14px 0 0;">Four ways to gather.</h2>
+    </div>
+    <div class="grid grid-2 reveal">
+      <div class="card card--document"><h3 class="h-md">The living-room circle</h3><p style="font-family:var(--font-serif);color:var(--ink-soft);font-size:16.5px;line-height:1.5;margin:8px 0 0;">6–12 people, someone's home, one part of the machine. The original unit of the movement.</p></div>
+      <div class="card card--document"><h3 class="h-md">The library teach-in</h3><p style="font-family:var(--font-serif);color:var(--ink-soft);font-size:16.5px;line-height:1.5;margin:8px 0 0;">A public room, 20–60 neighbors, a short talk and structured small groups.</p></div>
+      <div class="card card--document"><h3 class="h-md">The online primer</h3><p style="font-family:var(--font-serif);color:var(--ink-soft);font-size:16.5px;line-height:1.5;margin:8px 0 0;">Anywhere, an hour, open to all. The easiest first step into the work.</p></div>
+      <div class="card card--document"><h3 class="h-md">Host training</h3><p style="font-family:var(--font-serif);color:var(--ink-soft);font-size:16.5px;line-height:1.5;margin:8px 0 0;">Learn to run any of the above. We bring the guide; you bring the room.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOST CTA -->
+<section class="section" id="host" style="background:var(--navy-900); color:var(--cream);">
+  <div class="wrap">
+    <div class="grid grid-2 reveal" style="gap:48px; align-items:center;">
+      <div>
+        <span class="eyebrow eyebrow--light">Host a circle</span>
+        <h2 class="h-lg on-dark" style="margin:14px 0 0;">The movement grows one living room at a time.</h2>
+        <p class="lede" style="color:var(--sand); margin-top:16px;">You don't need to be an expert — you need a room and a little courage. We'll send the guide, the slides, and a real person to help you run your first gathering.</p>
+        <ul style="list-style:none; padding:0; margin:22px 0 0; display:flex; flex-direction:column; gap:12px;">
+          <li style="display:flex; gap:12px; align-items:flex-start; font-family:var(--font-serif); font-size:17px; color:var(--cream);"><span style="color:var(--steel-300);flex:none" data-icon="check-circle" data-size="22"></span>Step-by-step host guide &amp; discussion script</li>
+          <li style="display:flex; gap:12px; align-items:flex-start; font-family:var(--font-serif); font-size:17px; color:var(--cream);"><span style="color:var(--steel-300);flex:none" data-icon="check-circle" data-size="22"></span>Printable handouts for every part of the machine</li>
+          <li style="display:flex; gap:12px; align-items:flex-start; font-family:var(--font-serif); font-size:17px; color:var(--cream);"><span style="color:var(--steel-300);flex:none" data-icon="check-circle" data-size="22"></span>A 30-minute call with an experienced host</li>
+        </ul>
+      </div>
+      <div class="card" style="background:var(--paper-white);">
+        <h3 class="h-md" style="margin:0 0 16px;">Start your circle</h3>
+        <form onsubmit="this.querySelector('.done').style.display='block';this.querySelector('.fields').style.display='none';return false;">
+          <div class="fields" style="display:flex; flex-direction:column; gap:12px;">
+            <div><label class="u-label">Your name</label><input class="field" placeholder="Jane Citizen" required style="margin-top:4px;"></div>
+            <div><label class="u-label">Email</label><input class="field" type="email" placeholder="jane@neighbors.org" required style="margin-top:4px;"></div>
+            <div><label class="u-label">ZIP code</label><input class="field" inputmode="numeric" maxlength="5" placeholder="43210" required style="margin-top:4px;"></div>
+            <button class="btn btn--stamp btn--lg" type="submit" style="margin-top:6px;">Send me the host kit</button>
+          </div>
+          <div class="done" style="display:none; text-align:center; padding:14px 0;">
+            <div style="color:var(--renew); display:inline-flex;" data-icon="check-circle" data-size="40"></div>
+            <h4 class="h-md" style="font-size:19px; margin:8px 0 4px;">The kit is on its way.</h4>
+            <p style="font-family:var(--font-serif); color:var(--ink-soft); margin:0;">Watch your inbox — a host will reach out within two days.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="section--tight" style="background:var(--bg-subtle); border-top:1px solid var(--border);">
+  <div class="wrap wrap--narrow reveal" style="text-align:center;">
+    <div style="color:var(--brick-600); display:inline-flex;" data-icon="quotes" data-size="40"></div>
+    <p class="u-quote" style="font-size:clamp(1.4rem,3vw,2rem); margin:14px 0 0;">I walked in not knowing what a primary was. I walked out hosting the next one.</p>
+    <p style="font-family:var(--font-sans); font-weight:700; color:var(--ink-soft); margin-top:18px;">— Dana R., first-time host · Columbus, OH</p>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="icons.js"></script>
+<script src="chrome.js"></script>
+<script>
+  document.getElementById('filters').addEventListener('click', function(e){
+    var b = e.target.closest('.filter'); if(!b) return;
+    this.querySelectorAll('.filter').forEach(function(x){ x.classList.remove('is-on'); });
+    b.classList.add('is-on');
+    var f = b.getAttribute('data-f');
+    document.querySelectorAll('#eventlist .event').forEach(function(ev){
+      ev.style.display = (f==='all' || ev.getAttribute('data-type')===f) ? '' : 'none';
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Representational Fidelity — a hypothesis | The Unfinished Work</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{ margin:0; background:#e3ddcd; }
+  body{ padding:40px 22px; display:flex; justify-content:center;
+    font-family:var(--font-sans); color:var(--ink); -webkit-font-smoothing:antialiased; }
+  .sheet{ width:1600px; max-width:100%; background:var(--parchment); position:relative;
+    box-shadow:0 30px 90px rgba(9,50,76,.22); }
+  .sheet::before{ content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+    opacity:.045; mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    background-size:180px 180px; }
+  .keyline{ height:5px; background:var(--brick-600); position:relative; z-index:1; }
+  .pad{ position:relative; z-index:1; padding:44px 56px 38px; }
+
+  .kicker{ font-weight:700; font-size:14px; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--brick-600); display:inline-flex; align-items:center; gap:13px; margin:0 0 16px; }
+  .kicker::before{ content:""; width:30px; height:3px; background:var(--brick-600); border-radius:2px; }
+  .head-row{ display:flex; justify-content:space-between; align-items:flex-end; gap:54px; }
+  h1{ font-weight:800; letter-spacing:-.02em; font-size:44px; line-height:1.05; margin:0;
+    color:var(--ink); max-width:22ch; }
+  h1 em{ font-style:normal; color:var(--brick-600); }
+  .standfirst{ font-family:var(--font-serif); font-size:19px; line-height:1.5; color:var(--ink-soft);
+    margin:0; flex:none; width:540px; padding-bottom:4px; }
+
+  .chart{ margin-top:24px; }
+  .chart svg{ display:block; width:100%; height:auto; }
+
+  .note{ margin:22px 0 0; padding-top:22px; border-top:2px solid var(--ink);
+    display:flex; align-items:baseline; gap:18px; }
+  .note .mark{ font-family:var(--font-display); font-weight:700; font-size:15px;
+    letter-spacing:.14em; color:var(--brick-600); white-space:nowrap; padding-top:2px; }
+  .note p{ font-family:var(--font-serif); font-style:italic; font-size:19px; line-height:1.5;
+    color:var(--ink-soft); margin:0; }
+  .note p b{ font-style:normal; color:var(--ink); font-weight:700; }
+</style>
+</head>
+<body>
+<template id="__bundler_thumbnail">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <rect width="100" height="100" fill="#fbf3dd"/>
+    <path d="M16 30 L40 33 L64 40 L84 44" fill="none" stroke="#15506f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M16 30 L40 33 L64 58 L84 76" fill="none" stroke="#cb1e27" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="16" cy="30" r="5" fill="#09324c"/>
+  </svg>
+</template>
+
+<div class="sheet">
+  <div class="keyline"></div>
+  <div class="pad">
+
+    <div class="head-row">
+      <div>
+        <p class="kicker">A hypothesis · Representational fidelity</p>
+        <h1>Every stage either preserves the public&rsquo;s signal &mdash; <em>or degrades it.</em></h1>
+      </div>
+      <p class="standfirst">Treat the electorate as an original signal and the government as the final output. Two systems begin identically &mdash; then one loses a little across each filter it passes through, and the distortion accumulates.</p>
+    </div>
+
+    <div class="chart" id="chart"></div>
+
+    <div class="note">
+      <span class="mark">A HYPOTHESIS</span>
+      <p>This is a <b>theory of where representation is lost</b>, not a measurement. The shapes are conceptual &mdash; and they set an agenda: to estimate the size of each loss.</p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+(function(){
+  const W=1600, H=770;
+  const PL=170, PR=1270, PT=120, PB=600;
+  const F_TOP=100, F_BOT=42;
+  const yOf = f => PT + (F_TOP-f)/(F_TOP-F_BOT)*(PB-PT);
+
+  // section boundaries (4 sections: emergence | finance | selection | winner-take-all)
+  const bx = [170, 445, 720, 995, 1270];
+  // conceptual fidelity at each boundary vertex (no numbers shown)
+  const USA = [100, 98, 84, 72, 52];
+  const GER = [100, 98, 95, 93, 90];
+  const NAVY="#15506f", RED="#cb1e27", INK="#0d2330";
+  const PU = bx.map((x,i)=>[x, yOf(USA[i])]);
+  const PG = bx.map((x,i)=>[x, yOf(GER[i])]);
+  const poly = P => P.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ");
+  const ctr = i => (bx[i]+bx[i+1])/2;
+
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="A line graph: two democracies begin identically through candidate emergence, then a winner-take-all system loses representational fidelity across the campaign-finance, candidate-selection and winner-take-all sections while a proportional system stays nearly flat. Campaign finance is also shown pressing on the whole process.">`;
+
+  s += `<defs>
+    <linearGradient id="gapwash" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="${RED}" stop-opacity="0.03"/>
+      <stop offset="1" stop-color="${RED}" stop-opacity="0.13"/>
+    </linearGradient>
+  </defs>`;
+
+  // ===== pervasive campaign-finance pressure (spans the whole process) =====
+  // bracket
+  s += `<line x1="${PL}" y1="50" x2="${PR}" y2="50" stroke="${RED}" stroke-width="1.5" opacity="0.55"/>`;
+  s += `<line x1="${PL}" y1="50" x2="${PL}" y2="58" stroke="${RED}" stroke-width="1.5" opacity="0.55"/>`;
+  s += `<line x1="${PR}" y1="50" x2="${PR}" y2="58" stroke="${RED}" stroke-width="1.5" opacity="0.55"/>`;
+  s += `<text x="${PL}" y="40" class="presslab">CAMPAIGN FINANCE &mdash; A PRESSURE FELT AT EVERY STAGE</text>`;
+  // downward pressure arrows, densest over the finance section
+  const fcx = ctr(1);
+  for(let x=210; x<=PR-10; x+=74){
+    const w = Math.max(0.16, 1 - Math.abs(x-fcx)/640);
+    const sz = 6 + 8*w, op = (0.16 + 0.5*w).toFixed(2), y=66;
+    s += `<path d="M${x-sz} ${y} L${x} ${y+sz} L${x+sz} ${y}" fill="none" stroke="${RED}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="${op}"/>`;
+  }
+
+  // ===== section dividers + bands =====
+  for(let i=1;i<bx.length-1;i++){
+    s += `<line x1="${bx[i]}" y1="${PT}" x2="${bx[i]}" y2="${PB}" stroke="#0e425e" stroke-opacity="0.10" stroke-width="1"/>`;
+  }
+
+  // ===== full-fidelity reference =====
+  s += `<line x1="${PL}" y1="${PT}" x2="${PR}" y2="${PT}" stroke="#0e425e" stroke-width="1.5" stroke-dasharray="2 6" opacity="0.55"/>`;
+  s += `<text x="${PR}" y="${PT-12}" text-anchor="end" class="reftop">FULL FIDELITY — representation mirrors the electorate</text>`;
+
+  // ===== y-axis divergence arrow =====
+  s += `<line x1="${PL-46}" y1="${PT}" x2="${PL-46}" y2="${PB}" stroke="#9a9a7e" stroke-width="1.5"/>`;
+  s += `<path d="M${PL-50} ${PB-12} L${PL-46} ${PB} L${PL-42} ${PB-12}" fill="none" stroke="#9a9a7e" stroke-width="1.5"/>`;
+  s += `<text class="ylab" transform="translate(${PL-66},${(PT+PB)/2}) rotate(-90)">FIDELITY TO THE ELECTORATE</text>`;
+  s += `<text class="ydown" transform="translate(${PL-66},${PB-6}) rotate(-90)">greater divergence</text>`;
+
+  // ===== gap wash (only across the divergent span v1..v4) =====
+  const segU = PU.slice(1), segG = PG.slice(1);
+  const washPath = "M"+poly(segU).split(" ").join(" L")+" L"+[...segG].reverse().map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" L")+" Z";
+  s += `<path d="${washPath}" fill="url(#gapwash)"/>`;
+
+  // ===== the lines =====
+  // shared origin segment v0->v1 (identical in both systems)
+  s += `<polyline points="${poly([PU[0],PU[1]])}" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`;
+  // diverging segments
+  s += `<polyline points="${poly(segG)}" fill="none" stroke="${NAVY}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+  s += `<polyline points="${poly(segU)}" fill="none" stroke="${RED}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+
+  // nodes: origin + divergence point + ends
+  s += `<circle cx="${PU[0][0]}" cy="${PU[0][1]}" r="9" fill="none" stroke="#09324c" stroke-width="2"/>`;
+  s += `<circle cx="${PU[0][0]}" cy="${PU[0][1]}" r="4.5" fill="#09324c"/>`;
+  s += `<circle cx="${PU[1][0]}" cy="${PU[1][1]}" r="5.5" fill="${INK}"/>`;
+  s += `<text x="${PU[1][0]}" y="${PU[1][1]-14}" class="divlab">the systems diverge here</text>`;
+  s += `<circle cx="${PG[4][0]}" cy="${PG[4][1]}" r="6.5" fill="#fbf3dd"/><circle cx="${PG[4][0]}" cy="${PG[4][1]}" r="5" fill="${NAVY}"/>`;
+  s += `<circle cx="${PU[4][0]}" cy="${PU[4][1]}" r="6.5" fill="#fbf3dd"/><circle cx="${PU[4][0]}" cy="${PU[4][1]}" r="5" fill="${RED}"/>`;
+  s += `<text x="${PL+18}" y="${PT-12}" class="origin">The electorate — the original signal</text>`;
+
+  // ===== stage labels: BOTH systems' mechanisms, labelled likewise =====
+  function stageTag(s, num, name){
+    const cx=ctr(s), myG=(PG[s][1]+PG[s+1][1])/2;
+    return `<text x="${cx}" y="${myG-14}" class="stagetag">${num} &middot; ${name}</text>`;
+  }
+  function gerLab(s, title, sub){
+    const cx=ctr(s), myG=(PG[s][1]+PG[s+1][1])/2;
+    return `<text x="${cx}" y="${myG+18}" class="gerlab">${title}</text>`
+         + `<text x="${cx}" y="${myG+34}" class="gersub">${sub}</text>`;
+  }
+  function usLab(s, title, sub, color){
+    const cx=ctr(s), myU=(PU[s][1]+PU[s+1][1])/2, segLow=Math.max(PU[s][1],PU[s+1][1]), ly=segLow+30;
+    return `<line x1="${cx}" y1="${myU+4}" x2="${cx}" y2="${ly-26}" stroke="${color}" stroke-width="1" opacity="0.25"/>`
+         + `<text x="${cx}" y="${ly}" class="uslab" fill="${color}">${title}</text>`
+         + `<text x="${cx}" y="${ly+17}" class="ussub">${sub}</text>`;
+  }
+  (function(){ const cx=ctr(0), my=(PU[0][1]+PU[1][1])/2;
+    s += `<text x="${cx}" y="${my+30}" class="emerg">CANDIDATE EMERGENCE</text>`;
+    s += `<text x="${cx}" y="${my+48}" class="emergsub">the same in every democracy</text>`;
+  })();
+  s += stageTag(1,"01","CAMPAIGN FINANCE") + gerLab(1,"Public financing &amp; caps","spending limited \u00b7 airtime free") + usLab(1,"Private campaign finance","viability bought with resources", INK);
+  s += stageTag(2,"02","CANDIDATE SELECTION") + gerLab(2,"Party-list nomination","proportional slates") + usLab(2,"Partisan primaries","a narrower selectorate", INK);
+  s += stageTag(3,"03","GENERAL ELECTION") + gerLab(3,"Proportional allocation","seats track the vote") + usLab(3,"Winner-take-all","one survivor takes all", "#b3171f");
+
+  // ===== process axis + end-state nodes =====
+  s += `<line x1="${PL}" y1="${PB}" x2="${PR+6}" y2="${PB}" stroke="#0e425e" stroke-width="1.5"/>`;
+  s += `<path d="M${PR+2} ${PB-5} L${PR+12} ${PB} L${PR+2} ${PB+5}" fill="#0e425e"/>`;
+  s += `<line x1="${PL}" y1="${PB}" x2="${PL}" y2="${PB+12}" stroke="#0e425e" stroke-width="1.5"/>`;
+  s += `<line x1="${PR}" y1="${PB}" x2="${PR}" y2="${PB+12}" stroke="#0e425e" stroke-width="1.5"/>`;
+  s += `<text x="${PL}" y="${PB+32}" class="nodelab">THE ELECTORATE</text>`;
+  s += `<text x="${PR}" y="${PB+32}" class="nodelab" text-anchor="end">GOVERNMENT</text>`;
+  s += `<text x="${PR}" y="${PB+50}" class="nodelab" text-anchor="end">REPRESENTATION</text>`;
+  s += `<text x="${(PL+PR)/2}" y="${PB+64}" class="proclab">the electoral process &mdash;&mdash;&rarr;</text>`;
+
+  // ===== end-of-line labels =====
+  s += `<text x="${PR+16}" y="${PG[4][1]-4}" class="endlab" fill="${NAVY}">PROPORTIONAL SYSTEM</text>`;
+  s += `<text x="${PR+16}" y="${PG[4][1]+15}" class="endsub">e.g. Germany</text>`;
+  s += `<text x="${PR+16}" y="${PU[4][1]+2}" class="endlab" fill="${RED}">WINNER-TAKE-ALL SYSTEM</text>`;
+  s += `<text x="${PR+16}" y="${PU[4][1]+21}" class="endsub">United States</text>`;
+
+  // ===== representation-gap bracket =====
+  const gx = PR+250, gy1=PG[4][1], gy2=PU[4][1];
+  s += `<path d="M${gx-8} ${gy1} L${gx} ${gy1} L${gx} ${gy2} L${gx-8} ${gy2}" fill="none" stroke="#0d2330" stroke-width="1.5"/>`;
+  s += `<text class="gaplab" transform="translate(${gx+16},${(gy1+gy2)/2}) rotate(90)">THE REPRESENTATION GAP</text>`;
+  s += `<text class="gapsub" transform="translate(${gx+34},${(gy1+gy2)/2}) rotate(90)">accumulated distortion</text>`;
+
+  s += `</svg>`;
+  document.getElementById('chart').innerHTML = s;
+
+  const st=document.createElement('style');
+  st.textContent = `
+    #chart .presslab{ font-family:var(--font-sans); font-weight:700; font-size:12.5px; letter-spacing:.12em; fill:#b3171f; }
+    #chart .reftop{ font-family:var(--font-sans); font-weight:700; font-size:12.5px; letter-spacing:.06em; fill:#6a7b84; }
+    #chart .ylab{ font-family:var(--font-sans); font-weight:800; font-size:13px; letter-spacing:.1em; fill:#36505c; text-anchor:middle; }
+    #chart .ydown{ font-family:var(--font-serif); font-style:italic; font-size:13px; fill:#9a9a7e; text-anchor:start; }
+    #chart .origin{ font-family:var(--font-serif); font-style:italic; font-size:14px; fill:#36505c; }
+    #chart .divlab{ font-family:var(--font-serif); font-style:italic; font-size:13px; fill:#6a7b84; text-anchor:middle; }
+    #chart .stagetag{ font-family:var(--font-sans); font-weight:700; font-size:11.5px; letter-spacing:.1em; fill:#6a7b84; text-anchor:middle; }
+    #chart .gerlab{ font-family:var(--font-sans); font-weight:800; font-size:13.5px; fill:#15506f; text-anchor:middle; }
+    #chart .gersub{ font-family:var(--font-serif); font-style:italic; font-size:12.5px; fill:#577680; text-anchor:middle; }
+    #chart .uslab{ font-family:var(--font-sans); font-weight:800; font-size:13.5px; text-anchor:middle; }
+    #chart .ussub{ font-family:var(--font-serif); font-style:italic; font-size:13px; fill:#6a7b84; text-anchor:middle; }
+    #chart .emerg{ font-family:var(--font-sans); font-weight:800; font-size:13.5px; letter-spacing:.03em; fill:#6a7b84; text-anchor:middle; }
+    #chart .emergsub{ font-family:var(--font-serif); font-style:italic; font-size:13px; fill:#9a9a7e; text-anchor:middle; }
+    #chart .nodelab{ font-family:var(--font-sans); font-weight:800; font-size:13px; letter-spacing:.05em; fill:#0e425e; text-anchor:middle; }
+    #chart .proclab{ font-family:var(--font-serif); font-style:italic; font-size:13.5px; fill:#9a9a7e; text-anchor:middle; }
+    #chart .endlab{ font-family:var(--font-sans); font-weight:800; font-size:14px; letter-spacing:.04em; }
+    #chart .endsub{ font-family:var(--font-serif); font-style:italic; font-size:14px; fill:#6a7b84; }
+    #chart .gaplab{ font-family:var(--font-sans); font-weight:800; font-size:13px; letter-spacing:.1em; fill:#0d2330; text-anchor:middle; }
+    #chart .gapsub{ font-family:var(--font-serif); font-style:italic; font-size:12.5px; fill:#6a7b84; text-anchor:middle; }
+  `;
+  document.head.appendChild(st);
+})();
+</script>
+</body>
+</html>

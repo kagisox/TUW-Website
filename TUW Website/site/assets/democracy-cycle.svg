@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 772" width="1040" height="772" role="img" aria-labelledby="t">
+  <title id="t">The Democracy Cycle. Voters elect leaders through electoral processes; leaders shape government through legislative processes; government produces laws, policies and services that affect voters, completing the loop.</title>
+  <defs></defs>
+
+  <rect width="1040" height="772" fill="#fbf3dd"></rect>
+
+  
+  <rect x="0" y="0" width="1040" height="124" fill="#09324c"></rect>
+  <text x="520" y="68" text-anchor="middle" font-family="&#39;Public Sans&#39;,&#39;PS Embed&#39;, Arial, Helvetica, sans-serif" font-weight="800" font-size="44" letter-spacing="1.5" fill="#f9e2a9">THE DEMOCRACY CYCLE</text>
+  <rect x="400" y="88" width="80" height="5" rx="2.5" fill="#4f63a8"></rect>
+  <rect x="480" y="88" width="80" height="5" rx="2.5" fill="#3f7a3f"></rect>
+  <rect x="560" y="88" width="80" height="5" rx="2.5" fill="#cf6a26"></rect>
+  <rect x="0" y="124" width="1040" height="4" fill="#f9e2a9"></rect>
+
+  
+  <g fill="none" stroke-width="18" stroke-linecap="round">
+    <path d="M 636,278 C 760,318 824,390 826,478" stroke="#cf6a26"></path>
+    <path d="M 714,630 C 560,710 470,710 330,632" stroke="#3f7a3f"></path>
+    <path d="M 212,484 C 230,364 300,316 404,296" stroke="#4f63a8"></path>
+  </g>
+  <polygon points="826,496 805,462 847,462" fill="#cf6a26"></polygon>
+  <polygon points="306,626 332,609 332,643" fill="#3f7a3f"></polygon>
+  <polygon points="410,284 390,314 430,314" fill="#4f63a8"></polygon>
+
+  
+  <rect x="410" y="152" width="220" height="208" rx="22" fill="#09324c"></rect>
+  <g fill="#f9e2a9">
+    <circle cx="520" cy="210" r="31"></circle><path d="M 473 291 Q 473 244 520 244 L 520 244 Q 567 244 567 291 L 567 320 L 473 320 Z"></path>
+    <circle cx="456" cy="234" r="23"></circle><path d="M 421 297 Q 421 262 456 262 L 456 262 Q 491 262 491 297 L 491 320 L 421 320 Z"></path>
+    <circle cx="584" cy="234" r="23"></circle><path d="M 549 297 Q 549 262 584 262 L 584 262 Q 619 262 619 297 L 619 320 L 549 320 Z"></path>
+  </g>
+  <text x="520" y="352" text-anchor="middle" font-family="&#39;Public Sans&#39;,&#39;PS Embed&#39;, Arial, Helvetica, sans-serif" font-weight="800" font-size="30" fill="#f9e2a9">VOTERS</text>
+
+  
+  <rect x="110" y="488" width="210" height="222" rx="22" fill="#09324c"></rect>
+  <g fill="#f9e2a9">
+    <polygon points="215,528 140,578 290,578"></polygon>
+    <rect x="148" y="580" width="134" height="11" rx="2"></rect>
+    <rect x="160" y="596" width="22" height="70" rx="2"></rect><rect x="204" y="596" width="22" height="70" rx="2"></rect><rect x="248" y="596" width="22" height="70" rx="2"></rect>
+    <rect x="148" y="670" width="134" height="13" rx="2"></rect>
+  </g>
+  <text x="215" y="704" text-anchor="middle" font-family="&#39;Public Sans&#39;,&#39;PS Embed&#39;, Arial, Helvetica, sans-serif" font-weight="800" font-size="26" fill="#f9e2a9">GOVERNMENT</text>
+
+  
+  <rect x="720" y="488" width="210" height="222" rx="22" fill="#09324c"></rect>
+  <g fill="#f9e2a9">
+    <circle cx="825" cy="556" r="30"></circle><path d="M 765 650 Q 765 590 825 590 L 825 590 Q 885 590 885 650 L 885 660 L 765 660 Z"></path>
+    <rect x="785" y="628" width="80" height="44" rx="5"></rect>
+  </g>
+  <text x="825" y="704" text-anchor="middle" font-family="&#39;Public Sans&#39;,&#39;PS Embed&#39;, Arial, Helvetica, sans-serif" font-weight="800" font-size="30" fill="#f9e2a9">LEADERS</text>
+
+  
+  <rect x="670" y="344" width="200" height="92" rx="14" fill="#cf6a26"></rect><text x="770" y="384" text-anchor="middle" font-family="&#39;Public Sans&#39;,&#39;PS Embed&#39;, Arial, Helvetica, sans-serif" font-weight="800" font-size="30" fill="#fdf8ec">Electoral</text><text x="770" y="420" text-anchor="middle" font-family="&#39;Public Sans&#39;,&#39;PS Embed&#39;, Arial, Helvetica, sans-serif" font-weight="800" font-size="30" fill="#fdf8ec">Processes</text>
+  <rect x="415" y="630" width="210" height="92" rx="14" fill="#3f7a3f"></rect><text x="520" y="670" text-anchor="middle" font-family="&#39;Public Sans&#39;,&#39;PS Embed&#39;, Arial, Helvetica, sans-serif" font-weight="800" font-size="30" fill="#fdf8ec">Legislative</text><text x="520" y="706" text-anchor="middle" font-family="&#39;Public Sans&#39;,&#39;PS Embed&#39;, Arial, Helvetica, sans-serif" font-weight="800" font-size="30" fill="#fdf8ec">Processes</text>
+  <rect x="149" y="336" width="226" height="92" rx="14" fill="#4f63a8"></rect><text x="262" y="376" text-anchor="middle" font-family="&#39;Public Sans&#39;,&#39;PS Embed&#39;, Arial, Helvetica, sans-serif" font-weight="800" font-size="30" fill="#fdf8ec">Laws, Policies</text><text x="262" y="412" text-anchor="middle" font-family="&#39;Public Sans&#39;,&#39;PS Embed&#39;, Arial, Helvetica, sans-serif" font-weight="800" font-size="30" fill="#fdf8ec">&amp; Services</text>
+</svg>

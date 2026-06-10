@@ -1,0 +1,129 @@
+<!-- @dsCard group="Brand" name="The Democracy Cycle" subtitle="Civic cycle recolored to the HOPE palette, with the influence-loop warning" viewport="1040x800" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Democracy Cycle | The Unfinished Work</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{ margin:0; background:#e3ddcd; }
+  body{ display:flex; justify-content:center; padding:34px 20px;
+    font-family:var(--font-sans); -webkit-font-smoothing:antialiased; }
+  .frame{ width:1040px; max-width:100%; box-shadow:0 28px 80px rgba(9,50,76,.24); }
+  svg{ display:block; width:100%; height:auto; }
+
+  .title{ font-family:var(--font-display); font-weight:700; fill:var(--cream);
+    letter-spacing:.085em; text-anchor:middle; }
+  .nodelab{ font-family:var(--font-sans); font-weight:800; fill:var(--cream);
+    letter-spacing:.085em; text-anchor:middle; }
+  .pill{ font-family:var(--font-sans); font-weight:700; fill:#09324c; text-anchor:middle; }
+  .warn{ font-family:var(--font-sans); font-weight:800; fill:#cb1e27;
+    text-anchor:middle; font-size:34px; }
+</style>
+</head>
+<body>
+<template id="__bundler_thumbnail">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <rect width="100" height="100" fill="#09324c"/>
+    <circle cx="50" cy="34" r="13" fill="none" stroke="#f9e2a9" stroke-width="5"/>
+    <path d="M50 47 A22 22 0 1 1 28 69" fill="none" stroke="#f9e2a9" stroke-width="5" stroke-linecap="round"/>
+    <text x="62" y="60" font-family="Georgia,serif" font-size="30" font-weight="700" fill="#cb1e27">!</text>
+  </svg>
+</template>
+
+<div class="frame">
+<svg viewBox="0 0 1040 800" role="img" aria-label="The Democracy Cycle: voters elect leaders through electoral processes, leaders form government through legislative processes, and government returns laws, policies and services to voters. A broken red line marked with an exclamation runs from government back to the electoral processes, flagging the danger of those in power shaping the rules of their own election.">
+
+  <!-- field -->
+  <rect width="1040" height="800" fill="#fbf3dd"/>
+  <rect width="1040" height="800" fill="#fbf3dd"/>
+
+  <!-- header -->
+  <rect x="0" y="0" width="1040" height="104" fill="#09324c"/>
+  <text class="title" x="520" y="58" font-size="35">THE DEMOCRACY CYCLE</text>
+  <g>
+    <rect x="466" y="74" width="34" height="4" rx="2" fill="#4f63a8"/>
+    <rect x="503" y="74" width="34" height="4" rx="2" fill="#3f7a3f"/>
+    <rect x="540" y="74" width="34" height="4" rx="2" fill="#e07a35"/>
+  </g>
+
+  <!-- ===== cycle arcs (the legitimate loop) ===== -->
+  <g fill="none" stroke="#15506f" stroke-width="13" stroke-linecap="round">
+    <path d="M590 300 Q818 356 779 496"/>   <!-- voters -> leaders -->
+    <path d="M704 642 Q520 736 337 642"/>   <!-- leaders -> government -->
+    <path d="M246 498 Q231 360 451 302"/>   <!-- government -> voters -->
+  </g>
+  <!-- arrowheads -->
+  <path d="M779 512 L770 493 L788 493 Z" fill="#15506f"/>   <!-- down into leaders -->
+  <path d="M322 642 L346 632 L346 652 Z" fill="#15506f"/>   <!-- left into government -->
+  <path d="M451 288 L442 306 L460 306 Z" fill="#15506f"/>   <!-- up into voters -->
+
+  <!-- ===== process pills ===== -->
+  <!-- Electoral Processes -->
+  <g>
+    <rect x="638" y="360" width="156" height="60" rx="13" fill="#f9e2a9" stroke="#15506f" stroke-width="2"/>
+    <text class="pill" x="716" y="385" font-size="17">Electoral</text>
+    <text class="pill" x="716" y="406" font-size="17">Processes</text>
+  </g>
+  <!-- Legislative Processes -->
+  <g>
+    <rect x="430" y="632" width="180" height="60" rx="13" fill="#f9e2a9" stroke="#15506f" stroke-width="2"/>
+    <text class="pill" x="520" y="657" font-size="17">Legislative</text>
+    <text class="pill" x="520" y="678" font-size="17">Processes</text>
+  </g>
+  <!-- Laws, Policies & Services -->
+  <g>
+    <rect x="236" y="360" width="178" height="60" rx="13" fill="#f9e2a9" stroke="#15506f" stroke-width="2"/>
+    <text class="pill" x="325" y="385" font-size="17">Laws, Policies</text>
+    <text class="pill" x="325" y="406" font-size="17">&amp; Services</text>
+  </g>
+
+  <!-- ===== the disruptive influence: GOVERNMENT -> ELECTORAL PROCESSES ===== -->
+  <g stroke="#cb1e27" stroke-width="3">
+    <line x1="335" y1="525" x2="474" y2="474"/>
+    <line x1="516" y1="459" x2="649" y2="411"/>
+  </g>
+  <path d="M663 406 L645 404 L652 420 Z" fill="#cb1e27"/>   <!-- arrowhead into electoral pill -->
+  <!-- break + exclamation -->
+  <circle cx="495" cy="466" r="20" fill="#fbf3dd"/>
+  <text class="warn" x="495" y="478">!</text>
+
+  <!-- ===== nodes ===== -->
+  <!-- VOTERS -->
+  <rect x="445" y="175" width="150" height="150" rx="20" fill="#09324c"/>
+  <g fill="#f9e2a9">
+    <circle cx="487" cy="228" r="13"/>
+    <path d="M467 266 a20 19 0 0 1 40 0 Z"/>
+    <circle cx="553" cy="228" r="13"/>
+    <path d="M533 266 a20 19 0 0 1 40 0 Z"/>
+    <circle cx="520" cy="222" r="18" stroke="#09324c" stroke-width="3"/>
+    <path d="M491 272 a29 27 0 0 1 58 0 Z" stroke="#09324c" stroke-width="3"/>
+  </g>
+  <text class="nodelab" x="520" y="308" font-size="15">VOTERS</text>
+
+  <!-- LEADERS -->
+  <rect x="700" y="500" width="150" height="150" rx="20" fill="#09324c"/>
+  <g fill="#f9e2a9">
+    <circle cx="775" cy="548" r="21"/>
+    <path d="M740 606 a35 31 0 0 1 70 0 Z"/>
+  </g>
+  <text class="nodelab" x="775" y="634" font-size="15">LEADERS</text>
+
+  <!-- GOVERNMENT -->
+  <rect x="190" y="500" width="150" height="150" rx="20" fill="#09324c"/>
+  <g fill="#f9e2a9">
+    <path d="M265 516 L320 543 L210 543 Z"/>
+    <rect x="210" y="548" width="110" height="6"/>
+    <rect x="220" y="558" width="12" height="52"/>
+    <rect x="244" y="558" width="12" height="52"/>
+    <rect x="268" y="558" width="12" height="52"/>
+    <rect x="292" y="558" width="12" height="52"/>
+    <rect x="210" y="612" width="110" height="8" rx="1"/>
+  </g>
+  <text class="nodelab" x="265" y="638" font-size="13">GOVERNMENT</text>
+
+</svg>
+</div>
+</body>
+</html>

@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Brand" name="Website — Homepage" subtitle="Adult-voice rewrite — Democracy Gathering, crisis→agency→renewal arc" viewport="1300x900" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Unfinished Work — Most of us sense something has gone wrong.</title>
+<meta name="description" content="Most Americans sense something has gone wrong with our democracy. Far fewer can say exactly what. A nonpartisan look at how the system actually works — and what citizens can do about it. Join a Democracy Gathering.">
+<link rel="icon" href="../assets/logo/favicon.svg">
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="../foundations.css">
+<link rel="stylesheet" href="site.css">
+<style>
+  /* "Join a Gathering" (brick stamp) is the ONLY high-emphasis action on the page.
+     Every other link is an outline or a quiet text link. */
+
+  /* ---------- shared calm primitives ---------- */
+  .center { text-align: center; }
+  .measure { max-width: 56ch; }
+  .measure-wide { max-width: 66ch; }
+  .promise { font-family: var(--font-sans); font-weight: 600; font-size: 14px;
+    letter-spacing: 0.01em; color: var(--ink-faint); }
+  .promise b { color: var(--ink-soft); font-weight: 700; }
+  .textlink { font-family: var(--font-sans); font-weight: 700; font-size: 15px; color: var(--navy-700);
+    text-decoration: none; display: inline-flex; align-items: center; gap: 7px; border-bottom: 1.5px solid transparent;
+    padding-bottom: 1px; transition: color var(--dur-fast), border-color var(--dur-fast); }
+  .textlink:hover { color: var(--brick-600); border-color: var(--brick-600); text-decoration: none; }
+
+  /* ---------- 1 · hero ---------- */
+  .hero { position: relative; overflow: hidden; background: var(--parchment); }
+  .hero__inner { position: relative; z-index: 2; max-width: 1180px; margin: 0 auto; padding: 104px 32px 96px; }
+  .hero h1 { font-family: var(--font-sans); font-weight: 800; letter-spacing: -0.028em;
+    font-size: clamp(2.5rem, 5.4vw, 4.6rem); line-height: 1.02; color: var(--ink); margin: 22px 0 0; max-width: 18ch; }
+  .hero h1 em { font-style: normal; color: var(--brick-600); }
+  .hero__sub { margin-top: 26px; max-width: 44ch; }
+  .hero__art { position: absolute; right: 0; top: 0; bottom: 0; width: 46%; z-index: 1;
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, 1fr); gap: 4px; background: var(--parchment); }
+  .hero__art::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    background: linear-gradient(to right, var(--parchment) 0%, rgba(251,243,221,0.18) 14%, transparent 32%); }
+  .hero__art .cell { position: relative; overflow: hidden; }
+  .hero__art .cell img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    filter: saturate(0.82) contrast(1.04) sepia(0.14) brightness(1.01); }
+  @media (max-width: 1040px){ .hero__art { display: none; } .hero h1 { max-width: none; } .hero__inner { padding: 80px 24px 72px; } }
+
+  /* ---------- 2 · diagnosis ---------- */
+  .feeling { background: var(--bg-elevated); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .feel-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0; }
+  .feel-list li { font-family: var(--font-serif); font-size: clamp(1.25rem, 2.3vw, 1.7rem); line-height: 1.4;
+    color: var(--ink); padding: 22px 0 22px 36px; position: relative; border-bottom: 1px solid var(--border); }
+  .feel-list li:last-child { border-bottom: none; }
+  .feel-list li::before { content: ""; position: absolute; left: 0; top: 50%; width: 14px; height: 2px;
+    background: var(--brick-600); transform: translateY(-50%); }
+  .feel-photo { border-radius: var(--radius-lg); }
+  .feel-photo img { height: 100%; min-height: 340px; object-position: 60% 30%; }
+
+  /* ---------- 3 · vital sign ---------- */
+  .vital { background: var(--navy-900); color: var(--cream); }
+  .vital__grid { display: grid; grid-template-columns: auto 1fr; gap: 48px; align-items: center; }
+  .vital__num { font-family: var(--font-display); font-weight: 800; line-height: 0.86;
+    font-size: clamp(4.5rem, 13vw, 10rem); color: var(--cream); letter-spacing: 0.01em; white-space: nowrap; }
+  .vital__num small { display: block; font-size: 0.16em; letter-spacing: 0.16em; color: var(--steel-300);
+    font-family: var(--font-sans); font-weight: 800; text-transform: uppercase; margin-top: 14px; }
+  .dash { display: inline-flex; align-items: center; gap: 9px; font-family: var(--font-sans); font-weight: 800;
+    font-size: 12.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brick-300); }
+  .dash i { width: 11px; height: 11px; border-radius: 50%; background: var(--brick-500);
+    box-shadow: 0 0 0 4px rgba(217,67,63,0.22); animation: pulse 2.4s var(--ease-standard) infinite; }
+  @keyframes pulse { 0%,100%{ opacity: 1; } 50%{ opacity: 0.45; } }
+  @media (max-width: 760px){ .vital__grid { grid-template-columns: 1fr; gap: 26px; } }
+
+  /* ---------- 4 · what's broken (high-contrast) ---------- */
+  .broken { background: var(--navy-950); color: var(--cream); }
+  .broken .lede { color: var(--sand); }
+  .broken__quote { font-family: var(--font-serif); font-style: italic; font-weight: 500;
+    font-size: clamp(1.5rem, 3.4vw, 2.4rem); line-height: 1.3; color: var(--cream); margin: 0;
+    border-left: 3px solid var(--brick-600); padding-left: 28px; }
+
+  /* ---------- 5 · the machine / diagram ---------- */
+  .machine__lead { max-width: 64ch; }
+  .machine { margin: 50px 0 0; position: relative; }
+  .machine__explore { display: flex; align-items: center; justify-content: center; gap: 8px;
+    font-family: var(--font-sans); font-size: 12.5px; font-weight: 600; color: var(--ink-faint); margin: 0 0 12px; }
+  .machine__explore i { width: 7px; height: 7px; border-radius: 50%; background: var(--brick-500); display: inline-block; }
+  .mtip { position: absolute; left: 0; top: 0; z-index: 30; width: 290px; max-width: 78vw; background: var(--navy-900);
+    border: 1px solid var(--navy-700); border-left: 3px solid var(--brick-500); border-radius: var(--radius-md);
+    padding: 13px 16px; box-shadow: 0 14px 34px rgba(9,50,76,0.30); pointer-events: none; opacity: 0;
+    transform: translateY(4px); transition: opacity 0.12s, transform 0.12s; }
+  .mtip.show { opacity: 1; transform: translateY(0); }
+  .mtip b { display: block; font-family: var(--font-sans); font-weight: 800; font-size: 13.5px;
+    letter-spacing: 0.01em; color: var(--cream); margin-bottom: 5px; }
+  .mtip span { font-family: var(--font-serif); font-size: 15px; line-height: 1.45; color: var(--sand); }
+  .machine svg .hot { cursor: pointer; pointer-events: all; fill: #fbf3dd; fill-opacity: 0;
+    stroke: transparent; stroke-width: 2.5; transition: fill-opacity 0.12s; }
+  .machine svg .hot.dark:hover { fill-opacity: 0.18; stroke: #f9e2a9; }
+  .machine svg .hot.light:hover { fill: #15506f; fill-opacity: 0.12; stroke: #15506f; }
+  .machine__hint { display: none; font-family: var(--font-sans); font-size: 12px; font-weight: 600;
+    color: var(--ink-faint); text-align: center; margin: 0 0 8px; }
+  .machine__stage { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border);
+    border-radius: var(--radius-lg); background: var(--parchment); box-shadow: 0 1px 3px rgba(13,35,48,0.06); }
+  .machine__stage svg { display: block; width: 100%; min-width: 768px; height: auto; }
+  .machine__found { border: 1px solid var(--border); border-top: 3px solid var(--brick-600);
+    border-radius: var(--radius-md); background: var(--bg-elevated); padding: 24px 28px; margin-top: 14px; }
+  .machine__found-h { display: flex; align-items: baseline; gap: 8px 16px; flex-wrap: wrap; }
+  .machine__found-h b { font-family: var(--font-display); font-weight: 700; font-size: 1.02rem;
+    letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); }
+  .machine__found-h span { font-family: var(--font-serif); font-size: 16px; color: var(--ink-soft); }
+  .found-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 20px; }
+  .found-cols .lab { font-family: var(--font-sans); font-weight: 800; font-size: 11.5px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--brick-600); }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 11px; }
+  .chips span { font-family: var(--font-sans); font-weight: 600; font-size: 13px; color: var(--ink-soft);
+    background: var(--parchment); border: 1px solid var(--border); border-radius: 999px; padding: 5px 12px; }
+  .machine__cap { font-family: var(--font-serif); font-size: 16.5px; line-height: 1.5; color: var(--ink-soft);
+    max-width: 64ch; margin: 26px auto 0; text-align: center; }
+  .machine__cap b { color: var(--brick-600); font-weight: 700; }
+  @media (max-width: 640px){ .found-cols { grid-template-columns: 1fr; } .machine__hint { display: block; } }
+
+  /* ---------- 6 · agency / the turn ---------- */
+  .agency { background: var(--sand); border-top: 1px solid var(--border); }
+  .agency__lead { max-width: 62ch; }
+  .agency__claim { font-family: var(--font-sans); font-weight: 800; letter-spacing: -0.02em; line-height: 1.08;
+    font-size: clamp(2rem, 4.6vw, 3.4rem); color: var(--ink); margin: 40px 0 0; max-width: 22ch;
+    border-left: 4px solid var(--brick-600); padding-left: 30px; }
+  .agency__claim em { font-style: normal; color: var(--brick-600); }
+
+  /* ---------- 7 · convergence ---------- */
+  .goodnews { background: var(--bg-elevated); }
+  .conv { width: 100%; max-width: 860px; margin: 8px auto 0; display: block; }
+  .conv text { font-family: var(--font-sans); }
+  .conv__axis { display: flex; justify-content: space-between; max-width: 820px; margin: 6px auto 0; gap: 24px; }
+  .conv__axis div { flex: 1; }
+  .conv__axis .l { text-align: left; } .conv__axis .r { text-align: right; }
+  .conv__axis b { font-family: var(--font-sans); font-weight: 800; font-size: 13px; letter-spacing: 0.04em;
+    text-transform: uppercase; color: var(--ink); }
+  .conv__axis p { font-family: var(--font-serif); font-size: 16px; color: var(--ink-soft); margin: 4px 0 0; max-width: 36ch; }
+  .conv__axis .r p { margin-left: auto; }
+
+  /* ---------- 8 · the gathering ---------- */
+  .gathering { background: var(--bg-subtle); border-top: 1px solid var(--border); }
+  .history { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 44px; }
+  .histcard { background: var(--bg-elevated); border: 1px solid var(--border); border-top: 3px solid var(--steel-500);
+    border-radius: var(--radius-md); padding: 26px 24px; display: flex; flex-direction: column; }
+  .histcard .era { font-family: var(--font-sans); font-weight: 800; font-size: 11.5px; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--brick-600); }
+  .histcard h3 { font-family: var(--font-sans); font-weight: 800; font-size: 1.18rem; letter-spacing: -0.01em;
+    color: var(--ink); margin: 8px 0 10px; line-height: 1.2; }
+  .histcard p { font-family: var(--font-serif); font-size: 16px; line-height: 1.5; color: var(--ink-soft); margin: 0; }
+  @media (max-width: 820px){ .history { grid-template-columns: 1fr; } }
+
+  .reveal-band { text-align: center; max-width: 64ch; margin: 64px auto 0; }
+  .reveal-band .kicker { font-family: var(--font-sans); font-weight: 800; font-size: 12.5px; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--brick-600); }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--border);
+    border-radius: var(--radius-lg); overflow: hidden; background: var(--bg-elevated); margin-top: 36px; }
+  .steps > div { padding: 30px 28px; border-right: 1px solid var(--border); }
+  .steps > div:last-child { border-right: none; }
+  .steps .n { font-family: var(--font-display); font-weight: 800; font-size: 17px; color: var(--brick-600);
+    letter-spacing: 0.08em; }
+  .steps h3 { margin: 8px 0 6px; }
+  .steps p { margin: 0; font-family: var(--font-serif); font-size: 16.5px; line-height: 1.5; color: var(--ink-soft); }
+  @media (max-width: 820px){ .steps { grid-template-columns: 1fr; } .steps > div { border-right: none; border-bottom: 1px solid var(--border); } .steps > div:last-child { border-bottom: none; } }
+
+  .signup { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 0; border: 1px solid var(--border);
+    border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md); background: var(--bg-elevated); margin-top: 32px; }
+  .signup__photo { position: relative; min-height: 100%; }
+  .signup__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+  .signup__form { padding: 38px 38px 34px; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .seg { display: flex; gap: 8px; margin-top: 4px; }
+  .seg label { flex: 1; position: relative; }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg span { display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer;
+    font-family: var(--font-sans); font-weight: 700; font-size: 14.5px; color: var(--ink-soft);
+    border: 1.5px solid var(--stone-300); border-radius: var(--radius-md); padding: 12px 10px; transition: all var(--dur-fast); }
+  .seg label:hover span { border-color: var(--navy-700); color: var(--ink); }
+  .seg input:checked + span { background: var(--navy-900); border-color: var(--navy-900); color: var(--cream); }
+  .signup__ok { display: none; flex-direction: column; align-items: flex-start; padding: 8px 0; }
+  .signup__ok .mark { width: 46px; height: 46px; border-radius: 50%; background: var(--renew); color: var(--cream);
+    display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 800;
+    font-size: 24px; margin-bottom: 14px; }
+  @media (max-width: 820px){ .signup { grid-template-columns: 1fr; } .signup__photo { min-height: 220px; } }
+  @media (max-width: 480px){ .field-row { grid-template-columns: 1fr; } }
+
+  /* ---------- 9 · close ---------- */
+  .close { background: var(--navy-950); color: var(--cream); position: relative; overflow: hidden; }
+  .close h2 { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em;
+    line-height: 1.04; color: var(--cream); font-size: clamp(2.1rem, 5vw, 3.6rem); margin: 0; }
+  .close h2 em { font-style: normal; color: var(--cream); display: block; }
+  .close__q { font-family: var(--font-serif); font-style: italic; font-size: clamp(1.15rem, 2vw, 1.4rem);
+    line-height: 1.5; color: var(--sand); max-width: 54ch; margin: 26px auto 0; }
+  .close__q span { display: block; font-style: normal; font-family: var(--font-sans); font-weight: 700; font-size: 13px;
+    letter-spacing: 0.04em; color: var(--steel-300); margin-top: 12px; text-transform: uppercase; }
+
+  /* ---------- 5b · the case / ten flip cards ---------- */
+  .facts { background: var(--bg-subtle); border-top: 1px solid var(--border); }
+  .facts__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 44px; }
+  @media (max-width: 860px){ .facts__grid { grid-template-columns: 1fr; } }
+  .fcard { perspective: 1600px; height: 332px; cursor: pointer; outline: none; }
+  .fcard:focus-visible { outline: 2px solid var(--brick-500); outline-offset: 3px; border-radius: var(--radius-lg); }
+  .fcard__inner { position: relative; width: 100%; height: 100%;
+    transition: transform 0.6s var(--ease-standard); transform-style: preserve-3d; }
+  .fcard.flipped .fcard__inner { transform: rotateY(180deg); }
+  .fcard__face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    border-radius: var(--radius-lg); padding: 26px 28px; display: flex; flex-direction: column; overflow: hidden;
+    box-shadow: var(--shadow-sm); transition: box-shadow var(--dur-fast); }
+  .fcard:hover .fcard__face { box-shadow: var(--shadow-lg); }
+  .fcard__front { background: var(--bg-elevated); border: 1px solid var(--border); border-top: 4px solid var(--brick-600); }
+  .fcard__no { position: absolute; right: 16px; bottom: -24px; font-family: var(--font-display); font-weight: 800;
+    font-size: 150px; line-height: 1; color: var(--ink); opacity: 0.05; pointer-events: none; }
+  .fcard__tag { font-family: var(--font-sans); font-weight: 800; font-size: 11px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--brick-600); position: relative; z-index: 1; }
+  .fcard__front h3 { font-family: var(--font-sans); font-weight: 800; letter-spacing: -0.02em; line-height: 1.13;
+    font-size: clamp(1.22rem, 2vw, 1.55rem); color: var(--ink); margin: 16px 0 0; position: relative; z-index: 1;
+    text-wrap: balance; }
+  .fcard__cue { margin-top: auto; display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-sans);
+    font-weight: 700; font-size: 13px; color: var(--navy-700); position: relative; z-index: 1; }
+  .fcard__back { background: var(--navy-900); transform: rotateY(180deg);
+    border: 1px solid var(--navy-800); border-top: 4px solid var(--brick-500); }
+  .fcard__bhead { display: flex; align-items: center; justify-content: space-between; flex: none; gap: 12px; }
+  .fcard__back .bno { font-family: var(--font-display); font-weight: 800; font-size: 12.5px; color: var(--brick-300);
+    letter-spacing: 0.06em; }
+  .fcard__close { font-family: var(--font-sans); font-weight: 700; font-size: 12px; color: var(--steel-300); white-space: nowrap; }
+  .fcard__scroll { margin-top: 12px; overflow-y: auto; padding-right: 10px; flex: 1; }
+  .fcard__scroll p { font-family: var(--font-serif); font-size: 13.5px; line-height: 1.5; color: var(--sand); margin: 0 0 9px; }
+  .fcard__scroll p:last-child { margin-bottom: 0; }
+  .fcard__scroll .abroad { font-style: italic; color: #bcd2dc; }
+  .fcard__scroll strong { color: var(--cream); font-weight: 700; }
+  .fcard__scroll::-webkit-scrollbar { width: 5px; }
+  .fcard__scroll::-webkit-scrollbar-track { background: transparent; }
+  .fcard__scroll::-webkit-scrollbar-thumb { background: var(--steel-500); border-radius: 3px; }
+</style>
+</head>
+<body data-page="">
+
+<div id="site-nav"></div>
+
+<!-- ============ 1 · HERO ============ -->
+<section class="hero" data-screen-label="Hero">
+  <div class="hero__art" aria-hidden="true">
+    <div class="cell"><img src="../assets/photos/hero-worker.jpg" alt="" style="object-position:50% 30%;"></div>
+    <div class="cell"><img src="../assets/photos/young-voter.jpg" alt="" style="object-position:50% 10%;"></div>
+    <div class="cell"><img src="../assets/photos/hero-nurse.jpg" alt="" style="object-position:50% 28%;"></div>
+    <div class="cell"><img src="../assets/photos/lumberjack.png" alt="" style="object-position:30% 22%;"></div>
+    <div class="cell"><img src="../assets/photos/hero-elder.jpg" alt="" style="object-position:47% 30%;"></div>
+    <div class="cell"><img src="../assets/photos/face-newcomer.png" alt="" style="object-position:55% 26%;"></div>
+    <div class="cell"><img src="../assets/photos/hero-dad.jpg" alt="" style="object-position:50% 28%;"></div>
+    <div class="cell"><img src="../assets/photos/face-townhall.png" alt="" style="object-position:52% 26%;"></div>
+  </div>
+  <div class="hero__inner">
+    <div style="max-width:50ch;">
+      <span class="eyebrow no-stars">A nonpartisan place to begin</span>
+      <h1>Most of us sense something has gone wrong with our democracy. <em>Far fewer can say what.</em></h1>
+      <p class="lede hero__sub">You don't need a degree in political science to feel it. But it helps to see how
+        the system actually works — and what citizens can still do about it.</p>
+      <div class="btn-row" style="margin-top:34px;">
+        <a class="btn btn--stamp btn--lg" href="#join">Join a Gathering</a>
+        <a class="textlink" href="#machine">See how it works <span data-icon="arrow-down" data-size="16"></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 · THE DIAGNOSIS YOU'VE BEEN MISSING ============ -->
+<section class="feeling section" data-screen-label="The diagnosis">
+  <div class="wrap">
+    <div class="grid grid-2" style="gap:56px; align-items:stretch;">
+      <div>
+        <span class="eyebrow no-stars">The diagnosis you've been missing</span>
+        <h2 class="h-lg measure" style="margin:14px 0 26px;">You've read the situation more accurately than you've been given credit for.</h2>
+        <ul class="feel-list">
+          <li>That your vote rarely changes the outcome.</li>
+          <li>That both parties seem more invested in defeating each other than in governing.</li>
+          <li>That most races are settled long before you weigh in.</li>
+        </ul>
+        <p class="prose-serif measure" style="margin-top:26px;">These are not the complaints of a cynic. They are
+          accurate readings of a system that has drifted from the people it was built to serve. The instinct that
+          something is off isn't paranoia — it's perception. What's been missing is a clear account of why, and a
+          credible idea of what to do next.</p>
+      </div>
+      <div class="photo feel-photo" aria-hidden="true">
+        <img src="../assets/photos/listening.jpg" alt="">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 · A VITAL SIGN ============ -->
+<section class="vital section" data-screen-label="Vital sign">
+  <div class="wrap">
+    <div class="vital__grid">
+      <div class="vital__num">1 in 2<small>eligible, and stays home</small></div>
+      <div>
+        <span class="dash"><i></i> A symptom, not apathy</span>
+        <p class="lede" style="color:var(--sand); margin-top:18px;">In a typical midterm, more than half of eligible
+          Americans cast no vote at all. It's tempting to call that apathy. It reads more like a verdict — a system
+          that has stopped giving people a reason to take part. A democracy in good health does not have to plead with
+          its citizens to show up.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 · WHAT'S ACTUALLY BROKEN ============ -->
+<section class="broken section" id="broken" data-screen-label="What's broken">
+  <div class="wrap">
+    <div style="max-width:62ch;">
+      <span class="eyebrow no-stars eyebrow--light">The analytical heart</span>
+      <h2 class="h-lg on-dark" style="margin:14px 0 0;">The problem isn't who you think.</h2>
+      <p class="lede" style="margin-top:20px;">It's tempting to blame the other party, or to assume the people in
+        office are uniquely corrupt. But you could replace every official tomorrow and the dysfunction would survive
+        them, because the dysfunction is structural. The rules that govern our elections are written by the two
+        parties those same elections are supposed to hold accountable.</p>
+      <p class="prose-serif" style="color:var(--sand); margin-top:6px;">They shape who can get on the ballot, how
+        district lines are drawn, and which votes ultimately decide who governs. And the hostility we feel toward one
+        another is not a side effect of that arrangement — it is useful to it. Citizens busy fighting each other are
+        not the citizens reading the fine print.</p>
+    </div>
+    <div style="margin-top:44px; max-width:56ch;">
+      <p class="broken__quote">Our division isn't the malfunction. It's the cover.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5 · HOW THE MACHINE ACTUALLY WORKS ============ -->
+<section class="section" id="machine" data-screen-label="How it works">
+  <div class="wrap">
+    <span class="eyebrow no-stars">How the machine actually works</span>
+    <h2 class="h-lg machine__lead" style="margin:14px 0 0;">An election isn't a single event. It's a sequence of filters.</h2>
+    <p class="lede machine__lead" style="margin-top:20px;">We picture Election Day as one moment — you, a ballot, a
+      decision. It's more accurate to picture a series of narrowing gates. Who is able to take part is filtered first.
+      Then who is permitted to run. Then, once the votes are in, which of them actually count toward the result. Every
+      gate is set by a rule, and every rule subtracts more people from the equation.</p>
+
+    <div class="machine">
+      <p class="machine__hint">Swipe to explore the full diagram →</p>
+      <p class="machine__explore"><i></i> Hover or tap any section to see what it does</p>
+      <div class="mtip"><b></b><span></span></div>
+      <div class="machine__stage">
+        <svg viewBox="0 0 1080 560" role="img"
+             aria-label="The representation process, also known as the electoral system, shown as two funnels feeding one ballot. The left Representation funnel begins with the total population — about 340 million people — then narrows through eligibility (about 235 million eligible to vote), structural disincentives and voting barriers into voter turnout. The right Competition funnel begins with everyone who might run — Republicans, Democrats, third parties and independents — and narrows through financial viability, primary elections and ballot access rules into the final candidates. Both feed the general election ballot, which passes through a counting method to the winner, who takes office. Bold feedback arrows run from that government — the electoral policies, norms and laws it sets — back into every filter of both funnels except the starting pools, showing where government controls the machine.">
+          <style>
+            .mt { font-family: 'Public Sans', system-ui, sans-serif; }
+            .mc { font-family: 'Cinzel', 'Times New Roman', serif; }
+            .ms { font-family: 'EB Garamond', Georgia, serif; }
+          </style>
+
+          <!-- title + pathway labels -->
+          <text class="mc" x="540" y="30" text-anchor="middle" font-size="24" letter-spacing="1.5" fill="#0d2330">THE REPRESENTATION PROCESS</text>
+          <text class="ms" x="540" y="50" text-anchor="middle" font-size="13" font-style="italic" fill="#6a7b84">aka the electoral system</text>
+
+          <text class="mc" x="40" y="66" text-anchor="start" font-size="17" fill="#09324c">REPRESENTATION</text>
+          <text class="mt" x="40" y="84" text-anchor="start" font-size="11.5" font-weight="600" fill="#36505c">Determines who has a voice in government.</text>
+
+          <text class="mc" x="1040" y="66" text-anchor="end" font-size="17" fill="#09324c">COMPETITION</text>
+          <text class="mt" x="1040" y="84" text-anchor="end" font-size="11.5" font-weight="600" fill="#36505c">Determines the choices on the ballot.</text>
+
+          <!-- LEFT funnel: representation (total population + pool + two filters) -->
+          <polygon points="40,95 143,111.3 143,278.7 40,295" fill="#15506f" stroke="#fbf3dd" stroke-width="2"/>
+          <polygon points="143,111.3 246,127.5 246,262.5 143,278.7" fill="#1f6a8c" stroke="#fbf3dd" stroke-width="2"/>
+          <polygon points="246,127.5 349,143.8 349,246.2 246,262.5" fill="#577680" stroke="#fbf3dd" stroke-width="2"/>
+          <polygon points="349,143.8 452,160 452,230 349,246.2" fill="#cb1e27" stroke="#fbf3dd" stroke-width="2"/>
+          <text class="mt" x="91" y="188" text-anchor="middle" font-size="25" font-weight="800" fill="#fdf8ec">340M</text>
+          <text class="mt" x="91" y="206" text-anchor="middle" font-size="9" font-weight="700" letter-spacing="0.3" fill="#cfe0e6">TOTAL POPULATION</text>
+          <text class="mt" x="194" y="188" text-anchor="middle" font-size="23" font-weight="800" fill="#fdf8ec">235M</text>
+          <text class="mt" x="194" y="206" text-anchor="middle" font-size="9" font-weight="700" letter-spacing="0.3" fill="#cfe0e6">ELIGIBLE TO VOTE</text>
+          <text class="mt" x="297" y="190" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fdf8ec">STRUCTURAL</text>
+          <text class="mt" x="297" y="207" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fdf8ec">DISINCENTIVES</text>
+          <text class="mt" x="400" y="190" text-anchor="middle" font-size="12" font-weight="800" fill="#fdf8ec">VOTING</text>
+          <text class="mt" x="400" y="207" text-anchor="middle" font-size="12" font-weight="800" fill="#fdf8ec">BARRIERS</text>
+
+          <!-- RIGHT funnel: competition (pool + three filters) -->
+          <polygon points="628,160 731,143.8 731,246.2 628,230" fill="#cb1e27" stroke="#fbf3dd" stroke-width="2"/>
+          <polygon points="731,143.8 834,127.5 834,262.5 731,246.2" fill="#577680" stroke="#fbf3dd" stroke-width="2"/>
+          <polygon points="834,127.5 937,111.3 937,278.7 834,262.5" fill="#1f6a8c" stroke="#fbf3dd" stroke-width="2"/>
+          <polygon points="937,111.3 1040,95 1040,295 937,278.7" fill="#15506f" stroke="#fbf3dd" stroke-width="2"/>
+          <text class="mt" x="679" y="190" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fdf8ec">BALLOT ACCESS</text>
+          <text class="mt" x="679" y="207" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fdf8ec">RULES</text>
+          <text class="mt" x="782" y="190" text-anchor="middle" font-size="13" font-weight="800" fill="#fdf8ec">PRIMARY</text>
+          <text class="mt" x="782" y="207" text-anchor="middle" font-size="13" font-weight="800" fill="#fdf8ec">ELECTIONS</text>
+          <text class="mt" x="885" y="190" text-anchor="middle" font-size="13" font-weight="800" fill="#fdf8ec">FINANCIAL</text>
+          <text class="mt" x="885" y="207" text-anchor="middle" font-size="13" font-weight="800" fill="#fdf8ec">VIABILITY</text>
+          <text class="mt" x="988" y="168" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fdf8ec">Republicans</text>
+          <text class="mt" x="988" y="184" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fdf8ec">Democrats</text>
+          <text class="mt" x="988" y="200" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fdf8ec">Third Parties</text>
+          <text class="mt" x="988" y="216" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fdf8ec">Independents</text>
+
+          <!-- connector pills: voter turnout / final candidates -->
+          <rect x="454" y="120" width="24" height="150" rx="10" fill="#09324c"/>
+          <text class="mt" x="466" y="195" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="800" letter-spacing="1" fill="#f9e2a9" transform="rotate(-90 466 195)">VOTER TURNOUT</text>
+          <rect x="602" y="120" width="24" height="150" rx="10" fill="#09324c"/>
+          <text class="mt" x="614" y="195" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="800" letter-spacing="1" fill="#f9e2a9" transform="rotate(-90 614 195)">FINAL CANDIDATES</text>
+
+          <!-- ballot card (raised above the flanking pills) -->
+          <rect x="480" y="95" width="120" height="175" rx="9" fill="#fdf8ec" stroke="#d8cfb2" stroke-width="1.5"/>
+          <rect x="482" y="99" width="116" height="60" rx="6" fill="#09324c"/>
+          <text class="mt" x="540" y="118" text-anchor="middle" font-size="13" font-weight="800" letter-spacing="0.4" fill="#f9e2a9">GENERAL</text>
+          <text class="mt" x="540" y="135" text-anchor="middle" font-size="13" font-weight="800" letter-spacing="0.4" fill="#f9e2a9">ELECTION</text>
+          <text class="mt" x="540" y="152" text-anchor="middle" font-size="13" font-weight="800" letter-spacing="0.4" fill="#f9e2a9">BALLOT</text>
+          <g fill="none" stroke="#36505c" stroke-width="1.4">
+            <rect x="494" y="178" width="12" height="12" rx="2"/>
+            <rect x="494" y="206" width="12" height="12" rx="2"/>
+            <rect x="494" y="234" width="12" height="12" rx="2"/>
+          </g>
+          <rect x="494" y="206" width="12" height="12" rx="2" fill="#cb1e27"/>
+          <path d="M496.5,212 l2.5,2.5 l4,-5" fill="none" stroke="#fdf8ec" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <g fill="#c1c1a5">
+            <rect x="514" y="182" width="74" height="3.5" rx="1.75"/>
+            <rect x="514" y="210" width="74" height="3.5" rx="1.75"/>
+            <rect x="514" y="238" width="74" height="3.5" rx="1.75"/>
+          </g>
+
+          <!-- inward connection handled by the pills above -->
+
+          <!-- center spine -->
+          <polygon points="532,279 548,279 540,291" fill="#cb1e27"/>
+          <rect x="405" y="300" width="270" height="50" rx="9" fill="#f9e2a9" stroke="#d8cfb2" stroke-width="1.5"/>
+          <text class="mt" x="540" y="320" text-anchor="middle" font-size="13" font-weight="800" letter-spacing="1.2" fill="#cb1e27">COUNTING METHOD</text>
+          <text class="ms" x="540" y="339" text-anchor="middle" font-size="13.5" fill="#0d2330">Plurality · RCV · Approval · STAR</text>
+
+          <polygon points="532,358 548,358 540,370" fill="#cb1e27"/>
+          <rect x="452" y="384" width="176" height="58" rx="11" fill="#09324c" stroke="#cb1e27" stroke-width="2"/>
+          <text class="mt" x="540" y="408" text-anchor="middle" font-size="12" font-weight="800" letter-spacing="2.5" fill="#f9e2a9">THE WINNER</text>
+          <text class="ms" x="540" y="428" text-anchor="middle" font-size="13.5" fill="#a4b6bc">takes office &amp; governs</text>
+
+          <polygon points="532,458 548,458 540,470" fill="#cb1e27"/>
+          <rect x="370" y="476" width="340" height="58" rx="11" fill="#15506f"/>
+          <text class="mc" x="540" y="501" text-anchor="middle" font-size="16" letter-spacing="2" fill="#f9e2a9">GOVERNMENT</text>
+          <text class="mt" x="540" y="521" text-anchor="middle" font-size="12" font-weight="600" letter-spacing="0.3" fill="#a4b6bc">Electoral Policies, Norms and Laws</text>
+
+          <!-- feedback: government sets every gate that follows (not the starting pools) -->
+          <g stroke="#cb1e27" stroke-width="2.6" fill="none" opacity="1" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M372,478 L194,300 V272"/>
+            <path d="M372,478 L297,300 V256"/>
+            <path d="M372,478 L400,300 V240"/>
+            <path d="M708,478 L679,300 V240"/>
+            <path d="M708,478 L782,300 V256"/>
+            <path d="M708,478 L885,300 V272"/>
+          </g>
+          <g fill="#cb1e27">
+            <polygon points="188,272 200,272 194,262"/>
+            <polygon points="291,256 303,256 297,246"/>
+            <polygon points="394,240 406,240 400,230"/>
+            <polygon points="673,240 685,240 679,230"/>
+            <polygon points="776,256 788,256 782,246"/>
+            <polygon points="879,272 891,272 885,262"/>
+          </g>
+          <line x1="14" y1="547" x2="46" y2="547" stroke="#cb1e27" stroke-width="2.6"/>
+          <text class="mt" x="52" y="551" font-size="10" font-weight="700" fill="#36505c">Feedback — government sets every gate that follows, by action or inaction</text>
+
+          <!-- hover hit-layer (on top, transparent) -->
+          <g class="hots">
+            <polygon class="hot dark" points="40,95 143,111.3 143,278.7 40,295" data-t="Total population — ~340M" data-d="Everyone living under the government's authority — roughly 340 million people. This is the whole community a representative democracy is meant to serve."/>
+            <polygon class="hot dark" points="143,111.3 246,127.5 246,262.5 143,278.7" data-t="Eligible to vote — ~235M" data-d="Who the law lets vote — known as enfranchisement. In the U.S. it has steadily expanded: to Black Americans, to women, then to ages 18–20. Still left out today: those under 18, many people with felony convictions, and legal residents who aren't citizens."/>
+            <polygon class="hot dark" points="246,127.5 349,143.8 349,246.2 246,262.5" data-t="Structural disincentives" data-d="Gerrymandered maps, winner-take-all districts and 'safe' seats make many votes feel meaningless, so millions opt out. The result is shaped before a ballot is cast."/>
+            <polygon class="hot dark" points="349,143.8 452,160 452,230 349,246.2" data-t="Voting barriers" data-d="Registration deadlines, ID laws, limited mail-in options and long lines thin the electorate again — shaping not who wins, but who gets to take part at all."/>
+            <rect class="hot dark" x="454" y="120" width="24" height="150" data-t="Voter turnout" data-d="What survives every filter on the voter side. Turnout runs roughly 60–66% of eligible voters in presidential years, but falls to about 40–50% in midterms — and lower still in the primaries that choose the nominees."/>
+            <rect class="hot light" x="480" y="95" width="120" height="175" data-t="The general election ballot" data-d="The general election ballot — where the surviving voters meet the surviving candidates. Everything upstream decides what choices appear here."/>
+            <rect class="hot dark" x="602" y="120" width="24" height="150" data-t="Final candidates" data-d="The handful of names that survive every filter on the candidate side — the only choices most voters will ever see."/>
+            <polygon class="hot dark" points="628,160 731,143.8 731,246.2 628,230" data-t="Ballot access rules" data-d="Signature counts, filing fees, sore-loser laws and fusion bans decide who can even appear on the ballot. The two major parties write these rules — and they write them to protect themselves from the competition of third parties and independents."/>
+            <polygon class="hot dark" points="731,143.8 834,127.5 834,262.5 731,246.2" data-t="Primary elections" data-d="Often party-run primaries, with turnout of just ~10–20% of eligible voters, narrow the field. A small, ideologically motivated slice picks the nominees — which fuels polarization and produces candidates who don't reflect the majority."/>
+            <polygon class="hot dark" points="834,127.5 937,111.3 937,278.7 834,262.5" data-t="Financial viability" data-d="Where major donors, PACs and dark money begin to distort the field. Money advantages the candidates willing to represent its interests — and screens out those who can't raise it, long before voters hear their names."/>
+            <polygon class="hot dark" points="937,111.3 1040,95 1040,295 937,278.7" data-t="The candidate pool" data-d="Everyone who might run — across the major parties, third parties and independents. The full field of potential candidates, before any filter."/>
+            <rect class="hot light" x="405" y="300" width="270" height="50" data-t="Counting method" data-d="How votes become a result. Plurality — most votes wins, even without a majority — is the dominant method. It creates the spoiler effect, punishing third-party and independent runs and reinforcing the two-party duopoly. Partisan legislatures almost always resist ranked-choice voting; the few places that have adopted it did so only through strong citizen-led reform efforts."/>
+            <rect class="hot dark" x="452" y="384" width="176" height="58" data-t="The winner" data-d="Whoever the rules produce takes office — and with it, the power to shape the rules of the next election. Because every filter above rewards the party faithful, winners tend to be more extreme than the average citizen. And with roughly 85% of U.S. congressional districts effectively 'safe' for one party, the general election is largely irrelevant — the real contest was the low-turnout primary."/>
+            <rect class="hot dark" x="370" y="476" width="340" height="58" data-t="Government — the rules" data-d="The winners write the electoral policies, norms and laws that govern every gate above. That's the feedback loop: power decides how power is won — by action, or by inaction."/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- foundation: the rules layer underneath -->
+      <div class="machine__found">
+        <div class="machine__found-h">
+          <b>Electoral Laws &amp; Policies</b>
+          <span>Every gate above is set — or left unfixed — by the people who hold power, and they write the rules.</span>
+        </div>
+        <div class="found-cols">
+          <div>
+            <div class="lab">On the voter's side</div>
+            <div class="chips">
+              <span>Gerrymandering</span><span>Winner-take-all</span><span>Safe districts</span>
+              <span>Registration &amp; voter ID</span><span>Felony &amp; residency rules</span>
+            </div>
+          </div>
+          <div>
+            <div class="lab">On the candidate's side</div>
+            <div class="chips">
+              <span>Ballot-access &amp; sore-loser laws</span><span>Closed primaries</span><span>Signature rules</span>
+              <span>Campaign finance</span><span>Super PACs &amp; dark money</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="machine__cap">Run the whole country through these filters — the people shut out, the choices that
+        never reach the ballot, the low-turnout primaries that settle most races in advance — and a vast electorate
+        narrows to the few names you're finally offered. Then the winners take office and <b>write the rules for the
+        next election.</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5b · THE CASE, IN TEN PARTS ============ -->
+<section class="facts section" id="ten" data-screen-label="Ten facts">
+  <div class="wrap">
+    <div style="max-width:64ch;">
+      <span class="eyebrow no-stars">The case, in ten parts</span>
+      <h2 class="h-lg" style="margin:14px 0 0;">Ten things about American democracy you were probably never taught.</h2>
+      <p class="lede" style="margin-top:18px;">None of these are secrets. They are simply rarely assembled in one place. Read them
+        together and a pattern emerges: on measure after measure, the United States isn't the model democracy — it's the
+        structural outlier. Tap any card to see why.</p>
+    </div>
+    <div class="facts__grid">
+      <div class="fcard" tabindex="0" role="button" aria-pressed="false" aria-label="Fact 01: Most congressional elections are decided before you vote. Activate to read why.">
+        <div class="fcard__inner">
+          <div class="fcard__face fcard__front">
+            <span class="fcard__tag">01 · SAFE DISTRICTS</span>
+            <h3>Most congressional elections are decided before you vote.</h3>
+            <span class="fcard__cue">Tap to see why <span data-icon="arrow-right" data-size="15"></span></span>
+            <span class="fcard__no">01</span>
+          </div>
+          <div class="fcard__face fcard__back">
+            <div class="fcard__bhead"><span class="bno">01 · SAFE DISTRICTS</span><span class="fcard__close">↩ flip back</span></div>
+            <div class="fcard__scroll">
+              <p>In roughly 85% of U.S. House districts, the dominant party's primary winner is virtually guaranteed to win the general election. The real contest happened weeks earlier — in a low-turnout primary most voters never knew about. Primary voters tend to be older, more partisan, and more ideologically intense than the average citizen, which is why elected officials are consistently more polarized than the people they represent.</p>
+              <p><em class="abroad">In most advanced democracies, proportional representation makes predetermined outcomes structurally impossible — seats follow votes rather than geographic boundaries.</em></p>
+              <p><strong>Fixing this requires more than redistricting reform. It requires replacing the winner-take-all architecture that makes safe districts inevitable in the first place.</strong></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="fcard" tabindex="0" role="button" aria-pressed="false" aria-label="Fact 02: The world’s most powerful democracy ranks near the bottom in voter turnout. Activate to read why.">
+        <div class="fcard__inner">
+          <div class="fcard__face fcard__front">
+            <span class="fcard__tag">02 · TURNOUT</span>
+            <h3>The world’s most powerful democracy ranks near the bottom in voter turnout.</h3>
+            <span class="fcard__cue">Tap to see why <span data-icon="arrow-right" data-size="15"></span></span>
+            <span class="fcard__no">02</span>
+          </div>
+          <div class="fcard__face fcard__back">
+            <div class="fcard__bhead"><span class="bno">02 · TURNOUT</span><span class="fcard__close">↩ flip back</span></div>
+            <div class="fcard__scroll">
+              <p>Presidential elections attract only 55–65% of eligible voters. Midterms drop to roughly 40–50%. <em class="abroad">Denmark, Sweden, and Australia routinely exceed 80–90%.</em> This gap is not explained by civic character — Americans are no less engaged than citizens elsewhere. It is explained by system design: registration burdens placed on individuals rather than the state, winner-take-all districts that make participation feel futile, and a two-party menu that leaves many voters feeling unrepresented.</p>
+              <p><strong>In a representative democracy, legitimacy depends on broad participation. A government elected by a third of eligible Americans has a thinner consent claim than its election result implies.</strong></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="fcard" tabindex="0" role="button" aria-pressed="false" aria-label="Fact 03: In most districts, a small minority of voters effectively choose your representative. Activate to read why.">
+        <div class="fcard__inner">
+          <div class="fcard__face fcard__front">
+            <span class="fcard__tag">03 · PRIMARIES</span>
+            <h3>In most districts, a small minority of voters effectively choose your representative.</h3>
+            <span class="fcard__cue">Tap to see why <span data-icon="arrow-right" data-size="15"></span></span>
+            <span class="fcard__no">03</span>
+          </div>
+          <div class="fcard__face fcard__back">
+            <div class="fcard__bhead"><span class="bno">03 · PRIMARIES</span><span class="fcard__close">↩ flip back</span></div>
+            <div class="fcard__scroll">
+              <p>America is one of the few democracies that holds a separate primary election before the general — a low-turnout contest in which each party selects its candidate before the public votes. Primaries typically attract only 15–20% of eligible voters, and that small electorate skews older, wealthier, more partisan, and more ideologically intense than the average citizen.</p>
+              <p>In the ~85% of House districts where one party is dominant, winning the primary is winning the seat. The decisive choice about who represents 760,000 Americans is made by a narrow, unrepresentative slice of one party's most committed voters.</p>
+              <p><em class="abroad">Most advanced democracies don't separate candidate selection from the general election this way — parties present candidates and the full electorate chooses among all of them in a single election.</em></p>
+              <p>The American primary was designed to break the grip of party bosses. It succeeded — and handed their power to ideological minorities instead. <strong>Open and top-four primaries improve who is on the menu — without fixing the kitchen that ignores the orders.</strong></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="fcard" tabindex="0" role="button" aria-pressed="false" aria-label="Fact 04: The parties competing in elections help write the rules of those elections. Activate to read why.">
+        <div class="fcard__inner">
+          <div class="fcard__face fcard__front">
+            <span class="fcard__tag">04 · CONFLICT OF INTEREST</span>
+            <h3>The parties competing in elections help write the rules of those elections.</h3>
+            <span class="fcard__cue">Tap to see why <span data-icon="arrow-right" data-size="15"></span></span>
+            <span class="fcard__no">04</span>
+          </div>
+          <div class="fcard__face fcard__back">
+            <div class="fcard__bhead"><span class="bno">04 · CONFLICT OF INTEREST</span><span class="fcard__close">↩ flip back</span></div>
+            <div class="fcard__scroll">
+              <p>In the United States, elected officials and their parties play a major role in designing electoral rules — district boundaries, ballot-access laws, primary systems, and election administration. Both major parties have used this power to protect their institutional interests and limit competition. It is the definition of a conflict of interest.</p>
+              <p><em class="abroad">Most advanced democracies resolved this during the age of democratic reform by building independent electoral commissions — Canada in 1920, Australia's AEC, virtually every European democracy thereafter. The United States never made this choice.</em></p>
+              <p><strong>Partisan control of election administration has accelerated since 2020, making independent administration the most urgent reform on this list — because losing it makes every other reform far harder.</strong></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="fcard" tabindex="0" role="button" aria-pressed="false" aria-label="Fact 05: Nearly half of all voters receive zero representation from their elected official. Activate to read why.">
+        <div class="fcard__inner">
+          <div class="fcard__face fcard__front">
+            <span class="fcard__tag">05 · WINNER-TAKE-ALL</span>
+            <h3>Nearly half of all voters receive zero representation from their elected official.</h3>
+            <span class="fcard__cue">Tap to see why <span data-icon="arrow-right" data-size="15"></span></span>
+            <span class="fcard__no">05</span>
+          </div>
+          <div class="fcard__face fcard__back">
+            <div class="fcard__bhead"><span class="bno">05 · WINNER-TAKE-ALL</span><span class="fcard__close">↩ flip back</span></div>
+            <div class="fcard__scroll">
+              <p>In a winner-take-all single-member district, a candidate winning 51% of the vote receives 100% of the representation. The 49% who voted otherwise have a representative who did not earn their vote and has no structural incentive to serve them. In safe districts the losing side may be 35–40% of voters with no representation whatsoever.</p>
+              <p><em class="abroad">Most advanced democracies solved this with proportional representation — in a five-seat district splitting 60–40, three seats go to the majority and two to the minority. Every significant bloc gains a voice, and the wasted vote is structurally eliminated.</em></p>
+              <p><strong>Winner-take-all is not an incidental feature of the American system. It is its design — and a design choice, not a constitutional requirement.</strong></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="fcard" tabindex="0" role="button" aria-pressed="false" aria-label="Fact 06: American democracy represents geography. Most democracies represent people. Activate to read why.">
+        <div class="fcard__inner">
+          <div class="fcard__face fcard__front">
+            <span class="fcard__tag">06 · GEOGRAPHY VS. PEOPLE</span>
+            <h3>American democracy represents geography. Most democracies represent people.</h3>
+            <span class="fcard__cue">Tap to see why <span data-icon="arrow-right" data-size="15"></span></span>
+            <span class="fcard__no">06</span>
+          </div>
+          <div class="fcard__face fcard__back">
+            <div class="fcard__bhead"><span class="bno">06 · GEOGRAPHY VS. PEOPLE</span><span class="fcard__close">↩ flip back</span></div>
+            <div class="fcard__scroll">
+              <p>The single-member district represents a geographic container — a territory with a boundary, a population count, and a partisan lean — rather than the people inside it. Where you live determines whether your vote matters. Democratic voters concentrated in cities win by enormous margins but waste the surplus; Republican voters spread across rural districts convert narrower pluralities into more seats. The architecture rewards efficient geographic distribution over numerical support.</p>
+              <p><em class="abroad">This is why most peer democracies abandoned single-member districts in the 20th century. Germany, Sweden, Ireland, and New Zealand moved to proportional systems precisely because geographic containers misrepresent the actual distribution of preferences.</em></p>
+              <p><strong>Redistricting reform can reduce gerrymandering. It cannot touch geographic sorting — only replacing geography with people as the unit of representation addresses the foundational failure.</strong></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="fcard" tabindex="0" role="button" aria-pressed="false" aria-label="Fact 07: Most presidents govern with the active support of roughly one-third of eligible Americans. Activate to read why.">
+        <div class="fcard__inner">
+          <div class="fcard__face fcard__front">
+            <span class="fcard__tag">07 · CONSENT</span>
+            <h3>Most presidents govern with the active support of roughly one-third of eligible Americans.</h3>
+            <span class="fcard__cue">Tap to see why <span data-icon="arrow-right" data-size="15"></span></span>
+            <span class="fcard__no">07</span>
+          </div>
+          <div class="fcard__face fcard__back">
+            <div class="fcard__bhead"><span class="bno">07 · CONSENT</span><span class="fcard__close">↩ flip back</span></div>
+            <div class="fcard__scroll">
+              <p>Election results are reported as a share of votes cast — not as a share of eligible voters. A president winning 52% of a 63%-turnout election has the active support of roughly 33% of eligible Americans. And yet that president typically claims a mandate.</p>
+              <p>The Declaration of Independence says government derives its just powers from the consent of the governed. Manufactured seat majorities and structural turnout suppression together produce governments whose consent claim is significantly thinner than the result implies.</p>
+              <p><em class="abroad">Countries with higher turnout and proportional representation produce broader genuine mandates — governing coalitions that represent 50–60% of the actual electorate rather than a plurality of a filtered one.</em></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="fcard" tabindex="0" role="button" aria-pressed="false" aria-label="Fact 08: Your member of Congress represents nearly 800,000 people. Most democracies cap it near 100,000. Activate to read why.">
+        <div class="fcard__inner">
+          <div class="fcard__face fcard__front">
+            <span class="fcard__tag">08 · DISTRICT SIZE</span>
+            <h3>Your member of Congress represents nearly 800,000 people. Most democracies cap it near 100,000.</h3>
+            <span class="fcard__cue">Tap to see why <span data-icon="arrow-right" data-size="15"></span></span>
+            <span class="fcard__no">08</span>
+          </div>
+          <div class="fcard__face fcard__back">
+            <div class="fcard__bhead"><span class="bno">08 · DISTRICT SIZE</span><span class="fcard__close">↩ flip back</span></div>
+            <div class="fcard__scroll">
+              <p>The House has been capped at 435 members since 1929, even as the U.S. population nearly tripled. Today each member represents about 760,000 constituents. <em class="abroad">The United Kingdom has roughly 103,000 per MP; Germany roughly 114,000; Canada roughly 112,000.</em> Larger constituencies make campaigns more expensive, elevate money and party infrastructure over local reputation, and weaken the direct accountability between representative and constituent.</p>
+              <p><strong>Expanding the House needs only a simple act of Congress — no amendment. It has no serious reform campaign behind it. That is revealing: it is exactly the kind of reform the establishment can afford to ignore.</strong></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="fcard" tabindex="0" role="button" aria-pressed="false" aria-label="Fact 09: Americans agree on democracy reform far more than their politicians let on. Activate to read why.">
+        <div class="fcard__inner">
+          <div class="fcard__face fcard__front">
+            <span class="fcard__tag">09 · COMMON GROUND</span>
+            <h3>Americans agree on democracy reform far more than their politicians let on.</h3>
+            <span class="fcard__cue">Tap to see why <span data-icon="arrow-right" data-size="15"></span></span>
+            <span class="fcard__no">09</span>
+          </div>
+          <div class="fcard__face fcard__back">
+            <div class="fcard__bhead"><span class="bno">09 · COMMON GROUND</span><span class="fcard__close">↩ flip back</span></div>
+            <div class="fcard__scroll">
+              <p>Large bipartisan majorities consistently support ending gerrymandering — 71%, including 63% of Republicans, in recent polling — limiting special-interest influence, strengthening ethics rules, and opening primaries to more voters. On the structural reforms most likely to improve participation, the public is ahead of the political class.</p>
+              <p><strong>The absence of reform is not explained by public opposition. It is explained by institutional resistance from the parties that benefit.</strong> Citizens who want structural reform keep finding themselves choosing between candidates who oppose it — because the primary system that selects those candidates was designed to filter out the median voter before Election Day.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="fcard" tabindex="0" role="button" aria-pressed="false" aria-label="Fact 10: Every major democracy reform in American history was started by ordinary citizens. Activate to read why.">
+        <div class="fcard__inner">
+          <div class="fcard__face fcard__front">
+            <span class="fcard__tag">10 · CITIZEN POWER</span>
+            <h3>Every major democracy reform in American history was started by ordinary citizens.</h3>
+            <span class="fcard__cue">Tap to see why <span data-icon="arrow-right" data-size="15"></span></span>
+            <span class="fcard__no">10</span>
+          </div>
+          <div class="fcard__face fcard__back">
+            <div class="fcard__bhead"><span class="bno">10 · CITIZEN POWER</span><span class="fcard__close">↩ flip back</span></div>
+            <div class="fcard__scroll">
+              <p>The direct election of senators, women's suffrage, voting rights for Black Americans, independent redistricting commissions in Michigan and California, ranked-choice voting in Maine and Alaska — none of these originated with the parties governing the system. All began with citizens organizing outside the establishment and building pressure it could not indefinitely resist.</p>
+              <p><em class="abroad">The same pattern holds abroad — New Zealand adopted proportional representation in 1996 after a citizen-led referendum overcame the resistance of both major parties.</em></p>
+              <p><strong>Reform happens when citizens aggregate around structural change, not when parties volunteer it. The establishment can calibrate the friction. It cannot manufacture the legitimacy. That power still belongs to the people.</strong></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6 · BUT THE POWER IS STILL YOURS ============ -->
+<section class="agency section" data-screen-label="The power is yours">
+  <div class="wrap">
+    <span class="eyebrow no-stars">The turn</span>
+    <h2 class="h-lg" style="margin:14px 0 0; max-width:24ch;">Every rule just described runs on one quiet assumption.</h2>
+    <p class="lede agency__lead" style="margin-top:20px;">That assumption is that citizens won't pay attention,
+      won't organize, and won't act. Most of the time it's a safe bet. It is not a law of nature.</p>
+    <p class="prose-serif agency__lead" style="margin-top:6px;">In a democracy, the parties do not manufacture their
+      own legitimacy. It is granted to them — by the people, and from no other source. That authority has never
+      actually been taken from us; it has only been left unused. And on the occasions when citizens have picked it
+      back up, and there have been many, the machine has had no choice but to yield.</p>
+    <p class="agency__claim">You are not a spectator to this system. <em>You are its source.</em></p>
+  </div>
+</section>
+
+<!-- ============ 7 · WE'RE NOT AS DIVIDED AS WE'RE TOLD ============ -->
+<section class="goodnews section" data-screen-label="Not so divided">
+  <div class="wrap">
+    <div class="center" style="max-width:66ch; margin:0 auto 8px;">
+      <span class="eyebrow no-stars" style="justify-content:center;">The objection, answered</span>
+      <h2 class="h-lg" style="margin:14px 0 0;">We are not as divided as we're told.</h2>
+      <p class="lede" style="margin:18px auto 0;">The fair objection to all of this is that we'd never agree on what
+        to do. On the cultural flashpoints that dominate our politics, that's often true. But the rules of the game
+        are a different question. On whether districts are drawn honestly, whether money is visible, whether every
+        vote is counted and honored, ordinary Democrats and ordinary Republicans want strikingly similar things. The
+        common ground isn't aspirational — it already exists.</p>
+    </div>
+
+    <svg class="conv" viewBox="0 0 880 380" role="img"
+         aria-label="A line chart. On the left, a blue line for Democratic voters sits high and a red line for Republican voters sits low — far apart on divisive issues. Moving right, the two lines curve together and merge into a single line on the question of fixing the rules of democracy.">
+      <line x1="70" y1="338" x2="810" y2="338" stroke="var(--border)" stroke-width="1.5"/>
+      <line x1="470" y1="70" x2="470" y2="338" stroke="var(--stone-300)" stroke-width="1.5" stroke-dasharray="3 6"/>
+      <path d="M110,98 C 300,98 370,180 470,200" fill="none" stroke="#4f63a8" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M110,300 C 300,300 370,220 470,200" fill="none" stroke="#c0392b" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M470,200 L 800,200" fill="none" stroke="var(--navy-900)" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="110" cy="98" r="6.5" fill="#4f63a8"/>
+      <circle cx="110" cy="300" r="6.5" fill="#c0392b"/>
+      <circle cx="470" cy="200" r="7.5" fill="var(--navy-900)"/>
+      <circle cx="800" cy="200" r="7.5" fill="var(--navy-900)"/>
+      <text x="124" y="86" font-size="17" font-weight="800" fill="#4f63a8">Ordinary Democrats</text>
+      <text x="124" y="320" font-size="17" font-weight="800" fill="#c0392b">Ordinary Republicans</text>
+      <text x="470" y="58" font-size="13" font-weight="800" letter-spacing="1.2" text-anchor="middle" fill="var(--ink-soft)">COMMON GROUND</text>
+      <text x="788" y="184" font-size="17" font-weight="800" text-anchor="end" fill="var(--navy-900)">The same things</text>
+    </svg>
+    <div class="conv__axis">
+      <div class="l"><b>On the divisive issues</b><p>We start far apart — and the noise keeps us there.</p></div>
+      <div class="r"><b>On the rules themselves</b><p>Honest maps, visible money, every vote counted. Broad agreement, left and right.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8 · THE DEMOCRACY GATHERING ============ -->
+<section class="gathering section" id="join" data-screen-label="The Democracy Gathering">
+  <div class="wrap">
+    <!-- historical grounding -->
+    <div style="max-width:64ch;">
+      <span class="eyebrow no-stars">The instrument</span>
+      <h2 class="h-lg" style="margin:14px 0 0;">American democracy has been broken before. It has always been repaired the same way.</h2>
+      <p class="lede" style="margin-top:20px;">It has been captured by political machines, narrowed by exclusion, and
+        hollowed out by money — more than once. And each time it was renewed, the renewal did not come from the top.
+        It came from citizens meeting locally to understand what had gone wrong, and to act together.</p>
+    </div>
+
+    <div class="history">
+      <div class="histcard">
+        <span class="era">1770s</span>
+        <h3>Committees of Correspondence</h3>
+        <p>Linked the colonies town by town, building a shared understanding before there was a country to defend.</p>
+      </div>
+      <div class="histcard">
+        <span class="era">1860s–1900s</span>
+        <h3>The Granges &amp; civic clubs</h3>
+        <p>Organized against the Gilded Age machines and won concrete reforms — the secret ballot and the direct primary.</p>
+      </div>
+      <div class="histcard">
+        <span class="era">1950s–1960s</span>
+        <h3>The Citizenship Schools</h3>
+        <p>Met in church basements and back rooms to teach the workings of power, and helped power the Civil Rights movement.</p>
+      </div>
+    </div>
+
+    <!-- the reveal -->
+    <div class="reveal-band">
+      <span class="kicker">Built for this moment</span>
+      <h2 class="h-lg" style="margin:12px 0 0;">The Democracy Gathering is that same instrument.</h2>
+      <p class="lede" style="margin:18px auto 0;">A small group of ordinary people — neighbors, colleagues, friends —
+        meeting in person or online to work through how our democracy actually functions, and what citizens can do
+        about it. No prior knowledge is assumed. No partisanship is welcome. The only prerequisite is caring whether
+        the game is fair.</p>
+    </div>
+
+    <div class="steps">
+      <div>
+        <span class="n">STEP 01</span>
+        <h3 class="h-md" style="font-size:1.3rem;">Join a group</h3>
+        <p>Find a Gathering near you, in person or online. Come exactly as you are.</p>
+      </div>
+      <div>
+        <span class="n">STEP 02</span>
+        <h3 class="h-md" style="font-size:1.3rem;">Work through it together</h3>
+        <p>Guided and conversational — no lectures, no experts at the front, no homework.</p>
+      </div>
+      <div>
+        <span class="n">STEP 03</span>
+        <h3 class="h-md" style="font-size:1.3rem;">Move to action</h3>
+        <p>Turn understanding into something concrete — and bring someone new along next time.</p>
+      </div>
+    </div>
+
+    <div class="signup">
+      <div class="signup__photo photo" aria-hidden="true">
+        <img src="../assets/photos/gathering-table.jpg" alt="">
+      </div>
+      <div class="signup__form">
+        <h3 class="h-md" style="margin:0 0 4px;">Find your Gathering.</h3>
+        <p style="font-family:var(--font-serif); color:var(--ink-soft); margin:0 0 22px;">Tell us where you are and how
+          you'd like to meet. We'll point you to the nearest Gathering.</p>
+        <form id="joinform" onsubmit="document.getElementById('joinok').style.display='flex';this.style.display='none';return false;">
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div><label class="u-label" for="jn">Your name</label>
+              <input id="jn" class="field" placeholder="Jane Citizen" required style="margin-top:5px;"></div>
+            <div class="field-row">
+              <div><label class="u-label" for="je">Email</label>
+                <input id="je" class="field" type="email" placeholder="jane@email.com" required style="margin-top:5px;"></div>
+              <div><label class="u-label" for="jz">ZIP code</label>
+                <input id="jz" class="field" inputmode="numeric" maxlength="5" placeholder="00000" required style="margin-top:5px;"></div>
+            </div>
+            <div>
+              <span class="u-label">How would you like to meet?</span>
+              <div class="seg">
+                <label><input type="radio" name="fmt" value="person" checked><span><span data-icon="map-pin" data-size="18"></span>In person</span></label>
+                <label><input type="radio" name="fmt" value="online"><span><span data-icon="path" data-size="18"></span>Online</span></label>
+              </div>
+            </div>
+            <button class="btn btn--stamp btn--lg" type="submit" style="margin-top:6px; width:100%;">Join a Gathering</button>
+          </div>
+        </form>
+        <div id="joinok" class="signup__ok">
+          <span class="mark">✓</span>
+          <h3 class="h-md" style="font-size:1.25rem; margin:0 0 4px;">You're in. Welcome.</h3>
+          <p style="font-family:var(--font-serif); color:var(--ink-soft); margin:0;">We'll send the Gatherings nearest
+            you within a day or two. Keep an eye on your inbox.</p>
+        </div>
+        <p class="promise" style="margin-top:18px;">Free · strictly nonpartisan · <b>no spam, ever.</b></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9 · THE CLOSE ============ -->
+<section class="close section" data-screen-label="Close">
+  <div class="wrap center" style="max-width:820px;">
+    <div class="rule--stars" style="margin-bottom:30px;"></div>
+    <h2>This is the<br><em>unfinished work.</em></h2>
+    <p class="lede" style="color:var(--sand); margin:26px auto 0; max-width:56ch;">Lincoln called self-government
+      "unfinished work," handed from one generation to the next. He meant it as a charge. Democracy does not maintain
+      itself; it lasts only as long as citizens keep choosing to pay attention and to act. That choice has always
+      started small — a few people in a room. This is our turn.</p>
+    <p class="close__q">"…the unfinished work which they who fought here have thus far so nobly advanced."
+      <span>— Abraham Lincoln, Gettysburg, 1863</span></p>
+    <div class="btn-row" style="justify-content:center; margin-top:36px;">
+      <a class="btn btn--stamp btn--lg" href="#join">Join a Gathering</a>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="icons.js"></script>
+<script src="chrome.js"></script>
+<script>
+(function(){
+  var wrap = document.querySelector('.machine');
+  if(!wrap) return;
+  var tip = wrap.querySelector('.mtip');
+  if(!tip) return;
+  var tb = tip.querySelector('b'), ts = tip.querySelector('span');
+  function move(e){
+    var r = wrap.getBoundingClientRect();
+    var x = e.clientX - r.left, y = e.clientY - r.top;
+    var tw = tip.offsetWidth, th = tip.offsetHeight;
+    var nx = x + 18, ny = y + 18;
+    if(nx + tw > r.width) nx = x - tw - 18;
+    if(nx < 6) nx = 6;
+    if(ny + th > r.height) ny = y - th - 18;
+    if(ny < 6) ny = 6;
+    tip.style.left = nx + 'px';
+    tip.style.top = ny + 'px';
+  }
+  function show(el, e){
+    tb.textContent = el.getAttribute('data-t') || '';
+    ts.textContent = el.getAttribute('data-d') || '';
+    tip.classList.add('show');
+    move(e);
+  }
+  function hide(){ tip.classList.remove('show'); }
+  wrap.querySelectorAll('.hot').forEach(function(el){
+    el.addEventListener('mouseenter', function(e){ show(el, e); });
+    el.addEventListener('mousemove', move);
+    el.addEventListener('mouseleave', hide);
+    el.addEventListener('click', function(e){ e.stopPropagation(); show(el, e); });
+  });
+  document.addEventListener('click', function(e){
+    if(!e.target.closest || !e.target.closest('.hot')) hide();
+  });
+})();
+</script>
+<script>
+(function(){
+  document.querySelectorAll('.fcard').forEach(function(card){
+    function toggle(){
+      var on = card.classList.toggle('flipped');
+      card.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    card.addEventListener('click', toggle);
+    card.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(); }
+    });
+    // let users read/scroll the back without flipping it away
+    var sc = card.querySelector('.fcard__scroll');
+    if(sc) sc.addEventListener('click', function(e){ e.stopPropagation(); });
+  });
+})();
+</script>
+</body>
+</html>

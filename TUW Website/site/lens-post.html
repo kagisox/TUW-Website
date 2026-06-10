@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Brand" name="The Lens — article template" subtitle="The Lens — single dispatch (template)" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who narrowed it to two? — The Lens — The Unfinished Work</title>
+<meta name="description" content="A bitter race dominates the headlines. The quieter question is where the two candidates came from — and what the answer says about citizens versus parties.">
+<link rel="icon" href="../assets/logo/favicon.svg">
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="../foundations.css">
+<link rel="stylesheet" href="site.css">
+<style>
+  /* ---------- article header ---------- */
+  .ahead { background:var(--parchment); border-bottom:1px solid var(--border); }
+  .ahead__inner { max-width:760px; margin:0 auto; padding:48px 32px 40px; }
+  .ahead__back { font-family:var(--font-sans); font-weight:700; font-size:13.5px; color:var(--navy-700);
+    text-decoration:none; display:inline-flex; align-items:center; gap:7px; }
+  .ahead__back:hover { color:var(--brick-600); text-decoration:none; }
+  .ftag { display:inline-flex; align-items:center; gap:6px; font-family:var(--font-sans);
+    font-weight:800; font-size:11px; letter-spacing:0.1em; text-transform:uppercase;
+    padding:5px 11px; border-radius:var(--radius-pill); color:var(--cream); }
+  .ftag[data-f="primaries"] { background:var(--brick-600); }
+  .ahead__kicker { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-top:24px; }
+  .ahead h1 { font-family:var(--font-sans); font-weight:800; letter-spacing:-0.025em; line-height:1.08;
+    font-size:clamp(2rem,4.2vw,3.1rem); color:var(--ink); margin:18px 0 0; text-wrap:balance; }
+  .ahead__dek { font-family:var(--font-serif); font-size:clamp(1.2rem,2vw,1.45rem); line-height:1.5;
+    color:var(--ink-soft); margin:18px 0 0; }
+  .ahead__byline { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-top:24px;
+    font-family:var(--font-sans); font-size:13.5px; color:var(--ink-faint); }
+  .ahead__byline .dot { width:3px; height:3px; border-radius:50%; background:var(--stone-400); }
+
+  /* ---------- article body ---------- */
+  .article { max-width:680px; margin:0 auto; padding:56px 32px 24px; }
+  .article > p { font-family:var(--font-serif); font-size:1.2rem; line-height:1.72; color:var(--ink); margin:0 0 1.3em; }
+  .article > p:first-child::first-letter { font-family:var(--font-display); font-weight:800; float:left;
+    font-size:4.1rem; line-height:0.78; padding:6px 12px 0 0; color:var(--brick-600); }
+  .article h2 { font-family:var(--font-sans); font-weight:800; letter-spacing:-0.018em; line-height:1.15;
+    font-size:1.7rem; color:var(--ink); margin:1.8em 0 0.5em; }
+  .article strong { font-weight:700; }
+  .article em { font-style:italic; }
+
+  .told-lens { margin:36px 0; border:1px solid var(--border); border-radius:var(--radius-lg); overflow:hidden; }
+  .told-lens > div { padding:24px 28px; }
+  .told-lens .told { background:var(--bg-subtle); border-bottom:1px solid var(--border); }
+  .told-lens .lens { background:var(--navy-900); color:var(--cream); }
+  .told-lens .lab { font-family:var(--font-sans); font-weight:800; font-size:11.5px; letter-spacing:0.12em;
+    text-transform:uppercase; display:inline-flex; align-items:center; gap:8px; }
+  .told-lens .told .lab { color:var(--ink-faint); }
+  .told-lens .lens .lab { color:var(--brick-300); }
+  .told-lens p { font-family:var(--font-serif); font-size:17px; line-height:1.55; margin:12px 0 0; }
+  .told-lens .told p { color:var(--ink-soft); }
+  .told-lens .lens p { color:var(--sand); }
+  .told-lens .lens strong { color:var(--cream); }
+
+  .pullquote { font-family:var(--font-serif); font-style:italic; font-size:clamp(1.4rem,2.6vw,1.9rem);
+    line-height:1.32; color:var(--ink); border-left:3px solid var(--brick-600); padding-left:26px;
+    margin:36px 0; text-wrap:pretty; }
+
+  /* what a citizen can do */
+  .dolist { background:var(--bg-elevated); border:1px solid var(--border); border-top:4px solid var(--renew);
+    border-radius:var(--radius-lg); padding:30px 32px; margin:40px 0; }
+  .dolist h2 { margin:0 0 6px; font-size:1.45rem; }
+  .dolist ul { list-style:none; padding:0; margin:18px 0 0; display:flex; flex-direction:column; gap:14px; }
+  .dolist li { display:flex; gap:13px; align-items:flex-start; font-family:var(--font-serif); font-size:17px;
+    line-height:1.5; color:var(--ink); }
+  .dolist li [data-icon] { color:var(--renew); flex:none; margin-top:3px; }
+
+  /* end strip */
+  .endcta { background:var(--navy-900); color:var(--cream); border-radius:var(--radius-lg);
+    padding:clamp(28px,4vw,44px); text-align:center; }
+  .article-foot { max-width:680px; margin:0 auto; padding:8px 32px 72px; }
+  .related { max-width:760px; margin:0 auto; padding:0 32px 72px; }
+  .related a { text-decoration:none; }
+</style>
+</head>
+<body data-page="lens">
+
+<div id="site-nav"></div>
+
+<!-- ARTICLE HEADER -->
+<header class="ahead" data-screen-label="Article header">
+  <div class="ahead__inner">
+    <a class="ahead__back" href="lens.html"><span data-icon="arrow-right" data-size="15" style="transform:rotate(180deg)"></span> All dispatches</a>
+    <div class="ahead__kicker">
+      <span class="ftag" data-f="primaries">Primaries</span>
+      <span style="font-family:var(--font-sans); font-weight:700; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-faint);">This week's lens</span>
+    </div>
+    <h1>Everyone's arguing about the two candidates. Almost no one's asking who narrowed it to two.</h1>
+    <p class="ahead__dek">A bitter, expensive race is dominating the headlines, and both sides insist the other is
+      the real threat to democracy. It's worth stepping back to ask a quieter question: where did these two names
+      actually come from?</p>
+    <div class="ahead__byline">
+      <span>The Lens — a recurring dispatch</span><span class="dot"></span>
+      <span>June 1, 2026</span><span class="dot"></span>
+      <span>6 min read</span>
+    </div>
+  </div>
+</header>
+
+<!-- ARTICLE BODY -->
+<article class="article">
+  <p>Open any news app this week and the race is impossible to miss. Two candidates, a fortune in advertising, and a
+    shared message from both camps: the other side is the real danger, and this election is the last chance to stop
+    it. The coverage is wall-to-wall, and almost all of it is aimed at one question — which of these two should win?</p>
+
+  <p>It's a fair question. But it quietly assumes a much larger one has already been settled: how did the choice get
+    narrowed to exactly these two people in the first place? That part rarely makes the news, because it happened
+    months ago, in rooms most voters never entered.</p>
+
+  <h2>Where the two names came from</h2>
+
+  <p>Long before the general election, each party ran a primary. Turnout in those primaries was a fraction of the
+    electorate — and the voters who did show up were, on average, more partisan and more ideologically committed than
+    the public at large. In a district drawn to favor one party, that primary <em>was</em> the decisive contest; the
+    general election merely ratifies it. Add the cost of mounting a credible campaign, which screens out anyone who
+    can't raise serious money early, and the field narrows further still.</p>
+
+  <p>By the time the two nominees emerge, a series of filters has already done its work. None of those filters are
+    visible in the campaign ads. All of them shaped who you're allowed to choose between.</p>
+
+  <div class="told-lens">
+    <div class="told">
+      <span class="lab"><span data-icon="warning-circle" data-size="16"></span>The story you're handed</span>
+      <p>Two candidates, far apart, each framed as the last line of defense against the other. The only choice that
+        seems to matter is the one between the two people still standing in November.</p>
+    </div>
+    <div class="lens">
+      <span class="lab"><span data-icon="path" data-size="16"></span>Through the lens</span>
+      <p>Both names survived the same machine — low-turnout primaries, a safe-seat map, an early money gate.
+        <strong>The contest was shaped before either candidate appeared.</strong> The real divide isn't between the
+        two of them. It's between citizens and the rules that kept the choice this narrow.</p>
+    </div>
+  </div>
+
+  <p class="pullquote">The fight on your screen is loud precisely because the decisions that mattered most were made
+    quietly, somewhere else.</p>
+
+  <h2>Why the framing works on us</h2>
+
+  <p>A contest between two enemies is gripping. It pulls attention, raises money, and rewards the outlets that cover
+    it as a war. But that same framing has a side effect: as long as we're consumed by the fight between the parties,
+    no one is examining the structure that produced the matchup. The anger is not a distraction from the system —
+    it's part of how the system protects itself.</p>
+
+  <p>This is the move The Lens tries to make every week. Not to tell you which candidate to dislike less, but to point
+    at the part of the machine the headline is standing on, and to ask the question the coverage skips.</p>
+
+  <!-- WHAT A CITIZEN CAN DO -->
+  <div class="dolist">
+    <h2>What a citizen can do</h2>
+    <p style="font-family:var(--font-serif); font-size:16.5px; color:var(--ink-soft); margin:0;">Outrage is the
+      system's renewable fuel. A next step is what it can't manufacture for you.</p>
+    <ul>
+      <li><span data-icon="caret-right" data-size="18"></span>Find out when your district's primary actually happens — and what its turnout was last cycle. That number is the real size of the decision.</li>
+      <li><span data-icon="caret-right" data-size="18"></span>Ask any candidate where they stand on the structural reforms: open primaries, independent redistricting, how we count the votes.</li>
+      <li><span data-icon="caret-right" data-size="18"></span>Bring the question to a room. A Democracy Gathering is two hours spent on one part of this machine, with neighbors instead of pundits.</li>
+    </ul>
+  </div>
+
+  <p>The candidates will be gone after November. The machine that chose them will still be here, drawing the next
+    map and setting the next primary. That's the part worth our attention — and the part still within our reach.</p>
+</article>
+
+<!-- END CTA -->
+<div class="article-foot">
+  <div class="endcta">
+    <span class="eyebrow eyebrow--light" style="justify-content:center;">Turn understanding into action</span>
+    <h2 class="h-lg on-dark" style="margin:14px 0 0; font-size:clamp(1.6rem,3vw,2.2rem);">See the whole machine in one sitting.</h2>
+    <p class="lede" style="color:var(--sand); margin:14px auto 0; max-width:46ch;">A Democracy Gathering walks a small
+      group through how our elections really work — and what citizens can do about it.</p>
+    <div class="btn-row" style="justify-content:center; margin-top:24px;">
+      <a class="btn btn--accent btn--lg" href="index.html#join">Join a Gathering</a>
+    </div>
+  </div>
+</div>
+
+<!-- RELATED -->
+<section class="related" data-screen-label="Related dispatches">
+  <span class="eyebrow no-stars">Keep reading</span>
+  <div class="grid grid-2" style="margin-top:20px;">
+    <a class="tile tile--link" href="lens.html">
+      <span class="ftag" data-f="primaries" style="background:var(--navy-700)">Redistricting</span>
+      <h3 class="h-md" style="font-size:1.18rem; margin:14px 0 0;">A governor vetoed a district map. Here's the question nobody asked.</h3>
+      <p style="margin-top:8px;">Who gets to draw the lines at all — and why that power so rarely sits with anyone neutral.</p>
+    </a>
+    <a class="tile tile--link" href="lens.html">
+      <span class="ftag" data-f="primaries" style="background:var(--barn-800)">Money</span>
+      <h3 class="h-md" style="font-size:1.18rem; margin:14px 0 0;">"The most expensive race in history." Again.</h3>
+      <p style="margin-top:8px;">Why the cost of competing keeps climbing — and who that quietly screens out.</p>
+    </a>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="icons.js"></script>
+<script src="chrome.js"></script>
+</body>
+</html>

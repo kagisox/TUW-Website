@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Unfinished Work — Democracy is Unfinished Work</title>
+<meta name="description" content="A nonpartisan citizen movement for democratic renewal. Understand the representation system, gather with neighbors, and help build a democracy that represents all of us.">
+<link rel="icon" href="../assets/logo/favicon.svg">
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="../foundations.css">
+<link rel="stylesheet" href="site.css">
+<style>
+  /* ---- hero ---- */
+  .hero { position: relative; overflow: hidden; background: var(--parchment); }
+  .hero__inner { position: relative; max-width: 1180px; margin: 0 auto; padding: 92px 32px 84px; }
+  .hero h1 { font-family: var(--font-sans); font-weight: 800; letter-spacing: -0.025em;
+    font-size: clamp(2.9rem, 7vw, 6rem); line-height: 0.98; color: var(--ink); margin: 20px 0 0; max-width: 16ch; }
+  .hero h1 em { font-style: normal; color: var(--brick-600); }
+  .hero__sub { margin-top: 26px; }
+  .hero__art { position: absolute; right: 0; top: 0; bottom: 0; width: 42%; }
+  .hero__art::after { content: ""; position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(to right, var(--parchment) 0%, rgba(251,243,221,0.15) 26%, transparent 55%); }
+  .hero__art > img { position: absolute; inset: 0; }
+  @media (max-width: 1040px){ .hero__art { display:none; } .hero h1 { max-width: none; } }
+
+  /* ---- machine teaser ---- */
+  .machine { background: var(--navy-900); color: var(--cream); }
+  .funnel { display: flex; flex-direction: column; gap: 10px; }
+  .funnel__bar { position: relative; height: 64px; border-radius: 4px; display: flex; align-items: center;
+    padding: 0 20px; color: var(--cream); font-family: var(--font-sans); }
+  .funnel__bar b { font-weight: 800; font-size: 19px; }
+  .funnel__bar span { margin-left: auto; font-size: 13px; color: var(--sand); font-family: var(--font-mono); }
+  .funnel__drop { text-align: center; color: var(--steel-300); }
+
+  /* ---- practices ---- */
+  .pillrow { display:grid; grid-template-columns: repeat(3,1fr); gap: 0; border: 1px solid var(--border);
+    border-radius: var(--radius-lg); overflow: hidden; background: var(--bg-elevated); }
+  .pillrow > a { padding: 34px 30px; text-decoration: none; color: inherit; border-right: 1px solid var(--border);
+    transition: background var(--dur-base); display: block; }
+  .pillrow > a:last-child { border-right: none; }
+  .pillrow > a:hover { background: var(--bg-subtle); text-decoration: none; }
+  @media (max-width: 940px){ .pillrow { grid-template-columns: 1fr; } .pillrow > a { border-right: none; border-bottom: 1px solid var(--border); } }
+
+  /* ---- gathering card ---- */
+  .gcard { display:flex; gap:18px; align-items:center; background: var(--bg-elevated); border:1px solid var(--border);
+    border-radius: var(--radius-md); padding: 18px 20px; }
+  .gdate { flex:none; width:72px; text-align:center; background: var(--navy-900); color: var(--cream);
+    border-radius: var(--radius-sm); padding: 10px 0; }
+  .gdate .m { font-family: var(--font-sans); font-weight:800; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color: var(--steel-300); }
+  .gdate .d { font-family: var(--font-display); font-weight:800; font-size:28px; line-height:1; color: var(--cream); }
+</style>
+</head>
+<body data-page="">
+
+<div id="site-nav"></div>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero__art photo" aria-hidden="true">
+    <img src="../assets/photos/young-voter.jpg" alt="">
+  </div>
+  <div class="hero__inner">
+    <span class="eyebrow">A nonpartisan movement for democratic renewal</span>
+    <h1>Democracy is <em>Unfinished Work.</em></h1>
+    <p class="lede hero__sub">It was never meant to run itself. Every generation has to learn how the
+      system works, see where representation is breaking down, and do the patient work of repair —
+      together, as neighbors, in public.</p>
+    <div class="btn-row" style="margin-top:34px;">
+      <a class="btn btn--stamp btn--lg" href="representation-system.html">See the Representation System <span data-icon="arrow-right" data-size="18"></span></a>
+      <a class="btn btn--outline btn--lg" href="gatherings.html">Find a gathering</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THESIS STRIP ============ -->
+<section style="background:var(--brick-600);">
+  <div class="wrap" style="padding:30px 32px; display:flex; align-items:center; gap:22px; flex-wrap:wrap; justify-content:center; text-align:center;">
+    <span class="h-md" style="color:var(--cream); margin:0;">Reform is patriotism.</span>
+    <span style="font-family:var(--font-serif); font-style:italic; font-size:19px; color:#fbe3c8;">We're not afraid of the flag — we're here to live up to it.</span>
+  </div>
+</section>
+
+<!-- ============ THE REPRESENTATION SYSTEM (central concept) ============ -->
+<section class="machine section" id="machine">
+  <div class="wrap">
+    <div class="grid grid-2" style="gap:56px; align-items:center;">
+      <div class="reveal">
+        <span class="eyebrow eyebrow--light">Our central idea</span>
+        <h2 class="h-lg" style="margin:14px 0 0;">The Representation System</h2>
+        <p class="lede" style="margin-top:18px;">Elections are not magic and they are not an accident.
+          They are a <strong style="color:var(--cream)">machine</strong> — a system of laws, maps, money, and rules
+          that takes in a whole population and outputs the people who hold power.</p>
+        <p class="prose-serif" style="color:var(--sand); font-size:1.1rem; margin-top:14px;">
+          Once you can see the machine, you can see exactly where it leaks representation —
+          and exactly which parts a community can fix.</p>
+        <div class="btn-row" style="margin-top:26px;">
+          <a class="btn btn--accent btn--lg" href="representation-system.html">Explore the machine <span data-icon="arrow-right" data-size="18"></span></a>
+        </div>
+      </div>
+      <div class="reveal funnel" aria-hidden="true">
+        <div class="funnel__bar" style="background:var(--steel-500);"><b>340M</b><span>total population</span></div>
+        <div class="funnel__drop" data-icon="caret-down" data-size="20"></div>
+        <div class="funnel__bar" style="background:var(--steel-400); width:88%; color:var(--navy-950);"><b>235M</b><span style="color:var(--navy-800)">eligible to vote</span></div>
+        <div class="funnel__drop" data-icon="caret-down" data-size="20"></div>
+        <div class="funnel__bar" style="background:var(--brick-700); width:64%;"><b>~158M</b><span>registered</span></div>
+        <div class="funnel__drop" data-icon="caret-down" data-size="20"></div>
+        <div class="funnel__bar" style="background:var(--brick-600); width:46%;"><b>Turnout</b><span>barriers &amp; rules</span></div>
+        <div class="funnel__drop" data-icon="caret-down" data-size="20"></div>
+        <div class="funnel__bar" style="background:var(--barn-900); width:30%;"><b>21%</b><span>elects the winner</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 21% STAT ============ -->
+<section style="background:var(--bg-subtle); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+  <div class="wrap" style="padding:58px 32px; display:grid; grid-template-columns:auto 1fr; gap:40px; align-items:center;">
+    <div class="statnum" style="font-size:clamp(4.5rem,10vw,8rem);">21%</div>
+    <p class="prose-serif" style="margin:0; font-size:clamp(1.3rem,2.4vw,1.9rem); line-height:1.35; color:var(--ink);">
+      The average election winner is chosen by just <strong>21% of the people they represent.</strong>
+      When most of us aren't really in the room, the result isn't broken by accident — it's built that way.
+      The rules can be changed.</p>
+  </div>
+</section>
+
+<!-- ============ THREE PRACTICES ============ -->
+<section class="section">
+  <div class="wrap">
+    <div class="reveal" style="max-width:720px;">
+      <span class="eyebrow">How the work gets done</span>
+      <h2 class="h-lg" style="margin:14px 0 0;">Learn it. Gather around it. Repair it.</h2>
+      <p class="lede" style="margin-top:16px;">A durable movement does three things at once — and keeps doing them, year after year.</p>
+    </div>
+    <div class="pillrow reveal" style="margin-top:42px;">
+      <a href="representation-system.html">
+        <div class="tile__icon" style="color:var(--head)" data-icon="book-open" data-size="40"></div>
+        <h3 class="h-md">Educate</h3>
+        <p style="font-family:var(--font-serif);color:var(--ink-soft);font-size:17px;line-height:1.5;margin:8px 0 14px;">Understand the representation system — plainly, without spin or jargon.</p>
+        <span class="nav__link" style="padding:0;color:var(--brick-600);font-weight:700;">The machine →</span>
+      </a>
+      <a href="gatherings.html">
+        <div class="tile__icon" style="color:var(--heart)" data-icon="users-three" data-size="40"></div>
+        <h3 class="h-md">Gather</h3>
+        <p style="font-family:var(--font-serif);color:var(--ink-soft);font-size:17px;line-height:1.5;margin:8px 0 14px;">Meet neighbors in living rooms and libraries to turn knowledge into trust.</p>
+        <span class="nav__link" style="padding:0;color:var(--brick-600);font-weight:700;">Gatherings →</span>
+      </a>
+      <a href="support.html">
+        <div class="tile__icon" style="color:var(--hands)" data-icon="hand-heart" data-size="40"></div>
+        <h3 class="h-md">Repair</h3>
+        <p style="font-family:var(--font-serif);color:var(--ink-soft);font-size:17px;line-height:1.5;margin:8px 0 14px;">Back the structural reforms that make every vote count — and renew, deeper.</p>
+        <span class="nav__link" style="padding:0;color:var(--brick-600);font-weight:700;">Support →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GATHERINGS TEASER ============ -->
+<section class="section" style="background:var(--navy-800);">
+  <div class="wrap on-dark">
+    <div class="grid grid-2" style="gap:48px; align-items:center;">
+      <div class="reveal">
+        <span class="eyebrow eyebrow--light">It's a team sport</span>
+        <h2 class="h-lg" style="margin:14px 0 0;">Democracy happens in rooms with other people.</h2>
+        <p class="lede" style="margin-top:16px;">A gathering is a small, structured meeting — two hours, a dozen
+          neighbors, one part of the machine. No experience required. No party line. Just citizens
+          learning to govern themselves again.</p>
+        <a class="btn btn--stamp btn--lg" href="gatherings.html" style="margin-top:24px;">Find a gathering near you</a>
+      </div>
+      <div class="reveal" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="gcard">
+          <div class="gdate"><div class="m">Jun</div><div class="d">12</div></div>
+          <div><div class="h-md" style="font-size:18px;margin:0;">How a primary really works</div>
+            <div style="font-family:var(--font-serif);color:var(--ink-soft);font-size:15px;margin-top:3px;">Columbus, OH · Whetstone Library · 6:30pm</div></div>
+        </div>
+        <div class="gcard">
+          <div class="gdate"><div class="m">Jun</div><div class="d">18</div></div>
+          <div><div class="h-md" style="font-size:18px;margin:0;">Maps &amp; power: redistricting 101</div>
+            <div style="font-family:var(--font-serif);color:var(--ink-soft);font-size:15px;margin-top:3px;">Online · Open to all · 8:00pm ET</div></div>
+        </div>
+        <div class="gcard">
+          <div class="gdate"><div class="m">Jun</div><div class="d">25</div></div>
+          <div><div class="h-md" style="font-size:18px;margin:0;">Host training: start a circle</div>
+            <div style="font-family:var(--font-serif);color:var(--ink-soft);font-size:15px;margin-top:3px;">Online · For new hosts · 7:00pm ET</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESOURCES TEASER ============ -->
+<section class="section">
+  <div class="wrap">
+    <div class="reveal" style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px;">
+      <div style="max-width:620px;">
+        <span class="eyebrow">Take it with you</span>
+        <h2 class="h-lg" style="margin:14px 0 0;">A library for self-government.</h2>
+        <p class="lede" style="margin-top:14px;">Free, nonpartisan explainers, one-pagers, and discussion guides — ready to read, print, and share.</p>
+      </div>
+      <a class="btn btn--outline" href="resources.html">Browse resources <span data-icon="arrow-right" data-size="16"></span></a>
+    </div>
+    <div class="grid grid-3 reveal" style="margin-top:40px;">
+      <a class="tile tile--link" href="resources.html">
+        <div class="tile__icon" data-icon="file-text" data-size="34"></div>
+        <h3 class="h-md" style="font-size:19px;">Explainers</h3>
+        <p>The machine, part by part — primaries, maps, money, and ballots.</p>
+      </a>
+      <a class="tile tile--link" href="resources.html">
+        <div class="tile__icon" data-icon="chats-circle" data-size="34"></div>
+        <h3 class="h-md" style="font-size:19px;">Discussion guides</h3>
+        <p>Everything a host needs to run a two-hour gathering.</p>
+      </a>
+      <a class="tile tile--link" href="resources.html">
+        <div class="tile__icon" data-icon="graduation-cap" data-size="34"></div>
+        <h3 class="h-md" style="font-size:19px;">The glossary</h3>
+        <p>Plain definitions for the words that shape who holds power.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ JOIN CTA ============ -->
+<section style="background:var(--navy-950); color:var(--cream);">
+  <div class="wrap" style="padding:84px 32px; text-align:center;">
+    <span class="eyebrow eyebrow--light" style="justify-content:center;">Join the work</span>
+    <h2 class="h-display" style="color:var(--cream); font-size:clamp(2.2rem,5vw,3.4rem); margin:16px 0 0;">This is the long work.<br>Start where you stand.</h2>
+    <p class="lede" style="color:var(--sand); margin:18px auto 0; text-align:center;">Add your name and your ZIP. We'll send a first lesson, the gatherings near you, and one small thing you can do this month.</p>
+    <form class="btn-row" style="justify-content:center; margin-top:30px;" onsubmit="this.querySelector('.ok').style.display='inline-flex';this.querySelector('input').value='';return false;">
+      <input class="field" placeholder="ZIP code" inputmode="numeric" maxlength="5" style="max-width:160px;text-align:center;background:var(--paper-white);">
+      <button class="btn btn--stamp btn--lg" type="submit">Join the work</button>
+      <span class="ok tag tag--steel" style="display:none;align-items:center;gap:6px;"><span data-icon="check-circle" data-size="16"></span> Welcome aboard</span>
+    </form>
+    <p style="font-family:var(--font-sans);font-size:12.5px;color:var(--steel-300);margin-top:22px;">Nonpartisan · no party affiliation required · we never sell your information.</p>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="icons.js"></script>
+<script src="chrome.js"></script>
+</body>
+</html>

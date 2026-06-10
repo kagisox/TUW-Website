@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Brand" name="The Reform Landscape — Terrain" subtitle="Refined standalone terrain map" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Reform Landscape — a citizen's map</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="reform-landscape.css">
+<style>
+  html, body { margin: 0; background: #e7e2d3; }
+  body { padding: 40px 24px; display: flex; justify-content: center; }
+  .sheet {
+    width: 1320px; max-width: 100%; background: var(--parchment);
+    box-shadow: 0 30px 80px rgba(9,50,76,0.20); position: relative;
+  }
+</style>
+</head>
+<body>
+<template id="__bundler_thumbnail">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <rect width="100" height="100" fill="#09324c"/>
+    <rect x="30" y="30" width="8" height="40" fill="#1f6a8c"/>
+    <rect x="42" y="30" width="8" height="40" fill="#577680"/>
+    <rect x="54" y="30" width="8" height="40" fill="#cb1e27"/>
+    <rect x="66" y="30" width="8" height="40" fill="#a8761e"/>
+    <rect x="28" y="72" width="44" height="6" rx="2" fill="#f9e2a9"/>
+  </svg>
+</template>
+<div class="sheet"><div id="root"></div></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="reform-shared.jsx"></script>
+<script type="text/babel" src="reform-concept-a.jsx"></script>
+<script type="text/babel">
+  ReactDOM.createRoot(document.getElementById("root")).render(<ConceptA />);
+</script>
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Candidate Funnel — How representation is shaped | The Unfinished Work</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{ margin:0; background:#e3ddcd; }
+  body{ padding:40px 22px; display:flex; justify-content:center;
+    font-family:var(--font-sans); color:var(--ink); -webkit-font-smoothing:antialiased; }
+  .sheet{ width:1600px; max-width:100%; background:var(--parchment); position:relative;
+    box-shadow:0 30px 90px rgba(9,50,76,.22); }
+  .sheet::before{ content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+    opacity:.045; mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    background-size:180px 180px; }
+  .keyline{ height:5px; background:var(--brick-600); position:relative; z-index:1; }
+  .pad{ position:relative; z-index:1; padding:44px 56px 40px; }
+
+  /* header */
+  .kicker{ font-weight:700; font-size:14px; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--brick-600); display:inline-flex; align-items:center; gap:13px; margin:0 0 16px; }
+  .kicker::before{ content:""; width:30px; height:3px; background:var(--brick-600); border-radius:2px; }
+  .head-row{ display:flex; justify-content:space-between; align-items:flex-end; gap:54px; }
+  h1{ font-weight:800; letter-spacing:-.02em; font-size:46px; line-height:1.03; margin:0;
+    color:var(--ink); max-width:20ch; }
+  h1 em{ font-style:normal; color:var(--navy-700); }
+  .standfirst{ font-family:var(--font-serif); font-size:19.5px; line-height:1.5; color:var(--ink-soft);
+    margin:0; max-width:46ch; flex:none; width:560px; padding-bottom:4px; }
+
+  /* diagram */
+  .diagram{ margin-top:30px; }
+  .diagram svg{ display:block; width:100%; height:auto; }
+
+  /* footer insight */
+  .insight{ margin:30px 0 0; padding-top:24px; border-top:2px solid var(--ink);
+    display:flex; align-items:baseline; gap:18px; }
+  .insight .mark{ font-family:var(--font-display); font-weight:700; font-size:15px;
+    letter-spacing:.14em; color:var(--brick-600); white-space:nowrap; padding-top:2px; }
+  .insight p{ font-family:var(--font-serif); font-style:italic; font-size:21px; line-height:1.45;
+    color:var(--ink-soft); margin:0; max-width:none; }
+  .insight p b{ font-style:normal; color:var(--ink); font-weight:700; }
+</style>
+</head>
+<body>
+<template id="__bundler_thumbnail">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <rect width="100" height="100" fill="#fbf3dd"/>
+    <path d="M14 26 L52 47 L52 53 L14 74 Z" fill="#73929c"/>
+    <path d="M52 47 L86 30 L86 70 L52 53 Z" fill="#cb1e27" opacity="0.85"/>
+    <circle cx="78" cy="50" r="11" fill="#09324c"/>
+  </svg>
+</template>
+
+<div class="sheet">
+  <div class="keyline"></div>
+  <div class="pad">
+
+    <div class="head-row">
+      <div>
+        <p class="kicker">The candidate funnel</p>
+        <h1>The field is narrowed long before <em>the public makes its choice.</em></h1>
+      </div>
+      <p class="standfirst">Representation is shaped in stages. By the time a single name reaches office, a large and varied pool of possible representatives has been filtered, filtered again, and finally amplified into one.</p>
+    </div>
+
+    <div class="diagram" id="diagram"></div>
+
+    <div class="insight">
+      <span class="mark">THE INSIGHT</span>
+      <p>The representative who emerges is the <b>product of several filtering stages</b> &mdash; not simply the direct expression of the public.</p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+(function(){
+  const NS = "http://www.w3.org/2000/svg";
+  const W = 1600, H = 700;
+  const cy = 286;               // funnel centerline
+  const TOP = 56, BOT = 516;    // pool full extent
+  const hMax = (BOT-TOP)/2;     // 230
+
+  // seeded RNG (deterministic)
+  function mulberry32(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+  const rnd = mulberry32(20260605);
+
+  // diverse candidate palette (TUW brand + framework accents)
+  const POOL_COLORS = ["#15506f","#1f6a8c","#577680","#73929c","#4f63a8","#3f7a3f","#e07a35","#cb1e27","#9a9a7e","#b3171f"];
+
+  // envelope half-height at a given x (converging funnel)
+  const X_POOL_R = 248, X_NECK = 1004, H_NECK = 42;
+  function half(x){
+    if(x <= X_POOL_R) return hMax;
+    if(x >= X_NECK) return H_NECK;
+    return hMax - (x - X_POOL_R)/(X_NECK - X_POOL_R) * (hMax - H_NECK);
+  }
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="A funnel diagram showing a diverse pool of candidates narrowed by campaign finance and primaries, then amplified by winner-take-all into one representative.">`;
+
+  // ---- defs ----
+  svg += `<defs>
+    <linearGradient id="ampfill" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#cb1e27" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#cb1e27" stop-opacity="0.13"/>
+    </linearGradient>
+    <radialGradient id="repglow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#cb1e27" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#cb1e27" stop-opacity="0"/>
+    </radialGradient>
+  </defs>`;
+
+  // ---- funnel envelope fill ----
+  svg += `<path d="M40 ${cy-hMax} L${X_POOL_R} ${cy-hMax} L${X_NECK} ${cy-H_NECK} L${X_NECK} ${cy+H_NECK} L${X_POOL_R} ${cy+hMax} L40 ${cy+hMax} Z"
+    fill="#73929c" fill-opacity="0.07" stroke="none"/>`;
+
+  // ---- amplifier wedge (expanding, distinct from filters) ----
+  const X_AMP_END = 1372;
+  svg += `<path d="M${X_NECK} ${cy-H_NECK} L${X_AMP_END} ${cy-hMax} L${X_AMP_END} ${cy+hMax} L${X_NECK} ${cy+H_NECK} Z"
+    fill="url(#ampfill)"/>`;
+
+  // ---- chevron walls (the brand device) ----
+  const wall = (pts,color,w,op)=>`<polyline points="${pts}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" opacity="${op}"/>`;
+  // converging
+  svg += wall(`40,${cy-hMax} ${X_POOL_R},${cy-hMax} ${X_NECK},${cy-H_NECK}`, "#0e425e", 2.5, .9);
+  svg += wall(`40,${cy+hMax} ${X_POOL_R},${cy+hMax} ${X_NECK},${cy+H_NECK}`, "#0e425e", 2.5, .9);
+  // diverging amplifier walls (red, lighter)
+  svg += wall(`${X_NECK},${cy-H_NECK} ${X_AMP_END},${cy-hMax}`, "#cb1e27", 2.5, .7);
+  svg += wall(`${X_NECK},${cy+H_NECK} ${X_AMP_END},${cy+hMax}`, "#cb1e27", 2.5, .7);
+
+  // ---- helper: dot ----
+  function dot(x,y,r,fill,op){ return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${fill}" opacity="${op==null?1:op}"/>`; }
+
+  // ---- STAGE: the pool (diverse, abundant) ----
+  // grid + jitter inside pool block
+  let dots = "";
+  (function pool(){
+    const x0=58, x1=238, cols=9, rows=14; // ~126
+    const dx=(x1-x0)/(cols-1), dy=(BOT-TOP-16)/(rows-1);
+    for(let r=0;r<rows;r++) for(let c=0;c<cols;c++){
+      const x = x0 + c*dx + (rnd()-.5)*9;
+      const y = TOP+8 + r*dy + (rnd()-.5)*9;
+      const col = POOL_COLORS[(Math.floor(rnd()*POOL_COLORS.length))];
+      dots += dot(x,y,5.4,col,0.92);
+    }
+  })();
+
+  // ---- post-filter-1 band (fewer) ----
+  (function post1(){
+    const xc=566, bandW=110, n=46;
+    const h=half(xc)-16;
+    const cols=4, rows=Math.ceil(n/cols);
+    const dy=(2*h)/(rows-1);
+    let k=0;
+    for(let r=0;r<rows;r++) for(let c=0;c<cols;c++){
+      if(k++>=n) break;
+      const x = xc - bandW/2 + c*(bandW/(cols-1)) + (rnd()-.5)*10;
+      const y = cy - h + r*dy + (rnd()-.5)*8;
+      const col = POOL_COLORS[(Math.floor(rnd()*POOL_COLORS.length))];
+      dots += dot(x,y,5.6,col,0.94);
+    }
+  })();
+
+  // ---- post-filter-2 band (a handful) ----
+  const survivors = [];
+  (function post2(){
+    const xc=892, n=7, h=half(xc)-14;
+    for(let i=0;i<n;i++){
+      const x = xc + (i%2? 16:-16) + (rnd()-.5)*8;
+      const y = cy - h + i*(2*h/(n-1));
+      const col = POOL_COLORS[2 + (i%5)];
+      dots += dot(x,y,7,col,0.96);
+    }
+    // survivors entering amplifier (compressed near neck)
+    const xs = X_NECK-8, hh=H_NECK-8, m=5;
+    for(let i=0;i<m;i++){
+      const y = cy - hh + i*(2*hh/(m-1));
+      survivors.push({x:xs,y:y,col:POOL_COLORS[2+(i%5)]});
+    }
+  })();
+
+  // ---- eliminated (neutral, drifting aside — no doom) ----
+  function eliminated(xStart,yBase,count,dir){
+    let s="";
+    for(let i=0;i<count;i++){
+      const x = xStart + (rnd()-.4)*70 + i*4;
+      const y = yBase + dir*(14 + rnd()*70 + i*2.5);
+      const r = 4.4 - rnd()*1.2;
+      s += dot(x,y,r,"#9a9a7e",0.30 - i*0.01);
+    }
+    return s;
+  }
+  let elim = "";
+  elim += eliminated(430, cy+half(430)+10, 11, +1);
+  elim += eliminated(430, cy-half(430)-10, 6, -1);
+  elim += eliminated(770, cy+half(770)+10, 8, +1);
+  elim += eliminated(770, cy-half(770)-10, 4, -1);
+
+  // ---- FILTER GATES ----
+  function gate(x,num,accent){
+    const h=half(x);
+    let s = `<g>`;
+    // translucent band
+    s += `<rect x="${x-13}" y="${cy-h}" width="26" height="${2*h}" rx="13" fill="${accent}" fill-opacity="0.10"/>`;
+    // dashed membrane
+    s += `<line x1="${x}" y1="${cy-h}" x2="${x}" y2="${cy+h}" stroke="${accent}" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round" opacity="0.85"/>`;
+    // sieve ticks (inward chevrons) at intervals
+    for(let yy=cy-h+18; yy<=cy+h-18; yy+=26){
+      s += `<path d="M${x-7} ${yy-5} L${x} ${yy} L${x-7} ${yy+5}" fill="none" stroke="${accent}" stroke-width="1.6" opacity="0.5"/>`;
+    }
+    // number badge at top of gate
+    s += `<circle cx="${x}" cy="${cy-h-22}" r="15" fill="${accent}"/>`;
+    s += `<text x="${x}" y="${cy-h-22}" class="badge">${num}</text>`;
+    s += `</g>`;
+    return s;
+  }
+
+  // ---- AMPLIFIER + representative ----
+  function amplifier(){
+    const rx=1262, ry=cy, R=86;
+    let s = `<g>`;
+    // survivor lines: one bold to rep, others fade out
+    survivors.forEach((sv,i)=>{
+      const chosen = (i===2);
+      if(chosen){
+        s += `<line x1="${sv.x}" y1="${sv.y}" x2="${rx-R}" y2="${ry}" stroke="#cb1e27" stroke-width="3" opacity="0.85"/>`;
+      } else {
+        const ex = sv.x + 150, ey = sv.y + (sv.y<cy? -34: 34);
+        s += `<line x1="${sv.x}" y1="${sv.y}" x2="${ex}" y2="${ey}" stroke="#9a9a7e" stroke-width="1.6" opacity="0.5" stroke-dasharray="2 6"/>`;
+        s += dot(ex,ey,3.2,"#9a9a7e",0.28);
+      }
+      s += dot(sv.x,sv.y,6,sv.col,0.96);
+    });
+    // amplification rings (output >> input) — expanding to fill the district
+    [124,160,200,232].forEach((r,i)=>{
+      s += `<circle cx="${rx}" cy="${ry}" r="${r}" fill="none" stroke="#cb1e27" stroke-width="${2-i*0.3}" opacity="${0.22-i*0.045}"/>`;
+    });
+    // glow + representative disc
+    s += `<circle cx="${rx}" cy="${ry}" r="${R+40}" fill="url(#repglow)"/>`;
+    s += `<circle cx="${rx}" cy="${ry}" r="${R}" fill="#09324c"/>`;
+    s += `<circle cx="${rx}" cy="${ry}" r="${R}" fill="none" stroke="#cb1e27" stroke-width="3"/>`;
+    // person silhouette (simple geometry, cream)
+    s += `<circle cx="${rx}" cy="${ry-24}" r="20" fill="#f9e2a9"/>`;
+    s += `<path d="M${rx-38} ${ry+46} a38 38 0 0 1 76 0 Z" fill="#f9e2a9"/>`;
+    // pedestal / seat
+    s += `<rect x="${rx-58}" y="${ry+R+10}" width="116" height="9" rx="3" fill="#0e425e"/>`;
+    s += `<rect x="${rx-40}" y="${ry+R+19}" width="80" height="7" rx="3" fill="#0e425e" opacity="0.55"/>`;
+    s += `</g>`;
+    return s;
+  }
+
+  // ---- count tags above each stage ----
+  function countTag(x,label){
+    return `<text x="${x}" y="34" class="count">${label}</text>`;
+  }
+
+  // ---- bottom labels ----
+  function label(x,num,title,lines,accent){
+    let s = `<g>`;
+    s += `<line x1="${x}" y1="558" x2="${x}" y2="580" stroke="${accent}" stroke-width="2"/>`;
+    s += `<text x="${x}" y="600" class="ltitle" fill="${accent}">${title}</text>`;
+    lines.forEach((ln,i)=>{ s += `<text x="${x}" y="${624+i*21}" class="lcap">${ln}</text>`; });
+    s += `</g>`;
+    return s;
+  }
+
+  // assemble (order = z-stacking)
+  svg += elim;
+  svg += dots;
+  svg += amplifier();
+  svg += gate(430, "01", "#15506f");
+  svg += gate(770, "02", "#15506f");
+
+  // counts
+  svg += countTag(148, "MANY");
+  svg += countTag(566, "FEWER");
+  svg += countTag(892, "A HANDFUL");
+  svg += countTag(1262, "ONE");
+
+  // bottom labels
+  svg += label(148, "", "THE POOL", ["Many people could","represent a district —","a wide range of views,","backgrounds & experience."], "#0e425e");
+  svg += label(430, "01", "CAMPAIGN FINANCE", ["Funding, networks &","infrastructure decide who","can realistically compete.","Fewer remain."], "#15506f");
+  svg += label(770, "02", "PRIMARY ELECTIONS", ["Party activists & the most","engaged voters select","among them. Only a","handful survive."], "#15506f");
+  svg += label(1150, "03", "WINNER-TAKE-ALL", ["A near-equal few enter —","one is amplified into the","single voice of the whole","district. The rest disappear."], "#cb1e27");
+  svg += label(1440, "", "REPRESENTATION", ["One representative.","Full authority for","the entire district."], "#0e425e");
+
+  svg += `</svg>`;
+
+  const wrap = document.getElementById('diagram');
+  wrap.innerHTML = svg;
+
+  // text styles (inline so they apply within injected svg)
+  const st = document.createElement('style');
+  st.textContent = `
+    #diagram .badge{ font-family:var(--font-sans); font-weight:800; font-size:14px; fill:#f9e2a9;
+      text-anchor:middle; dominant-baseline:central; }
+    #diagram .count{ font-family:var(--font-display); font-weight:700; font-size:15px; letter-spacing:.14em;
+      fill:#6a7b84; text-anchor:middle; }
+    #diagram .ltitle{ font-family:var(--font-sans); font-weight:800; font-size:15px; letter-spacing:.05em;
+      text-anchor:middle; }
+    #diagram .lcap{ font-family:var(--font-serif); font-size:14.5px; fill:#36505c; text-anchor:middle; }
+  `;
+  document.head.appendChild(st);
+})();
+</script>
+</body>
+</html>

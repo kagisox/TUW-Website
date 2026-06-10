@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Brand" name="Homepage Citizens Collage" subtitle="8-person civic collage, warm grade" viewport="1320x900" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Unfinished Work — Citizens Collage (homepage lead)</title>
+<meta name="description" content="A nonpartisan collage of eight American citizens — curious and concerned about democracy across the political and cultural spectrum. Homepage lead image for The Unfinished Work.">
+<link rel="icon" href="../assets/logo/favicon.svg">
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="../foundations.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--parchment);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  /* ----------------------------------------------------------------
+     PAGE CHROME  (not part of the exportable image)
+     ---------------------------------------------------------------- */
+  .page { max-width: 1320px; margin: 0 auto; padding: 56px 28px 80px; }
+  .page__head { max-width: 70ch; margin: 0 auto 30px; text-align: center; }
+  .page__eyebrow {
+    font-family: var(--font-sans); font-weight: 700; font-size: 13px;
+    letter-spacing: var(--tracking-mono); text-transform: uppercase; color: var(--brick-600);
+    margin: 0 0 12px;
+  }
+  .page__title {
+    font-family: var(--font-sans); font-weight: 800; letter-spacing: -0.02em;
+    font-size: clamp(1.7rem, 3.4vw, 2.6rem); line-height: 1.06; color: var(--ink); margin: 0;
+  }
+  .page__note {
+    font-family: var(--font-serif); font-size: 17px; line-height: 1.55; color: var(--ink-soft);
+    margin: 16px auto 0; max-width: 60ch;
+  }
+
+  /* ----------------------------------------------------------------
+     COLLAGE  (the deliverable — screenshot THIS element)
+     ---------------------------------------------------------------- */
+  .collage-frame {
+    position: relative;
+    width: 100%;
+    background: var(--parchment);
+    box-shadow: var(--shadow-md);
+  }
+  .collage-frame[data-frame="on"] {
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--brick-600);
+  }
+
+  .collage {
+    --seam: 4px;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    grid-template-areas:
+      "young worker worker lumber lumber talk"
+      "young nurse  woman  dad    elder  elder";
+    gap: var(--seam);
+    aspect-ratio: 1600 / 720;
+    background: var(--parchment);   /* shows through the seams */
+    overflow: hidden;
+  }
+  .collage[data-seams="off"] { --seam: 0px; }
+
+  .cell {
+    position: relative;
+    overflow: hidden;
+    background: var(--navy-900);
+  }
+  .cell > img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* photo grade — three registers, set on .collage[data-treat] */
+  .collage[data-treat="warm"]  .cell > img { filter: saturate(0.82) contrast(1.04) sepia(0.14) brightness(1.01); }
+  .collage[data-treat="color"] .cell > img { filter: saturate(0.98) contrast(1.02) brightness(1.01); }
+  .collage[data-treat="duo"]   .cell > img { filter: grayscale(1) contrast(1.06) brightness(1.02); }
+
+  /* navy duotone wash, per cell, only in duo mode */
+  .cell::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    opacity: 0; transition: opacity var(--dur-base) var(--ease-standard);
+    background: linear-gradient(150deg, var(--steel-500), var(--navy-900) 80%);
+    mix-blend-mode: multiply;
+  }
+  .collage[data-treat="duo"] .cell::after { opacity: 0.86; }
+
+  /* gentle shared warm wash so 8 photos cohere (warm + duo only) */
+  .collage[data-treat="warm"] .cell::before,
+  .collage[data-treat="duo"]  .cell::before {
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: radial-gradient(120% 120% at 50% 30%, transparent 55%, rgba(9,50,76,0.16) 100%);
+  }
+  .collage[data-treat="warm"] .cell::before {
+    background:
+      radial-gradient(130% 130% at 50% 28%, transparent 60%, rgba(9,50,76,0.14) 100%),
+      linear-gradient(0deg, rgba(249,226,169,0.07), rgba(249,226,169,0.07));
+  }
+
+  /* paper grain over the whole collage */
+  .collage::after {
+    content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none;
+    opacity: 0; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/></svg>");
+    background-size: 180px 180px;
+  }
+  .collage[data-grain="on"]::after { opacity: 0.10; }
+
+  /* cell placement */
+  .c-young  { grid-area: young;  }
+  .c-worker { grid-area: worker; }
+  .c-lumber { grid-area: lumber; }
+  .c-talk   { grid-area: talk;   }
+  .c-nurse  { grid-area: nurse;  }
+  .c-woman  { grid-area: woman;  }
+  .c-dad    { grid-area: dad;    }
+  .c-elder  { grid-area: elder;  }
+
+  /* ---- optional headline overlay ---- */
+  .collage__overlay {
+    position: absolute; inset: 0; z-index: 6; pointer-events: none;
+    display: none; align-items: flex-end;
+    padding: clamp(28px, 4.5vw, 64px);
+    background: linear-gradient(90deg, rgba(9,50,76,0.92) 0%, rgba(9,50,76,0.72) 30%, rgba(9,50,76,0.18) 56%, transparent 74%);
+  }
+  .collage-frame[data-overlay="on"] .collage__overlay { display: flex; }
+  .collage__overlay .ov-eyebrow {
+    font-family: var(--font-sans); font-weight: 800; font-size: clamp(11px, 1.1vw, 14px);
+    letter-spacing: var(--tracking-mono); text-transform: uppercase; color: var(--cream);
+    margin: 0 0 14px;
+  }
+  .collage__overlay .ov-head {
+    font-family: var(--font-sans); font-weight: 800; letter-spacing: -0.025em;
+    font-size: clamp(1.6rem, 3.6vw, 3.4rem); line-height: 1.02; color: var(--parchment);
+    margin: 0; max-width: 17ch; text-shadow: 0 2px 18px rgba(5,20,30,0.45);
+  }
+  .collage__overlay .ov-head em { font-style: normal; color: var(--brick-500); }
+
+  /* ---- staggered assemble on load (respectful, one-shot) ---- */
+  @media (prefers-reduced-motion: no-preference) {
+    .collage[data-anim="on"] .cell {
+      opacity: 0; transform: translateY(10px) scale(1.015);
+      animation: cellIn 620ms var(--ease-out) forwards;
+    }
+    .collage[data-anim="on"] .c-young  { animation-delay: 40ms; }
+    .collage[data-anim="on"] .c-worker { animation-delay: 110ms; }
+    .collage[data-anim="on"] .c-lumber { animation-delay: 180ms; }
+    .collage[data-anim="on"] .c-talk   { animation-delay: 250ms; }
+    .collage[data-anim="on"] .c-nurse  { animation-delay: 200ms; }
+    .collage[data-anim="on"] .c-woman  { animation-delay: 270ms; }
+    .collage[data-anim="on"] .c-dad    { animation-delay: 340ms; }
+    .collage[data-anim="on"] .c-elder  { animation-delay: 410ms; }
+  }
+  @keyframes cellIn { to { opacity: 1; transform: none; } }
+
+  /* caption strip under the image (page chrome, not exported) */
+  .legend {
+    margin: 18px auto 0; max-width: 1100px;
+    display: flex; flex-wrap: wrap; gap: 8px 10px; justify-content: center;
+  }
+  .legend span {
+    font-family: var(--font-sans); font-weight: 600; font-size: 12.5px; color: var(--ink-soft);
+    background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-pill);
+    padding: 5px 12px;
+  }
+  .legend span i { font-style: normal; color: var(--brick-600); margin-right: 6px; font-weight: 800; }
+
+  /* ---------- responsive reflow ---------- */
+  @media (max-width: 900px) {
+    .collage {
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+      grid-template-areas:
+        "young  worker"
+        "lumber talk"
+        "nurse  woman"
+        "dad    elder";
+      aspect-ratio: 2 / 3;
+    }
+  }
+  @media (max-width: 520px) {
+    .page { padding: 36px 16px 64px; }
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+
+<script type="text/babel">
+const { useState } = React;
+
+const PEOPLE = [
+  { cls: "c-young",  src: "../assets/photos/young-voter.jpg", pos: "50% 20%", alt: "Young first-time voter at a polling place beside the flag" },
+  { cls: "c-worker", src: "../assets/photos/hero-worker.jpg", pos: "50% 34%", alt: "Construction worker in a hard hat, mountain country" },
+  { cls: "c-lumber", src: "../assets/photos/lumberjack.png", pos: "28% 24%", alt: "Rural outdoorsman with an axe in the woods" },
+  { cls: "c-talk",   src: "../assets/photos/face-newcomer.png", pos: "55% 22%", alt: "Professional in glasses at a civic gathering" },
+  { cls: "c-nurse",  src: "../assets/photos/hero-nurse.jpg", pos: "50% 30%", alt: "Nurse in scrubs in a hospital corridor" },
+  { cls: "c-woman",  src: "../assets/photos/face-townhall.png", pos: "54% 28%", alt: "Citizen listening intently at a town-hall meeting" },
+  { cls: "c-dad",    src: "../assets/photos/hero-dad.jpg", pos: "50% 30%", alt: "Middle-aged suburban father outside his home" },
+  { cls: "c-elder",  src: "../assets/photos/hero-elder.jpg", pos: "47% 32%", alt: "Older woman at home among family photographs" },
+];
+
+const LEGEND = [
+  "First-time voter", "Tradesman", "Rural West", "Newcomer",
+  "Healthcare", "Town hall", "Suburban parent", "Elder",
+];
+
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "treatment": "warm",
+  "seams": true,
+  "grain": true,
+  "frame": true,
+  "overlay": false
+}/*EDITMODE-END*/;
+
+function App() {
+  const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+
+  return (
+    <div className="page">
+      <header className="page__head">
+        <p className="page__eyebrow">Homepage lead · nonpartisan</p>
+        <h1 className="page__title">Most of us sense something has gone wrong. All of us have a stake in it.</h1>
+        <p className="page__note">
+          Eight neighbors — curious and concerned about American self-government — across age, region,
+          work, and the political spectrum. Toggle <b>Tweaks</b> to change the grade, seams, or add a headline overlay.
+        </p>
+      </header>
+
+      <div
+        className="collage-frame"
+        data-frame={t.frame ? "on" : "off"}
+        data-overlay={t.overlay ? "on" : "off"}
+      >
+        <div
+          className="collage"
+          data-treat={t.treatment}
+          data-seams={t.seams ? "on" : "off"}
+          data-grain={t.grain ? "on" : "off"}
+          data-anim="on"
+        >
+          {PEOPLE.map((p) => (
+            <div key={p.cls} className={"cell " + p.cls}>
+              <img src={p.src} alt={p.alt} style={{ objectPosition: p.pos }} loading="eager" />
+            </div>
+          ))}
+          <div className="collage__overlay">
+            <div>
+              <p className="ov-eyebrow">We the People</p>
+              <p className="ov-head">Democracy is <em>everyone's</em> unfinished work.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="legend" aria-hidden="true">
+        {LEGEND.map((l, i) => <span key={i}><i>★</i>{l}</span>)}
+      </div>
+
+      <TweaksPanel title="Tweaks">
+        <TweakSection label="Photo grade" />
+        <TweakRadio
+          label="Treatment" value={t.treatment}
+          options={["color", "warm", "duo"]}
+          onChange={(v) => setTweak("treatment", v)}
+        />
+        <TweakToggle label="Paper grain" value={t.grain} onChange={(v) => setTweak("grain", v)} />
+
+        <TweakSection label="Layout" />
+        <TweakToggle label="Parchment seams" value={t.seams} onChange={(v) => setTweak("seams", v)} />
+        <TweakToggle label="Stamp frame" value={t.frame} onChange={(v) => setTweak("frame", v)} />
+
+        <TweakSection label="Message" />
+        <TweakToggle label="Headline overlay" value={t.overlay} onChange={(v) => setTweak("overlay", v)} />
+      </TweaksPanel>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

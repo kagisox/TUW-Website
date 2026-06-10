@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Representational Fidelity — a conceptual model | The Unfinished Work</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{ margin:0; background:#e3ddcd; }
+  body{ padding:40px 22px; display:flex; justify-content:center;
+    font-family:var(--font-sans); color:var(--ink); -webkit-font-smoothing:antialiased; }
+  .sheet{ width:1600px; max-width:100%; background:var(--parchment); position:relative;
+    box-shadow:0 30px 90px rgba(9,50,76,.22); }
+  .sheet::before{ content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+    opacity:.045; mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    background-size:180px 180px; }
+  .keyline{ height:5px; background:var(--brick-600); position:relative; z-index:1; }
+  .pad{ position:relative; z-index:1; padding:44px 56px 38px; }
+
+  .kicker{ font-weight:700; font-size:14px; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--brick-600); display:inline-flex; align-items:center; gap:13px; margin:0 0 16px; }
+  .kicker::before{ content:""; width:30px; height:3px; background:var(--brick-600); border-radius:2px; }
+  .head-row{ display:flex; justify-content:space-between; align-items:flex-end; gap:54px; }
+  h1{ font-weight:800; letter-spacing:-.02em; font-size:43px; line-height:1.06; margin:0;
+    color:var(--ink); max-width:21ch; }
+  h1 em{ font-style:normal; color:var(--brick-600); }
+  .standfirst{ font-family:var(--font-serif); font-size:18.5px; line-height:1.5; color:var(--ink-soft);
+    margin:0; flex:none; width:560px; padding-bottom:4px; }
+  .standfirst b{ font-style:normal; font-weight:700; color:var(--ink); }
+
+  .chart{ margin-top:22px; }
+  .chart svg{ display:block; width:100%; height:auto; }
+
+  .note{ margin:18px 0 0; padding-top:22px; border-top:2px solid var(--ink);
+    display:flex; align-items:baseline; gap:18px; }
+  .note .mark{ font-family:var(--font-display); font-weight:700; font-size:15px;
+    letter-spacing:.14em; color:var(--brick-600); white-space:nowrap; padding-top:2px; }
+  .note p{ font-family:var(--font-serif); font-style:italic; font-size:19px; line-height:1.5;
+    color:var(--ink-soft); margin:0; }
+  .note p b{ font-style:normal; color:var(--ink); font-weight:700; }
+</style>
+</head>
+<body>
+<template id="__bundler_thumbnail">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <rect width="100" height="100" fill="#fbf3dd"/>
+    <path d="M15 26 L40 30 L62 36 L85 40" fill="none" stroke="#15506f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M15 26 L40 36 L62 46 L85 80" fill="none" stroke="#cb1e27" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="15" cy="26" r="5" fill="#09324c"/>
+  </svg>
+</template>
+
+<div class="sheet">
+  <div class="keyline"></div>
+  <div class="pad">
+
+    <div class="head-row">
+      <div>
+        <p class="kicker">A conceptual model · Representational fidelity</p>
+        <h1>Representation passes through a chain of filters &mdash; <em>and one amplifier.</em></h1>
+      </div>
+      <p class="standfirst">Treat the electorate as the original signal and government as the final output. Each institution passes that signal through with some loss. The early losses are modest &mdash; but the way a system finally allocates power can magnify them dramatically. <b>This is a conceptual model, not a measurement.</b></p>
+    </div>
+
+    <div class="chart" id="chart"></div>
+
+    <div class="note">
+      <span class="mark">THE THESIS</span>
+      <p>The most important source of divergence is not where distortion first appears &mdash; it is <b>where the electoral system amplifies it into governing power.</b></p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function renderChart(cfg){
+  cfg = cfg || {};
+  const W=1600, H=792;
+  const PL=215, PR=1215, PT=176, PB=606;
+  const F_TOP=100, F_BOT=38;
+  const yOf = f => PT + (F_TOP-f)/(F_TOP-F_BOT)*(PB-PT);
+
+  // five points; first segment is the shared Candidate-Emergence pool, final point is Government Representation
+  const axis = ["Electorate","Candidate\nEmergence","Finance\nRegulation","Party Selection\nProcess","General Election\nProcess"];
+  const n = axis.length;
+  // non-uniform: candidate emergence is a narrower opening segment
+  const segW = [0.155, 0.265, 0.275, 0.305];
+  const xv = [PL]; { let acc=PL; segW.forEach(w=>{ acc+=w*(PR-PL); xv.push(acc); }); }
+
+  // conceptual fidelity (NO numbers shown). Both identical through candidate emergence, then diverge.
+  const usFinal = (cfg.usFinal==null?44:cfg.usFinal);
+  const advFinal = (cfg.advFinal==null?82:cfg.advFinal);
+  const usFinance = (cfg.usFinance==null?80:cfg.usFinance);
+  const usParty   = (cfg.usParty==null?70:cfg.usParty);
+  const advFinance= (cfg.advFinance==null?95:cfg.advFinance);
+  const advParty  = (cfg.advParty==null?88:cfg.advParty);
+  const USA = [100, 97, usFinance, usParty, usFinal];
+  const ADV = [100, 97, advFinance, advParty, advFinal];
+  const NAVY="#15506f", RED="#cb1e27", INK="#0d2330";
+  const PU = xv.map((x,i)=>[x, yOf(USA[i])]);
+  const PA = xv.map((x,i)=>[x, yOf(ADV[i])]);
+  const poly = P => P.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ");
+  const midX = i => (xv[i]+xv[i+1])/2;
+
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="A conceptual line chart of representational fidelity from the electorate to government. The United States and a typical advanced democracy begin together and lose modest fidelity through finance regulation and party selection (the filters); at the general-election stage the United States falls sharply under winner-take-all while the advanced democracy stays stable under proportional representation (the amplifier), so a small earlier gap becomes a large final gap.">`;
+
+  s += `<defs>
+    <linearGradient id="gapwash" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="${RED}" stop-opacity="0.03"/>
+      <stop offset="1" stop-color="${RED}" stop-opacity="0.13"/>
+    </linearGradient>
+    <linearGradient id="ampzone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="${RED}" stop-opacity="0.0"/>
+      <stop offset="1" stop-color="${RED}" stop-opacity="0.07"/>
+    </linearGradient>
+  </defs>`;
+
+  // ===== bookends: hug the plot's vertical boundaries — lines start at the electorate wall, end at the representation wall =====
+  if(cfg.showBookends!==false) (function(){
+    const bw=40, by0=PT, bh=PB-PT;
+    // LEFT — the electorate (the public: many), just outside the left boundary
+    const lx=168;
+    s += `<rect x="${lx}" y="${by0}" width="${bw}" height="${bh}" rx="11" fill="#577680"/>`;
+    for(let r=0;r<4;r++) for(let c=0;c<3;c++){
+      s += `<circle cx="${lx+11+c*9}" cy="${by0+18+r*9}" r="2.2" fill="#fbf3dd" opacity="0.9"/>`;
+    }
+    s += `<text transform="translate(${lx+bw/2},${by0+bh/2}) rotate(-90)" class="bookend">THE ELECTORATE</text>`;
+    // RIGHT — the representation outcome, split: citizens (top) vs organized interests (bottom)
+    const rx=1222, rbw=46, rcx=rx+rbw/2, r=11;
+    const yB = yOf(60); // below this level, organized interests dominate the representation
+    s += `<path d="M${rx} ${by0+r} Q${rx} ${by0} ${rx+r} ${by0} H${rx+rbw-r} Q${rx+rbw} ${by0} ${rx+rbw} ${by0+r} V${yB} H${rx} Z" fill="#09324c"/>`;
+    s += `<path d="M${rx} ${yB} H${rx+rbw} V${PB-r} Q${rx+rbw} ${PB} ${rx+rbw-r} ${PB} H${rx+r} Q${rx} ${PB} ${rx} ${PB-r} Z" fill="#97702f"/>`;
+    s += `<line x1="${rx}" y1="${yB}" x2="${rx+rbw}" y2="${yB}" stroke="#fbf3dd" stroke-width="2"/>`;
+    s += `<text transform="translate(${rcx},${(by0+yB)/2}) rotate(-90)" class="bookend">CITIZENS</text>`;
+    s += `<text transform="translate(${rcx},${(yB+PB)/2}) rotate(-90)" class="bookendsm">ORGANIZED INTERESTS</text>`;
+  })();
+
+  // amplifier zone shading (final section — the general election)
+  if(cfg.showGap!==false) s += `<rect x="${xv[3]}" y="${PT}" width="${xv[4]-xv[3]}" height="${PB-PT}" fill="url(#ampzone)"/>`;
+
+  // ===== regime brackets: FILTERS | AMPLIFIER =====
+  const by = 132;
+  function bracket(x1,x2,label,sub,color){
+    let g = `<line x1="${x1}" y1="${by}" x2="${x2}" y2="${by}" stroke="${color}" stroke-width="1.5" opacity="0.6"/>`;
+    g += `<line x1="${x1}" y1="${by}" x2="${x1}" y2="${by+8}" stroke="${color}" stroke-width="1.5" opacity="0.6"/>`;
+    g += `<line x1="${x2}" y1="${by}" x2="${x2}" y2="${by+8}" stroke="${color}" stroke-width="1.5" opacity="0.6"/>`;
+    g += `<text x="${(x1+x2)/2}" y="${by-16}" class="brklab" fill="${color}">${label}</text>`;
+    g += `<text x="${(x1+x2)/2}" y="${by-2}" class="brksub">${sub}</text>`;
+    return g;
+  }
+  s += bracket(xv[1], xv[3], "THE FILTERS", "modest early losses", "#6a7b84");
+  s += bracket(xv[3], xv[4], "THE AMPLIFIER", "small differences become large", RED);
+
+  // vertical guides
+  for(let i=0;i<n;i++){
+    s += `<line x1="${xv[i]}" y1="${PT-6}" x2="${xv[i]}" y2="${PB}" stroke="#0e425e" stroke-opacity="0.10" stroke-width="1"/>`;
+  }
+
+  // full-fidelity reference
+  s += `<line x1="${PL}" y1="${PT}" x2="${PR}" y2="${PT}" stroke="#0e425e" stroke-width="1.5" stroke-dasharray="2 6" opacity="0.55"/>`;
+  // HIGH FIDELITY label sits outside the chart, pointing to the top of the representation box
+  // HIGH FIDELITY label sits outside the chart, pointing to the top of the citizens zone
+  s += `<circle cx="1245" cy="${PT}" r="3" fill="#0e425e"/>`;
+  s += `<path d="M1245 ${PT} H1300" fill="none" stroke="#0e425e" stroke-width="1" opacity="0.45"/>`;
+  s += `<text x="1306" y="${PT-2}" class="reftop">HIGH FIDELITY</text>`;
+  s += `<text x="1306" y="${PT+14}" class="refsub">government mirrors the electorate</text>`;
+  // LOW FIDELITY label — the inverse: what citizens lose, organized interests gain
+  s += `<circle cx="1245" cy="${PB}" r="3" fill="#97702f"/>`;
+  s += `<path d="M1245 ${PB} H1300" fill="none" stroke="#97702f" stroke-width="1" opacity="0.5"/>`;
+  s += `<text x="1306" y="${PB-3}" class="reftopO">LOW FIDELITY</text>`;
+  s += `<text x="1306" y="${PB+12}" class="refsub">organized interests gain ground &mdash;</text>`;
+  s += `<text x="1306" y="${PB+27}" class="refsub">parties · the wealthy · business</text>`;
+
+  // y-axis label — runs vertically adjacent to the electorate box
+  s += `<text class="ylab" transform="translate(${PL-72},${(PT+PB)/2}) rotate(-90)">CITIZEN REPRESENTATION</text>`;
+
+  // gap wash between the two lines
+  const washPath = "M"+poly(PU).split(" ").join(" L")+" L"+[...PA].reverse().map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" L")+" Z";
+  if(cfg.showGap!==false) s += `<path d="${washPath}" fill="url(#gapwash)"/>`;
+
+  // (amplification cue removed)
+
+
+  // lines: a single shared ink line through Candidate Emergence, then navy / red diverge
+  s += `<polyline points="${poly([PA[0],PA[1]])}" fill="none" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+  s += `<polyline points="${poly(PA.slice(1))}" fill="none" stroke="${NAVY}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+  s += `<polyline points="${poly(PU.slice(1))}" fill="none" stroke="${RED}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+
+  // markers
+  function mk(p,col,big){ const r=big?7:5.5, ri=big?5:4; return `<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="#fbf3dd"/><circle cx="${p[0]}" cy="${p[1]}" r="${ri}" fill="${col}"/>`; }
+  for(let i=2;i<n;i++){ s+=mk(PA[i],NAVY,i===n-1); s+=mk(PU[i],RED,i===n-1); }
+  // shared origin + divergence node
+  s += `<circle cx="${PU[0][0]}" cy="${PU[0][1]}" r="9" fill="none" stroke="#09324c" stroke-width="2"/>`;
+  s += `<circle cx="${PU[0][0]}" cy="${PU[0][1]}" r="4.5" fill="#09324c"/>`;
+  s += mk(PA[1],INK,false);
+  s += `<text x="${PA[1][0]+6}" y="${PA[1][1]-14}" class="divlab">the systems diverge here</text>`;
+  // explainer for the shared candidate-emergence segment
+  (function(){
+    const ex=midX(0), lines=["Who steps forward","to run for office —","shaped by society,","not the rules, so","both begin alike."];
+    lines.forEach((ln,i)=> s+=`<text x="${ex}" y="${266+i*17}" class="emexp">${ln}</text>`);
+  })();
+
+  // ===== mechanism labels (each line labelled, shifted clear of the line with a faint leader) =====
+  function advLab(i,title){
+    const cx=midX(i), my=(PA[i][1]+PA[i+1][1])/2, ty=my-26;
+    let g = `<line x1="${cx}" y1="${my-6}" x2="${cx}" y2="${ty+6}" stroke="${NAVY}" stroke-width="1.4" opacity="0.5"/>`;
+    g += `<text x="${cx}" y="${ty}" class="advlab">${title}</text>`;
+    return g;
+  }
+  function usLab(i,title,sub){
+    const cx=midX(i), segLow=Math.max(PU[i][1],PU[i+1][1]), my=(PU[i][1]+PU[i+1][1])/2, ly=segLow+32;
+    let g = `<line x1="${cx}" y1="${my+6}" x2="${cx}" y2="${ly-28}" stroke="${RED}" stroke-width="1.4" opacity="0.5"/>`;
+    g += `<text x="${cx}" y="${ly}" class="uslab">${title}</text>`;
+    if(sub) g += `<text x="${cx}" y="${ly+17}" class="ussub">${sub}</text>`;
+    return g;
+  }
+  // helper: y on a line segment at a given x
+  function yAt(P,a,x){ return P[a][1] + (x-P[a][0])/(P[a+1][0]-P[a][0])*(P[a+1][1]-P[a][1]); }
+
+  // advanced democracy mechanisms (stays high)
+  s += advLab(2,"Party conventions");
+  s += advLab(3,"Proportional representation");
+  // FINANCE (section 1): blue label low; leader emerges from the middle of the text block, straight up to the blue line
+  (function(){
+    const tx=midX(1)-6, ty=348;
+    const my=yAt(PA,1,tx)+4;
+    s += `<line x1="${tx}" y1="${ty-13}" x2="${tx}" y2="${my}" stroke="${NAVY}" stroke-width="1.5" opacity="0.55"/>`;
+    s += `<text x="${tx}" y="${ty}" class="advlab">Regulated and public financing</text>`;
+  })();
+  // united states mechanisms (declines, then amplified)
+  // FINANCE (section 1): red label lower, leader tracks up-right to the red line where the gap has opened
+  (function(){
+    const tx=midX(1)-6, ly=438, mx=xv[2]-26, my=yAt(PU,1,xv[2]-26);
+    const sx=tx+104, sy=ly-13;            // right end of the upper text line
+    s += `<line x1="${sx}" y1="${sy}" x2="${mx}" y2="${my-3}" stroke="${RED}" stroke-width="1.5" opacity="0.55"/>`;
+    s += `<text x="${tx}" y="${ly}" class="uslab">Unregulated campaign finance &mdash;</text>`;
+    s += `<text x="${tx}" y="${ly+17}" class="ussub">wealthy donors, PACs, dark money</text>`;
+  })();
+  s += usLab(2,"Partisan, low-turnout primaries","a narrower selectorate");
+  // GENERAL ELECTION (section 3): dropped low-left into the open triangle, clear of the descending line
+  (function(){
+    const cx=midX(3)-56, ty=556;
+    const ly2=yAt(PU,3,cx);
+    s += `<line x1="${cx}" y1="${ly2+6}" x2="${cx}" y2="${ty-30}" stroke="${RED}" stroke-width="1.4" opacity="0.5"/>`;
+    s += `<text x="${cx}" y="${ty}" class="uslab">Single-member districts</text>`;
+    s += `<text x="${cx}" y="${ty+17}" class="ussub">+ winner-take-all allocation</text>`;
+  })();
+
+  // ===== x-axis: ENDPOINT STATES at the bounding lines, PROCESS STEPS centered in each section =====
+  s += `<line x1="${PL}" y1="${PB}" x2="${PR}" y2="${PB}" stroke="#0e425e" stroke-width="1.5"/>`;
+  for(let i=0;i<n;i++){
+    s += `<line x1="${xv[i]}" y1="${PB}" x2="${xv[i]}" y2="${PB+11}" stroke="#0e425e" stroke-width="1.5"/>`;
+  }
+  // endpoint marker: where the process ends (representation is named by the right-hand bookend)
+  s += `<circle cx="${xv[n-1]}" cy="${PB}" r="4.5" fill="#0d2330"/>`;
+  // process steps spanning each section (between the vertical lines)
+  const steps = ["Candidate Emergence","Finance Regulation","Party Selection Process","General Election Process"];
+  for(let i=0;i<steps.length;i++){
+    const cx=midX(i), x1=xv[i]+12, x2=xv[i+1]-12, sy=PB+22;
+    s += `<line x1="${x1}" y1="${sy}" x2="${x2}" y2="${sy}" stroke="#9a9a7e" stroke-width="1" opacity="0.65"/>`;
+    s += `<line x1="${x1}" y1="${sy-4}" x2="${x1}" y2="${sy}" stroke="#9a9a7e" stroke-width="1" opacity="0.65"/>`;
+    s += `<line x1="${x2}" y1="${sy-4}" x2="${x2}" y2="${sy}" stroke="#9a9a7e" stroke-width="1" opacity="0.65"/>`;
+    s += `<text x="${cx}" y="${PB+42}" class="stepnum">${i===0?"SHARED":"STEP 0"+i}</text>`;
+    s += `<text x="${cx}" y="${PB+60}" class="steplab">${steps[i]}</text>`;
+  }
+
+  // ===== end-of-line labels (just right of the representation box) =====
+  const elx=1276;
+  s += `<text x="${elx}" y="${PA[n-1][1]-4}" class="endlab" fill="${NAVY}">TYPICAL ADVANCED</text>`;
+  s += `<text x="${elx}" y="${PA[n-1][1]+14}" class="endlab" fill="${NAVY}">DEMOCRACY</text>`;
+  s += `<text x="${elx}" y="${PU[n-1][1]-7}" class="endlab" fill="${RED}">UNITED</text>`;
+  s += `<text x="${elx}" y="${PU[n-1][1]+11}" class="endlab" fill="${RED}">STATES</text>`;
+
+  // ===== the representation gap: double-headed arrow BETWEEN the two outcome labels =====
+  const ax=elx+6, gy1=PA[n-1][1]+30, gy2=PU[n-1][1]-30, gmy=(gy1+gy2)/2;
+  s += `<line x1="${ax}" y1="${gy1}" x2="${ax}" y2="${gy2}" stroke="#0d2330" stroke-width="1.5"/>`;
+  s += `<path d="M${ax-4} ${gy1+8} L${ax} ${gy1} L${ax+4} ${gy1+8}" fill="none" stroke="#0d2330" stroke-width="1.5"/>`;
+  s += `<path d="M${ax-4} ${gy2-8} L${ax} ${gy2} L${ax+4} ${gy2-8}" fill="none" stroke="#0d2330" stroke-width="1.5"/>`;
+  s += `<text x="${ax+12}" y="${gmy-2}" class="gapout">THE REPRESENTATION</text>`;
+  s += `<text x="${ax+12}" y="${gmy+15}" class="gapout">GAP</text>`;
+
+  s += `</svg>`;
+  document.getElementById('chart').innerHTML = s;
+
+  if(!document.getElementById('chartcss')){
+  const st=document.createElement('style');
+  st.id='chartcss';
+  st.textContent = `
+    #chart .brklab{ font-family:var(--font-sans); font-weight:800; font-size:13px; letter-spacing:.12em; text-anchor:middle; }
+    #chart .brksub{ font-family:var(--font-serif); font-style:italic; font-size:12.5px; fill:#9a9a7e; text-anchor:middle; }
+    #chart .reftop{ font-family:var(--font-sans); font-weight:700; font-size:12.5px; letter-spacing:.06em; fill:#6a7b84; }
+    #chart .refsub{ font-family:var(--font-serif); font-style:italic; font-size:12.5px; fill:#6a7b84; }
+    #chart .reftopO{ font-family:var(--font-sans); font-weight:700; font-size:12.5px; letter-spacing:.06em; fill:#8a6429; }
+    #chart .bookendsm{ font-family:var(--font-sans); font-weight:800; font-size:11px; letter-spacing:.04em; fill:#fbf3dd; text-anchor:middle; }
+    #chart .ylab{ font-family:var(--font-sans); font-weight:800; font-size:12.5px; letter-spacing:.09em; fill:#36505c; text-anchor:middle; }
+    #chart .ydown{ font-family:var(--font-serif); font-style:italic; font-size:13px; fill:#9a9a7e; text-anchor:start; }
+    #chart .smallgap{ font-family:var(--font-serif); font-style:italic; font-size:12.5px; fill:#36505c; text-anchor:start; }
+    #chart .divlab{ font-family:var(--font-serif); font-style:italic; font-size:12.5px; fill:#6a7b84; text-anchor:middle; }
+    #chart .sharednote{ font-family:var(--font-serif); font-style:italic; font-size:12.5px; fill:#0d2330; text-anchor:middle; }
+    #chart .advlab{ font-family:var(--font-sans); font-weight:800; font-size:13.5px; fill:#15506f; text-anchor:middle; }
+    #chart .uslab{ font-family:var(--font-sans); font-weight:800; font-size:13.5px; fill:#b3171f; text-anchor:middle; }
+    #chart .ussub{ font-family:var(--font-serif); font-style:italic; font-size:13px; fill:#6a7b84; text-anchor:middle; }
+    #chart .statelab{ font-family:var(--font-sans); font-weight:800; font-size:13px; letter-spacing:.06em; fill:#0e425e; text-anchor:middle; }
+    #chart .statelabL{ font-family:var(--font-sans); font-weight:800; font-size:13px; letter-spacing:.06em; fill:#0e425e; text-anchor:start; }
+    #chart .emexp{ font-family:var(--font-serif); font-style:italic; font-size:12px; fill:#36505c; text-anchor:middle; }
+    #chart .bookend{ font-family:var(--font-sans); font-weight:800; font-size:15px; letter-spacing:.18em; fill:#fbf3dd; text-anchor:middle; }
+    #chart .statesub{ font-family:var(--font-serif); font-style:italic; font-size:12.5px; fill:#9a9a7e; text-anchor:middle; }
+    #chart .stepnum{ font-family:var(--font-display); font-weight:700; font-size:11px; letter-spacing:.14em; fill:#9a9a7e; text-anchor:middle; }
+    #chart .steplab{ font-family:var(--font-sans); font-weight:800; font-size:14.5px; fill:#0d2330; text-anchor:middle; }
+    #chart .endlab{ font-family:var(--font-sans); font-weight:800; font-size:13.5px; letter-spacing:.03em; }
+    #chart .gaplab{ font-family:var(--font-sans); font-weight:800; font-size:13px; letter-spacing:.08em; fill:#0d2330; text-anchor:middle; }
+    #chart .gapout{ font-family:var(--font-sans); font-weight:800; font-size:13px; letter-spacing:.05em; fill:#0d2330; text-anchor:start; }
+    #chart .gaprot{ font-family:var(--font-sans); font-weight:800; font-size:13px; letter-spacing:.08em; fill:#0d2330; text-anchor:middle; }
+    #chart .gapsub{ font-family:var(--font-serif); font-style:italic; font-size:12.5px; fill:#6a7b84; text-anchor:middle; }
+  `;
+  document.head.appendChild(st);
+  }
+}
+window.renderChart = renderChart;
+renderChart(window.__chartCfg || {});
+</script>
+
+<div id="tweak-root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel">
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "usFinal": 44,
+  "advFinal": 82,
+  "usFinance": 80,
+  "usParty": 70,
+  "advFinance": 95,
+  "advParty": 88,
+  "showGap": true,
+  "showBookends": true
+}/*EDITMODE-END*/;
+
+function ChartTweaks(){
+  const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+  React.useEffect(() => { if (window.renderChart) window.renderChart(t); }, [t]);
+  return (
+    <TweaksPanel>
+      <TweakSection label="Filter dots — United States" />
+      <TweakSlider label="After finance regulation" value={t.usFinance} min={55} max={100}
+                   onChange={(v) => setTweak('usFinance', v)} />
+      <TweakSlider label="After party selection" value={t.usParty} min={50} max={100}
+                   onChange={(v) => setTweak('usParty', v)} />
+      <TweakSection label="Filter dots — Advanced democracy" />
+      <TweakSlider label="After finance regulation" value={t.advFinance} min={70} max={100}
+                   onChange={(v) => setTweak('advFinance', v)} />
+      <TweakSlider label="After party selection" value={t.advParty} min={65} max={100}
+                   onChange={(v) => setTweak('advParty', v)} />
+      <TweakSection label="The amplifier (final outcome)" />
+      <TweakSlider label="U.S. final fidelity" value={t.usFinal} min={40} max={70}
+                   onChange={(v) => setTweak('usFinal', v)} />
+      <TweakSlider label="Advanced-democracy fidelity" value={t.advFinal} min={70} max={96}
+                   onChange={(v) => setTweak('advFinal', v)} />
+      <TweakSection label="Display" />
+      <TweakToggle label="Gap shading & wash" value={t.showGap}
+                   onChange={(v) => setTweak('showGap', v)} />
+      <TweakToggle label="Electorate / representation walls" value={t.showBookends}
+                   onChange={(v) => setTweak('showBookends', v)} />
+    </TweaksPanel>
+  );
+}
+ReactDOM.createRoot(document.getElementById('tweak-root')).render(<ChartTweaks />);
+</script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Brand" name="Website — Resources" subtitle="Explainers, guides, one-pagers, glossary" viewport="1300x900" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resources — The Unfinished Work</title>
+<meta name="description" content="Free, nonpartisan explainers, discussion guides, one-pagers, and a plain-language glossary for understanding how American elections work.">
+<link rel="icon" href="../assets/logo/favicon.svg">
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="../foundations.css">
+<link rel="stylesheet" href="site.css">
+<style>
+  .filters { display:flex; gap:10px; flex-wrap:wrap; }
+  .filter { font-family:var(--font-sans); font-weight:700; font-size:13px; letter-spacing:0.04em;
+    padding:9px 16px; border-radius: var(--radius-pill); border:1.5px solid var(--stone-300);
+    background:transparent; color:var(--ink-soft); cursor:pointer; transition: all var(--dur-fast); }
+  .filter:hover { border-color:var(--navy-700); color:var(--ink); }
+  .filter.is-on { background:var(--navy-900); border-color:var(--navy-900); color:var(--cream); }
+  .res { display:flex; flex-direction:column; background:var(--bg-elevated); border:1px solid var(--border);
+    border-radius: var(--radius-lg); overflow:hidden; transition: box-shadow var(--dur-base), transform var(--dur-fast), border-color var(--dur-base); text-decoration:none; color:inherit; }
+  .res:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); border-color:var(--stone-300); text-decoration:none; }
+  .res__top { height:8px; background:var(--brick-600); }
+  .res__body { padding:24px; display:flex; flex-direction:column; height:100%; }
+  .res__type { font-family:var(--font-sans); font-weight:700; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--brick-600); }
+  .res__icon { color:var(--navy-700); margin:6px 0 10px; }
+  .res h3 { margin:0 0 6px; }
+  .res p { font-family:var(--font-serif); font-size:15.5px; line-height:1.5; color:var(--ink-soft); margin:0 0 16px; }
+  .res__foot { margin-top:auto; display:flex; align-items:center; gap:8px; font-family:var(--font-sans); font-weight:700; font-size:13.5px; color:var(--navy-700); }
+  .gloss { border-top:1px solid var(--border); padding:22px 0; display:grid; grid-template-columns:240px 1fr; gap:24px; }
+  .gloss:last-child { border-bottom:1px solid var(--border); }
+  .gloss dt { font-family:var(--font-sans); font-weight:800; font-size:19px; color:var(--ink); }
+  .gloss dd { margin:0; font-family:var(--font-serif); font-size:17px; line-height:1.55; color:var(--ink-soft); }
+  @media (max-width:680px){ .gloss{ grid-template-columns:1fr; gap:6px; } }
+</style>
+</head>
+<body data-page="resources">
+
+<div id="site-nav"></div>
+
+<section class="phero">
+  <i class="phero__bands" aria-hidden="true"><i style="background:var(--steel-400)"></i><i style="background:var(--brick-600)"></i><i style="background:var(--cream)"></i><i style="background:var(--steel-400)"></i><i style="background:var(--navy-700)"></i></i>
+  <div class="phero__inner">
+    <span class="eyebrow eyebrow--light">Take it with you</span>
+    <h1 class="h-xl on-dark" style="margin:18px 0 0;">Resources</h1>
+    <p class="lede" style="color:var(--sand); margin-top:20px;">A free, nonpartisan library for self-government —
+      explainers, discussion guides, one-pagers, and plain definitions. Read it, print it, bring it to your gathering.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="reveal filters" id="filters" style="margin-bottom:34px;">
+      <button class="filter is-on" data-f="all">Everything</button>
+      <button class="filter" data-f="explainer">Explainers</button>
+      <button class="filter" data-f="guide">Discussion guides</button>
+      <button class="filter" data-f="onepager">One-pagers</button>
+    </div>
+
+    <div class="grid grid-3 reveal" id="reslist">
+
+      <a class="res" data-type="explainer" href="representation-system.html">
+        <div class="res__top"></div>
+        <div class="res__body"><span class="res__type">Explainer</span>
+          <div class="res__icon" data-icon="funnel" data-size="30"></div>
+          <h3 class="h-md" style="font-size:19px;">The Representation System</h3>
+          <p>The whole system in one read — how a population becomes the few who hold power.</p>
+          <div class="res__foot">Read online <span data-icon="arrow-right" data-size="15"></span></div></div>
+      </a>
+
+      <a class="res" data-type="explainer" href="#" onclick="return false">
+        <div class="res__top"></div>
+        <div class="res__body"><span class="res__type">Explainer</span>
+          <div class="res__icon" data-icon="scales" data-size="30"></div>
+          <h3 class="h-md" style="font-size:19px;">Gerrymandering, drawn plainly</h3>
+          <p>How district lines choose the voters — and what independent maps change.</p>
+          <div class="res__foot">Download PDF <span data-icon="download-simple" data-size="15"></span></div></div>
+      </a>
+
+      <a class="res" data-type="explainer" href="#" onclick="return false">
+        <div class="res__top"></div>
+        <div class="res__body"><span class="res__type">Explainer</span>
+          <div class="res__icon" data-icon="check-square" data-size="30"></div>
+          <h3 class="h-md" style="font-size:19px;">Primaries &amp; the turnout trap</h3>
+          <p>Why most elections are decided in the spring, by a narrow few.</p>
+          <div class="res__foot">Download PDF <span data-icon="download-simple" data-size="15"></span></div></div>
+      </a>
+
+      <a class="res" data-type="guide" href="gatherings.html#host">
+        <div class="res__top" style="background:var(--navy-700)"></div>
+        <div class="res__body"><span class="res__type" style="color:var(--navy-700)">Discussion guide</span>
+          <div class="res__icon" data-icon="chats-circle" data-size="30"></div>
+          <h3 class="h-md" style="font-size:19px;">Host a two-hour gathering</h3>
+          <p>The full script: welcome, teach, small groups, and one action to close.</p>
+          <div class="res__foot">Get the kit <span data-icon="arrow-right" data-size="15"></span></div></div>
+      </a>
+
+      <a class="res" data-type="guide" href="#" onclick="return false">
+        <div class="res__top" style="background:var(--navy-700)"></div>
+        <div class="res__body"><span class="res__type" style="color:var(--navy-700)">Discussion guide</span>
+          <div class="res__icon" data-icon="users-three" data-size="30"></div>
+          <h3 class="h-md" style="font-size:19px;">Your district, together</h3>
+          <p>A worksheet for mapping how the machine works where you actually live.</p>
+          <div class="res__foot">Download PDF <span data-icon="download-simple" data-size="15"></span></div></div>
+      </a>
+
+      <a class="res" data-type="onepager" href="#" onclick="return false">
+        <div class="res__top" style="background:var(--steel-500)"></div>
+        <div class="res__body"><span class="res__type" style="color:var(--steel-500)">One-pager</span>
+          <div class="res__icon" data-icon="file-text" data-size="30"></div>
+          <h3 class="h-md" style="font-size:19px;">The 21% problem</h3>
+          <p>One page, one chart: how the average winner is chosen by a fifth of us.</p>
+          <div class="res__foot">Download PDF <span data-icon="download-simple" data-size="15"></span></div></div>
+      </a>
+
+      <a class="res" data-type="onepager" href="#" onclick="return false">
+        <div class="res__top" style="background:var(--steel-500)"></div>
+        <div class="res__body"><span class="res__type" style="color:var(--steel-500)">One-pager</span>
+          <div class="res__icon" data-icon="sliders" data-size="30"></div>
+          <h3 class="h-md" style="font-size:19px;">Better ballots, compared</h3>
+          <p>Plurality vs. ranked-choice vs. approval — side by side, plainly.</p>
+          <div class="res__foot">Download PDF <span data-icon="download-simple" data-size="15"></span></div></div>
+      </a>
+
+      <a class="res" data-type="onepager" href="#" onclick="return false">
+        <div class="res__top" style="background:var(--steel-500)"></div>
+        <div class="res__body"><span class="res__type" style="color:var(--steel-500)">One-pager</span>
+          <div class="res__icon" data-icon="bank" data-size="30"></div>
+          <h3 class="h-md" style="font-size:19px;">Where the money comes from</h3>
+          <p>A plain map of campaign finance and the reforms that widen the megaphone.</p>
+          <div class="res__foot">Download PDF <span data-icon="download-simple" data-size="15"></span></div></div>
+      </a>
+
+      <a class="res" data-type="explainer" href="#glossary">
+        <div class="res__top"></div>
+        <div class="res__body"><span class="res__type">Reference</span>
+          <div class="res__icon" data-icon="graduation-cap" data-size="30"></div>
+          <h3 class="h-md" style="font-size:19px;">The plain-language glossary</h3>
+          <p>The words that decide who holds power, defined without the jargon.</p>
+          <div class="res__foot">Jump to glossary <span data-icon="arrow-right" data-size="15"></span></div></div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- GLOSSARY -->
+<section class="section" id="glossary" style="background:var(--bg-subtle); border-top:1px solid var(--border);">
+  <div class="wrap">
+    <div class="reveal" style="max-width:680px; margin-bottom:30px;">
+      <span class="eyebrow">Reference</span>
+      <h2 class="h-lg" style="margin:14px 0 0;">The glossary.</h2>
+      <p class="lede" style="margin-top:14px;">Plain definitions for the words that shape who holds power.</p>
+    </div>
+    <dl class="reveal" style="margin:0;">
+      <div class="gloss"><dt>Gerrymandering</dt><dd>Drawing district lines to favor one group — "packing" supporters together or "cracking" them apart so their votes count for less.</dd></div>
+      <div class="gloss"><dt>Closed primary</dt><dd>A primary in which only registered party members may vote, narrowing who decides the finalists most voters ever see.</dd></div>
+      <div class="gloss"><dt>Plurality voting</dt><dd>"Most votes wins," even without a majority — a method that can elect a candidate most voters actively opposed.</dd></div>
+      <div class="gloss"><dt>Ranked-choice voting</dt><dd>Voters rank candidates in order of preference; weak candidates are eliminated and their votes reassigned until someone has a majority.</dd></div>
+      <div class="gloss"><dt>Independent redistricting</dt><dd>Handing the job of drawing maps to a nonpartisan commission instead of the officials who benefit from the lines.</dd></div>
+      <div class="gloss"><dt>Disenfranchisement</dt><dd>Laws and practices — felony rules, residency, registration barriers — that remove or block a person's ability to vote.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="background:var(--navy-950); color:var(--cream);">
+  <div class="wrap" style="padding:74px 32px; text-align:center;">
+    <h2 class="h-display" style="color:var(--cream); font-size:clamp(2rem,4.4vw,3rem);">Knowledge is only step one.</h2>
+    <p class="lede" style="color:var(--sand); margin:16px auto 0; text-align:center;">Bring a resource to a room full of neighbors and it becomes a movement.</p>
+    <div class="btn-row" style="justify-content:center; margin-top:26px;">
+      <a class="btn btn--stamp btn--lg" href="gatherings.html">Find a gathering</a>
+      <a class="btn btn--outline btn--lg" href="support.html" style="color:var(--cream);border-color:var(--steel-400);">Support the work</a>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="icons.js"></script>
+<script src="chrome.js"></script>
+<script>
+  document.getElementById('filters').addEventListener('click', function(e){
+    var b = e.target.closest('.filter'); if(!b) return;
+    this.querySelectorAll('.filter').forEach(function(x){ x.classList.remove('is-on'); });
+    b.classList.add('is-on');
+    var f = b.getAttribute('data-f');
+    document.querySelectorAll('#reslist .res').forEach(function(r){
+      r.style.display = (f==='all' || r.getAttribute('data-type')===f) ? '' : 'none';
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Brand" name="Website — Support" subtitle="Interactive giving module, ways to help, contact" viewport="1300x900" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support — The Unfinished Work</title>
+<meta name="description" content="Support a nonpartisan citizen movement for democratic renewal. Give once or monthly, volunteer, host a gathering, or spread the word.">
+<link rel="icon" href="../assets/logo/favicon.svg">
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="../foundations.css">
+<link rel="stylesheet" href="site.css">
+<style>
+  .give { background:var(--paper-white); border:1px solid var(--border); border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md); padding:30px; }
+  .toggle { display:flex; background:var(--stone-100); border-radius: var(--radius-pill); padding:4px; gap:4px; }
+  .toggle button { flex:1; border:none; background:transparent; cursor:pointer; padding:10px; border-radius: var(--radius-pill);
+    font-family:var(--font-sans); font-weight:700; font-size:14px; color:var(--ink-soft); transition: all var(--dur-fast); }
+  .toggle button.is-on { background:var(--navy-900); color:var(--cream); }
+  .amounts { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:16px; }
+  .amt { border:1.5px solid var(--stone-300); background:var(--parchment); border-radius: var(--radius-md);
+    padding:16px 0; font-family:var(--font-sans); font-weight:800; font-size:20px; color:var(--ink); cursor:pointer;
+    transition: all var(--dur-fast); }
+  .amt:hover { border-color:var(--navy-700); }
+  .amt.is-on { background:var(--navy-900); border-color:var(--navy-900); color:var(--cream); }
+  .amt small { display:block; font-family:var(--font-serif); font-style:italic; font-weight:400; font-size:11.5px;
+    color:var(--ink-faint); margin-top:3px; }
+  .amt.is-on small { color:var(--steel-300); }
+  .impact { font-family:var(--font-serif); font-size:16px; line-height:1.5; color:var(--ink-soft);
+    background:var(--steel-200); border-radius: var(--radius-sm); padding:12px 14px; margin-top:16px; min-height:60px; }
+  .waytile { display:flex; gap:16px; align-items:flex-start; background:var(--bg-elevated); border:1px solid var(--border);
+    border-radius: var(--radius-md); padding:24px; }
+  .waytile .ic { color:var(--brick-600); flex:none; }
+</style>
+</head>
+<body data-page="support">
+
+<div id="site-nav"></div>
+
+<section class="phero">
+  <i class="phero__bands" aria-hidden="true"><i style="background:var(--steel-400)"></i><i style="background:var(--brick-600)"></i><i style="background:var(--cream)"></i><i style="background:var(--steel-400)"></i><i style="background:var(--navy-700)"></i></i>
+  <div class="phero__inner">
+    <span class="eyebrow eyebrow--light">Join the work</span>
+    <h1 class="h-xl on-dark" style="margin:18px 0 0;">Support the movement.</h1>
+    <p class="lede" style="color:var(--sand); margin-top:20px;">Democratic renewal is patient, unglamorous, people-powered
+      work. Your support pays for the explainers, the gatherings, and the organizers who keep it going — year after year.</p>
+  </div>
+</section>
+
+<!-- GIVE -->
+<section class="section">
+  <div class="wrap">
+    <div class="grid grid-2 reveal" style="gap:48px; align-items:start;">
+      <div>
+        <span class="eyebrow">Give</span>
+        <h2 class="h-lg" style="margin:14px 0 0;">Fund the long work.</h2>
+        <p class="lede" style="margin-top:16px;">We take no party money and no corporate PAC money. The movement
+          runs on small gifts from people who believe democracy is worth repairing.</p>
+        <ul style="list-style:none; padding:0; margin:24px 0 0; display:flex; flex-direction:column; gap:14px;">
+          <li style="display:flex; gap:12px; align-items:flex-start; font-family:var(--font-serif); font-size:17px; color:var(--ink);"><span style="color:var(--brick-600);flex:none" data-icon="seal-check" data-size="22"></span>501(c)(3) — gifts are tax-deductible</li>
+          <li style="display:flex; gap:12px; align-items:flex-start; font-family:var(--font-serif); font-size:17px; color:var(--ink);"><span style="color:var(--brick-600);flex:none" data-icon="shield-check" data-size="22"></span>Nonpartisan — no party or candidate, ever</li>
+          <li style="display:flex; gap:12px; align-items:flex-start; font-family:var(--font-serif); font-size:17px; color:var(--ink);"><span style="color:var(--brick-600);flex:none" data-icon="users-three" data-size="22"></span>People-funded — small donors, not big interests</li>
+        </ul>
+      </div>
+
+      <div class="give">
+        <div class="toggle" id="freq">
+          <button class="is-on" data-freq="monthly">Monthly</button>
+          <button data-freq="once">One-time</button>
+        </div>
+        <div class="amounts" id="amounts">
+          <button class="amt" data-amt="15">$15</button>
+          <button class="amt is-on" data-amt="25">$25</button>
+          <button class="amt" data-amt="50">$50</button>
+          <button class="amt" data-amt="100">$100</button>
+          <button class="amt" data-amt="250">$250</button>
+          <button class="amt" data-amt="0">Other</button>
+        </div>
+        <div class="impact" id="impact"></div>
+        <button class="btn btn--stamp btn--lg" style="width:100%; margin-top:16px; justify-content:center;" id="giveBtn" onclick="document.getElementById('thanks').style.display='flex'">Give <span id="giveAmt">$25</span>/month</button>
+        <p style="font-family:var(--font-sans); font-size:12px; color:var(--ink-faint); text-align:center; margin:12px 0 0;">Secure · cancel anytime · a demo form for this design</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OTHER WAYS -->
+<section class="section" style="background:var(--bg-subtle); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+  <div class="wrap">
+    <div class="reveal" style="max-width:680px; margin-bottom:38px;">
+      <span class="eyebrow">More than money</span>
+      <h2 class="h-lg" style="margin:14px 0 0;">Four ways to move the work forward.</h2>
+    </div>
+    <div class="grid grid-2 reveal">
+      <a class="waytile tile--link" href="gatherings.html#host">
+        <span class="ic" data-icon="users-three" data-size="32"></span>
+        <span><span class="h-md" style="display:block; font-size:19px;">Host a gathering</span><span style="font-family:var(--font-serif); color:var(--ink-soft); font-size:16px;">Open your living room. We'll send the kit and a real person to help.</span></span>
+      </a>
+      <a class="waytile tile--link" href="gatherings.html">
+        <span class="ic" data-icon="hand-heart" data-size="32"></span>
+        <span><span class="h-md" style="display:block; font-size:19px;">Volunteer</span><span style="font-family:var(--font-serif); color:var(--ink-soft); font-size:16px;">Welcome newcomers, build resources, or help run events near you.</span></span>
+      </a>
+      <a class="waytile tile--link" href="resources.html">
+        <span class="ic" data-icon="megaphone" data-size="32"></span>
+        <span><span class="h-md" style="display:block; font-size:19px;">Spread the word</span><span style="font-family:var(--font-serif); color:var(--ink-soft); font-size:16px;">Share a resource with someone who's never seen how the machine works.</span></span>
+      </a>
+      <a class="waytile tile--link" href="#contact">
+        <span class="ic" data-icon="gift" data-size="32"></span>
+        <span><span class="h-md" style="display:block; font-size:19px;">Give another way</span><span style="font-family:var(--font-serif); color:var(--ink-soft); font-size:16px;">Stock, donor-advised funds, or a legacy gift — let's talk.</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="wrap wrap--narrow">
+    <div class="reveal" style="text-align:center; margin-bottom:30px;">
+      <span class="eyebrow" style="justify-content:center;">Get in touch</span>
+      <h2 class="h-lg" style="margin:14px 0 0;">Say hello.</h2>
+      <p class="lede" style="margin:14px auto 0; text-align:center;">Questions, ideas, press, or partnerships — we read every note.</p>
+    </div>
+    <form class="card reveal" style="padding:28px;" onsubmit="this.querySelector('.fields').style.display='none';this.querySelector('.sent').style.display='block';return false;">
+      <div class="fields" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="grid grid-2" style="gap:14px;">
+          <div><label class="u-label">Name</label><input class="field" required style="margin-top:4px;"></div>
+          <div><label class="u-label">Email</label><input class="field" type="email" required style="margin-top:4px;"></div>
+        </div>
+        <div><label class="u-label">Message</label><textarea class="field" rows="4" required style="margin-top:4px;" placeholder="What's on your mind?"></textarea></div>
+        <button class="btn btn--lg" type="submit" style="align-self:flex-start;">Send message</button>
+      </div>
+      <div class="sent" style="display:none; text-align:center; padding:18px 0;">
+        <div style="color:var(--renew); display:inline-flex;" data-icon="check-circle" data-size="44"></div>
+        <h3 class="h-md" style="margin:10px 0 4px;">Thank you — message received.</h3>
+        <p style="font-family:var(--font-serif); color:var(--ink-soft); margin:0;">We'll be in touch soon. Of, by, and for the people.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<!-- thank-you overlay -->
+<div id="thanks" style="display:none; position:fixed; inset:0; z-index:80; background:rgba(9,50,76,0.72); align-items:center; justify-content:center; padding:24px;">
+  <div style="background:var(--paper-white); border-top:5px solid var(--brick-600); border-radius:var(--radius-md); max-width:440px; padding:40px 36px; text-align:center; box-shadow:var(--shadow-lg);">
+    <div style="color:var(--brick-600); display:inline-flex;" data-icon="heart-fill" data-size="48"></div>
+    <h3 class="h-lg" style="font-size:26px; margin:12px 0 8px;">Thank you.</h3>
+    <p class="prose-serif" style="font-size:17px;">Your support is the quiet engine of democratic renewal. We'll send a receipt and a first lesson — welcome to the long work.</p>
+    <button class="btn btn--stamp" style="margin-top:18px;" onclick="document.getElementById('thanks').style.display='none'">Close</button>
+  </div>
+</div>
+
+<script src="icons.js"></script>
+<script src="chrome.js"></script>
+<script>
+  (function(){
+    var freq='monthly', amt=25;
+    var IMPACT={15:'Prints discussion handouts for an entire gathering.',25:'Sends the host kit to a brand-new circle leader.',50:'Sponsors a library teach-in in a new town.',100:'Trains two first-time gathering hosts, start to finish.',250:'Seeds a month of organizing in a community that asks.',0:'Every amount goes straight into the long work.'};
+    function render(){
+      var label = freq==='monthly' ? '/month' : ' once';
+      var shown = amt===0 ? 'any amount' : '$'+amt;
+      document.getElementById('giveAmt').textContent = (amt===0?'':'$'+amt);
+      document.getElementById('giveBtn').childNodes[0].textContent = 'Give ' + (amt===0?'':'') ;
+      document.getElementById('giveBtn').innerHTML = 'Give <span id="giveAmt">'+(amt===0?'any amount':'$'+amt)+'</span>'+label;
+      document.getElementById('impact').textContent = IMPACT[amt]||IMPACT[0];
+    }
+    document.getElementById('freq').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;this.querySelectorAll('button').forEach(function(x){x.classList.remove('is-on')});b.classList.add('is-on');freq=b.getAttribute('data-freq');render();});
+    document.getElementById('amounts').addEventListener('click',function(e){var b=e.target.closest('.amt');if(!b)return;this.querySelectorAll('.amt').forEach(function(x){x.classList.remove('is-on')});b.classList.add('is-on');amt=parseInt(b.getAttribute('data-amt'),10);render();});
+    render();
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Brand" name="The Argument (Five Propositions)" subtitle="Five Propositions — sequential manifesto with progress rail" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Argument — The Unfinished Work</title>
+<meta name="description" content="The foundational argument of The Unfinished Work, in five propositions: something is wrong with American democracy, the electoral system is its source, both parties are implicated, fixing the electoral system comes first, and citizens are the ones who will do it.">
+<link rel="icon" href="../assets/logo/favicon.svg">
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="../foundations.css">
+<link rel="stylesheet" href="site.css">
+<style>
+  /* ---------- progress rail ---------- */
+  .rail { position: fixed; left: 28px; top: 50%; transform: translateY(-50%); z-index: 30;
+    display: flex; flex-direction: column; gap: 2px; }
+  .rail a { display: flex; align-items: center; gap: 11px; text-decoration: none; padding: 7px 8px;
+    border-radius: var(--radius-sm); opacity: 0.42; transition: opacity var(--dur-fast); }
+  .rail a:hover { opacity: 0.8; text-decoration: none; }
+  .rail a.is-active { opacity: 1; }
+  .rail .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--stone-400); flex: none;
+    transition: background var(--dur-fast), transform var(--dur-fast); }
+  .rail a.is-active .dot { transform: scale(1.35); }
+  .rail .n { font-family: var(--font-display); font-weight: 800; font-size: 12px; color: var(--ink-soft); width: 18px; }
+  .rail .t { font-family: var(--font-sans); font-weight: 700; font-size: 12.5px; color: var(--ink-soft);
+    white-space: nowrap; }
+  @media (max-width: 1280px){ .rail { display: none; } }
+
+  /* ---------- intro ---------- */
+  .argintro { background: var(--bg-elevated); border-bottom: 1px solid var(--border); }
+  .argintro .lede { max-width: 64ch; }
+  .argintro__map { display: grid; grid-template-columns: repeat(5,1fr); gap: 14px; margin-top: 40px; counter-reset: p; }
+  .argintro__map a { text-decoration: none; display: block; padding: 18px 18px 20px; border-radius: var(--radius-md);
+    background: var(--parchment); border: 1px solid var(--border); border-top: 4px solid var(--accent, var(--brick-600));
+    transition: transform var(--dur-fast), box-shadow var(--dur-base); }
+  .argintro__map a:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); text-decoration: none; }
+  .argintro__map .n { font-family: var(--font-display); font-weight: 800; font-size: 20px; color: var(--accent, var(--brick-600)); }
+  .argintro__map .t { display: block; font-family: var(--font-sans); font-weight: 800; font-size: 14.5px;
+    line-height: 1.25; color: var(--ink); margin-top: 8px; letter-spacing: -0.01em; }
+  @media (max-width: 860px){ .argintro__map { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px){ .argintro__map { grid-template-columns: 1fr; } }
+
+  /* ---------- proposition sections ---------- */
+  .prop { padding: 84px 0; }
+  .prop--alt { background: var(--bg-elevated); }
+  .prop__inner { max-width: 940px; margin: 0 auto; padding: 0 32px;
+    display: grid; grid-template-columns: 104px 1fr; gap: 38px; align-items: start; }
+  .prop__num { font-family: var(--font-display); font-weight: 800; font-size: 84px; line-height: 0.78;
+    color: var(--accent); }
+  .prop__num span { display: block; font-family: var(--font-sans); font-weight: 800; font-size: 11px;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-faint); margin-top: 10px; }
+  .prop__body { border-left: 4px solid var(--accent); padding-left: 30px; }
+  .prop__thesis { font-family: var(--font-sans); font-weight: 800; letter-spacing: -0.022em; line-height: 1.14;
+    font-size: clamp(1.5rem, 3vw, 2.25rem); color: var(--ink); margin: 4px 0 22px; text-wrap: balance; }
+  .prop__body .prose-serif p { margin: 0 0 1.05em; }
+  .prop__body .prose-serif strong { font-weight: 700; color: var(--ink); }
+  .prop__body .prose-serif em { font-style: italic; }
+  .prop__fig { margin: 28px 0 6px; max-width: 480px; }
+  .prop__fig img { width: 100%; border: 1px solid var(--border); border-radius: var(--radius-md); }
+  .prop__fig figcaption { font-family: var(--font-serif); font-style: italic; font-size: 15px;
+    line-height: 1.5; color: var(--ink-soft); margin-top: 12px; max-width: 52ch; }
+  @media (max-width: 760px){
+    .prop { padding: 56px 0; }
+    .prop__inner { grid-template-columns: 1fr; gap: 14px; }
+    .prop__num { font-size: 64px; display: flex; align-items: baseline; gap: 14px; }
+    .prop__num span { margin-top: 0; }
+  }
+
+  /* ---------- synthesis / close ---------- */
+  .synth { background: var(--navy-950); color: var(--cream); }
+  .synth__inner { max-width: 880px; margin: 0 auto; padding: 0 32px; }
+  .synth__lead { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em;
+    line-height: 1.06; font-size: clamp(1.9rem, 4vw, 3rem); color: var(--cream); margin: 0; }
+  .synth__lead em { font-style: normal; color: var(--brick-500); }
+  .synth p { font-family: var(--font-serif); font-size: clamp(1.12rem, 1.8vw, 1.34rem); line-height: 1.65;
+    color: var(--sand); }
+  .synth__chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 0; }
+  .synth__chips span { font-family: var(--font-sans); font-weight: 700; font-size: 13.5px; color: var(--cream);
+    border: 1px solid var(--steel-500); border-radius: var(--radius-pill); padding: 8px 15px; }
+  .synth__chips b { color: var(--brick-300); font-weight: 800; }
+  .btn--ghost-light { background: transparent; color: var(--cream); border: 2px solid var(--steel-500); box-shadow: none; }
+  .btn--ghost-light:hover { background: rgba(249,226,169,0.10); border-color: var(--cream); color: var(--cream); }
+</style>
+</head>
+<body data-page="argument">
+
+<div id="site-nav"></div>
+
+<!-- HERO -->
+<section class="phero" data-screen-label="The Argument — hero">
+  <div class="phero__bands" aria-hidden="true">
+    <i style="background:var(--navy-700)"></i><i style="background:var(--head)"></i><i style="background:var(--heart)"></i><i style="background:var(--renew)"></i><i style="background:var(--brick-600)"></i>
+  </div>
+  <div class="phero__inner">
+    <span class="eyebrow eyebrow--light">The foundational argument</span>
+    <h1 class="h-xl on-dark" style="margin:18px 0 0;">The Argument, in five propositions.</h1>
+    <p class="lede" style="color:var(--sand); margin-top:20px; max-width:60ch;">Everything The Unfinished Work does
+      rests on a single chain of reasoning. It is not a slogan and not a grievance — it is a diagnosis, built one step
+      at a time. Read it in order: each proposition makes the next one harder to avoid.</p>
+  </div>
+</section>
+
+<!-- INTRO + MAP -->
+<section class="argintro section section--tight" data-screen-label="The argument — map">
+  <div class="wrap wrap--narrow">
+    <span class="eyebrow no-stars">Where this goes</span>
+    <p class="lede" style="margin-top:14px;">Something is genuinely wrong and has been for decades. The electoral
+      architecture is its structural source. Both parties are implicated, and neither is the solution. Fixing that
+      architecture is the precondition for everything else. And citizens — who have done it before — are the only
+      ones who can do it now. Five steps, one argument.</p>
+    <div class="argintro__map">
+      <a href="#prop-1" style="--accent:var(--navy-700)"><span class="n">01</span><span class="t">The condition is real</span></a>
+      <a href="#prop-2" style="--accent:var(--head)"><span class="n">02</span><span class="t">The system is the source</span></a>
+      <a href="#prop-3" style="--accent:var(--heart)"><span class="n">03</span><span class="t">Both parties are implicated</span></a>
+      <a href="#prop-4" style="--accent:var(--renew)"><span class="n">04</span><span class="t">Fix the system first</span></a>
+      <a href="#prop-5" style="--accent:var(--brick-600)"><span class="n">05</span><span class="t">Citizens will do it</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRESS RAIL -->
+<nav class="rail" aria-label="Proposition progress">
+  <a href="#prop-1" data-rail="prop-1"><span class="dot"></span><span class="n">01</span><span class="t">The condition</span></a>
+  <a href="#prop-2" data-rail="prop-2"><span class="dot"></span><span class="n">02</span><span class="t">The source</span></a>
+  <a href="#prop-3" data-rail="prop-3"><span class="dot"></span><span class="n">03</span><span class="t">Both parties</span></a>
+  <a href="#prop-4" data-rail="prop-4"><span class="dot"></span><span class="n">04</span><span class="t">First things first</span></a>
+  <a href="#prop-5" data-rail="prop-5"><span class="dot"></span><span class="n">05</span><span class="t">Citizens</span></a>
+</nav>
+
+<!-- 01 -->
+<section class="prop" id="prop-1" style="--accent:var(--navy-700)" data-screen-label="Proposition 01">
+  <div class="prop__inner">
+    <div class="prop__num">01<span>Proposition One</span></div>
+    <div class="prop__body">
+      <h2 class="prop__thesis">Something is wrong with American democracy. It has been wrong for a long time. And it is getting worse.</h2>
+      <div class="prose-serif">
+        <p>Most Americans — Republican, Democrat, and independent — share the feeling that the system is not working
+          for ordinary people. Not broken beyond repair, but systematically tilted — toward organized interests, toward
+          the ideologically intense, toward the institutionally powerful — in ways that make ordinary citizen
+          participation feel increasingly futile. <strong>That feeling is not cynicism. It is accuracy.</strong></p>
+        <p>The United States has ranked near the bottom of advanced democracies in voter turnout for decades — under
+          Republican presidents and Democratic ones, through periods of high partisan intensity and low, across every
+          cycle of reform and retrenchment. Trust in Congress has hovered near historic lows for more than a decade.
+          Policy outcomes consistently diverge from majority public preferences regardless of which party governs.
+          These conditions did not begin with any single president or any single party. They have been developing for
+          decades — and they are accelerating.</p>
+        <p>The founders understood the Constitution as a framework for self-correction that each generation was
+          expected to revise as experience revealed its flaws. Peer democracies have continued that process — Germany,
+          Ireland, New Zealand, and dozens of others updated their foundational representational architecture in the
+          20th century and produced higher turnout, less polarization, and more responsive governance as a result. The
+          United States has not updated its foundational representational architecture since the 19th century.</p>
+        <p>The question is not which party caused this. Both have contributed. <em>The question is what structural
+          change would fix it — and who has the power to demand it.</em></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section class="prop prop--alt" id="prop-2" style="--accent:var(--head)" data-screen-label="Proposition 02">
+  <div class="prop__inner">
+    <div class="prop__num">02<span>Proposition Two</span></div>
+    <div class="prop__body">
+      <h2 class="prop__thesis">The electoral system is the source. Everything else flows from it.</h2>
+      <div class="prose-serif">
+        <p>The electoral system is not merely a set of procedures for counting votes. It is an architecture of
+          incentives — a set of design choices that shape how citizens, candidates, and parties behave within it. The
+          specific choices the American system has inherited — single-member districts, plurality voting, partisan
+          primaries, winner-take-all outcomes, partisan control of election administration — simultaneously create
+          rational incentives for citizens to disengage and rational incentives for parties to prioritize their own
+          survival over the citizens they nominally serve.</p>
+        <p>Citizens in safe districts correctly conclude their participation will not change the outcome and stay home.
+          Parties that control the rules of their own elections use that control to protect their institutional
+          position rather than broaden representation. The cascade of consequences — polarization, gridlock, policy
+          outcomes misaligned with majority preferences, declining trust, and civic withdrawal — flows directly from
+          these design choices.</p>
+        <p>These are not separate problems requiring separate solutions. They are connected symptoms of a single
+          architectural source. And they produce governments whose consent claim falls significantly short of the
+          Declaration's foundational standard — that government derives its just powers from the consent of the governed.</p>
+        <p>This is not a partisan observation. It is a structural one. And it points to a specific conclusion:
+          democratic dysfunction is not primarily a political problem. <strong>It is an engineering problem.</strong>
+          The architecture produces the wrong outputs because it was built with the wrong design. <em>Change the design
+          and the outputs change.</em></p>
+        <figure class="prop__fig">
+          <img src="assets/democracy-cycle.svg" alt="The democracy cycle: voters elect leaders through electoral processes; leaders shape government; government produces laws, policies and services that affect voters.">
+          <figcaption>The electoral system is the link between voters and their leaders — the first turn of the cycle.
+            Shape that one link, and every stage downstream is shaped with it.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="prop" id="prop-3" style="--accent:var(--heart)" data-screen-label="Proposition 03">
+  <div class="prop__inner">
+    <div class="prop__num">03<span>Proposition Three</span></div>
+    <div class="prop__body">
+      <h2 class="prop__thesis">Both parties are implicated. The system rewards them for staying that way.</h2>
+      <div class="prose-serif">
+        <p>The natural response to this diagnosis is to conclude that supporting the other party is the solution. That
+          response is precisely what the architecture is designed to produce — redirecting citizen energy toward the
+          partisan battle within the broken system rather than toward the structural reform that would change the
+          system itself.</p>
+        <p>The honest answer is that both major parties are implicated in maintaining the arrangements that produce
+          democratic dysfunction — not through identical behavior and not through conspiracy, but through the same
+          fundamental institutional logic. Both parties gerrymander when they control the map-drawing process. Both
+          parties use ballot access laws to limit competition. Both parties have resisted the specific structural
+          reforms that would make their survival depend on earning broader citizen support rather than managing a
+          filtered electorate.</p>
+        <p>The Democratic Party's more frequent endorsement of reform language does not change this calculus — when
+          structural reform has threatened the party's institutional position, the party has consistently chosen its
+          position over the reform. The Republican Party has been more straightforward in its resistance. The result
+          is the same in either case.</p>
+        <p>This both-parties accountability is not a rhetorical device designed to appear fair. It is an analytical
+          conclusion the evidence demands — and the strategic precondition for building the cross-partisan citizen
+          movement that reform requires. <em>A movement that appears to serve one party's interests will be correctly
+          identified as such — and will lose the citizens it most needs to reach.</em></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 -->
+<section class="prop prop--alt" id="prop-4" style="--accent:var(--renew)" data-screen-label="Proposition 04">
+  <div class="prop__inner">
+    <div class="prop__num">04<span>Proposition Four</span></div>
+    <div class="prop__body">
+      <h2 class="prop__thesis">Fix the electoral system first. Everything else depends on it.</h2>
+      <div class="prose-serif">
+        <p>Democratic dysfunction presents itself as a collection of separate problems — gerrymandering, campaign
+          finance, polarization, judicial capture, media fragmentation, declining institutional trust. Each is real.
+          Each has its own organizational infrastructure of advocates working on it. But they are not separate
+          problems. They are connected consequences of a single architectural source — the electoral system that
+          determines how citizen preferences become representation, how representation produces governing, and how
+          governing produces the social and economic outcomes citizens experience.</p>
+        <p>Fix the electoral architecture and the incentive structures producing all of these downstream problems
+          change simultaneously. Leave it broken and every other reform is either impossible to achieve through the
+          governments the broken system produces, or achievable only temporarily — because those governments will
+          undo it.</p>
+        <p>Campaign finance reform requires legislative majorities whose members were selected through the
+          donor-dependent process that campaign finance reform would disrupt. Judicial reform requires electing
+          different legislators through an electoral system that currently filters out the citizens most likely to
+          demand it. Access reform produces more participants in a system that still ignores their orders.</p>
+        <p>Electoral reform is not merely where democratic renewal should start. <strong>It is the structural
+          foundation without which no other reform can be achieved or sustained.</strong> Citizens who understand this
+          know where to focus their energy — and why the reforms receiving the most attention are so often the ones the
+          establishment can most afford to lose.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="prop" id="prop-5" style="--accent:var(--brick-600)" data-screen-label="Proposition 05">
+  <div class="prop__inner">
+    <div class="prop__num">05<span>Proposition Five</span></div>
+    <div class="prop__body">
+      <h2 class="prop__thesis">The parties will not fix it. Citizens will — because they always have.</h2>
+      <div class="prose-serif">
+        <p>The parties cannot fix the electoral system. This is not because their members lack good intentions. It is
+          because the electoral system is the source of their institutional power — and no institution in the history
+          of democratic governance has voluntarily dismantled the source of its own power.</p>
+        <p>The structural arrangements that produce democratic dysfunction are not accidents the parties have failed to
+          correct. They are the deliberate or emergent products of institutional self-interest that the parties
+          maintain precisely because those arrangements assure their survival. Reform cannot come from within the
+          system that benefits from the current arrangement. It must come from outside it — from a citizen movement
+          that understands the system well enough to demand the right reform rather than the manageable one.</p>
+        <p>The historical record is unambiguous. Every major structural democratic reform in American history began
+          with citizens organizing outside the political establishment and building the organized demand that
+          institutional resistance could not indefinitely contain. The direct election of senators. Women's suffrage.
+          The Civil Rights Movement. Independent redistricting commissions won through citizen ballot initiatives over
+          legislative opposition. Ranked-choice voting adopted in Maine and Alaska over the explicit resistance of both
+          party establishments. New Zealand's proportional representation adopted through citizen referendum against
+          the opposition of both major parties.</p>
+        <p>The pattern is consistent across every case and every era. The establishment can calibrate the friction. It
+          cannot manufacture the legitimacy. <strong>That power still belongs to the people</strong> — and a citizen
+          movement that understands the system well enough to demand structural change rather than partisan victory is
+          a citizen movement the establishment cannot indefinitely resist.</p>
+        <p><em>The Unfinished Work exists to build that movement. This is where it starts.</em></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SYNTHESIS / CLOSE -->
+<section class="synth section" data-screen-label="Synthesis">
+  <div class="synth__inner">
+    <span class="eyebrow eyebrow--light">The whole argument</span>
+    <h2 class="synth__lead" style="margin-top:14px;">Accept all five, and you've accepted <em>the diagnosis.</em></h2>
+    <div class="synth__chips">
+      <span><b>01</b> &nbsp;The condition is real</span>
+      <span><b>02</b> &nbsp;The system is the source</span>
+      <span><b>03</b> &nbsp;Both parties are implicated</span>
+      <span><b>04</b> &nbsp;Fix the system first</span>
+      <span><b>05</b> &nbsp;Citizens will do it</span>
+    </div>
+    <p style="margin-top:30px;">Something is genuinely wrong and has been for decades. The electoral architecture is
+      its structural source. Both parties are implicated, and neither is the solution. Fixing that architecture is the
+      necessary precondition for everything else. And citizens — who have done it before — are the only ones who can do
+      it now.</p>
+    <p style="font-style:italic; color:var(--cream);">The unfinished work Lincoln described is still unfinished. The
+      citizens who will finish it are the ones who understand precisely what finishing it requires.</p>
+    <div class="btn-row" style="margin-top:34px;">
+      <a class="btn btn--stamp btn--lg" href="index.html#join">Join a Gathering</a>
+      <a class="btn btn--ghost-light btn--lg" href="index.html#machine">See how the system works</a>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="icons.js"></script>
+<script src="chrome.js"></script>
+<script>
+  (function(){
+    var links = [].slice.call(document.querySelectorAll('.rail a'));
+    var map = {}; links.forEach(function(a){ map[a.getAttribute('data-rail')] = a; });
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          links.forEach(function(a){ a.classList.remove('is-active'); });
+          var a = map[e.target.id]; if(a) a.classList.add('is-active');
+        }
+      });
+    }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+    document.querySelectorAll('.prop').forEach(function(p){ obs.observe(p); });
+  })();
+</script>
+</body>
+</html>

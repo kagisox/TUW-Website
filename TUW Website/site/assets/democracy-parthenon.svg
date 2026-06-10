@@ -1,0 +1,130 @@
+<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 600" width="720" height="600" role="img" aria-labelledby="ttl">
+  <title id="ttl">The Democracy Parthenon — four institutional pillars resting on the foundation of electoral system reform</title>
+  <defs>
+    <linearGradient id="stoneGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ece3cb"></stop>
+      <stop offset="1" stop-color="#d8cba6"></stop>
+    </linearGradient>
+    <linearGradient id="colGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e9e0c7"></stop>
+      <stop offset="0.55" stop-color="#ddd0ac"></stop>
+      <stop offset="1" stop-color="#cdbf9b"></stop>
+    </linearGradient>
+    <linearGradient id="navGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b3a57"></stop>
+      <stop offset="1" stop-color="#072c43"></stop>
+    </linearGradient>
+    
+  </defs>
+
+  <rect width="720" height="600" fill="#fbf3dd"></rect>
+
+  
+  <ellipse cx="360" cy="556" rx="320" ry="9" fill="#000" opacity="0.05"></ellipse>
+
+  
+  <polygon points="360,44 624,150 96,150" fill="url(#stoneGrad)" stroke="#b3a784" stroke-width="1.2" stroke-linejoin="round"></polygon>
+  <polygon points="360,44 624,150 96,150" fill="#000" opacity="0.04"></polygon>
+  <path d="M360,69 L362.6,76.4 L370.5,76.6 L364.3,81.4 L366.5,88.9 L360,84.5 L353.5,88.9 L355.7,81.4 L349.5,76.6 L357.4,76.4 Z" fill="#cb1e27"></path>
+  <text x="360" y="122" text-anchor="middle" class="disp" font-size="25" font-weight="700" letter-spacing="4" fill="#09324c">DEMOCRACY</text>
+  <text x="360" y="141" text-anchor="middle" class="serif" font-style="italic" font-size="11" fill="#5c6e76">government of, by, and for the people</text>
+
+  
+  <rect x="84" y="150" width="552" height="34" fill="url(#stoneGrad)" stroke="#b3a784" stroke-width="0.8"></rect>
+  <line x1="84" y1="168" x2="636" y2="168" stroke="#b3a784" stroke-width="0.8"></line>
+  <g fill="#c5b793">
+    <rect x="176" y="153" width="3" height="12"></rect><rect x="183" y="153" width="3" height="12"></rect>
+    <rect x="240" y="153" width="3" height="12"></rect><rect x="247" y="153" width="3" height="12"></rect>
+    <rect x="304" y="153" width="3" height="12"></rect><rect x="311" y="153" width="3" height="12"></rect>
+    <rect x="368" y="153" width="3" height="12"></rect><rect x="375" y="153" width="3" height="12"></rect>
+    <rect x="432" y="153" width="3" height="12"></rect><rect x="439" y="153" width="3" height="12"></rect>
+    <rect x="496" y="153" width="3" height="12"></rect><rect x="503" y="153" width="3" height="12"></rect>
+    <rect x="560" y="153" width="3" height="12"></rect><rect x="567" y="153" width="3" height="12"></rect>
+  </g>
+
+  
+      <polygon points="122,404 127,200 209,200 214,404" fill="url(#colGrad)" stroke="#b3a784" stroke-width="0.8"></polygon>
+      <polygon points="200,200 209,200 214,404 205,404" fill="#000" opacity="0.06"></polygon>
+      <polygon points="127,200 118,188 218,188 209,200" fill="url(#stoneGrad)" stroke="#b3a784" stroke-width="0.8"></polygon>
+      <rect x="116" y="180" width="104" height="9" fill="url(#stoneGrad)" stroke="#b3a784" stroke-width="0.8"></rect>
+      <rect x="118" y="404" width="100" height="9" fill="url(#stoneGrad)" stroke="#b3a784" stroke-width="0.8"></rect>
+      <rect x="114" y="413" width="108" height="9" fill="url(#stoneGrad)" stroke="#b3a784" stroke-width="0.8"></rect>
+      <line x1="134" y1="204" x2="134" y2="400" stroke="#b9ab85" stroke-width="0.8" opacity="0.65"></line>
+      <line x1="151" y1="204" x2="151" y2="400" stroke="#b9ab85" stroke-width="0.8" opacity="0.65"></line>
+      <line x1="168" y1="204" x2="168" y2="400" stroke="#b9ab85" stroke-width="0.8" opacity="0.65"></line>
+      <line x1="185" y1="204" x2="185" y2="400" stroke="#b9ab85" stroke-width="0.8" opacity="0.65"></line>
+      <line x1="202" y1="204" x2="202" y2="400" stroke="#b9ab85" stroke-width="0.8" opacity="0.65"></line>
+
+      <text x="168" y="284" text-anchor="middle" class="lab">Campaign</text>
+      <text x="168" y="301" text-anchor="middle" class="lab">finance</text>
+      <text x="168" y="326" text-anchor="middle" class="sub">money in</text>
+      <text x="168" y="341" text-anchor="middle" class="sub">elections</text>
+
+
+      <polygon points="250,404 255,200 337,200 342,404" fill="url(#colGrad)" stroke="#b3a784" stroke-width="0.8"></polygon>
+      <polygon points="328,200 337,200 342,404 333,404" fill="#000" opacity="0.06"></polygon>
+      <polygon points="255,200 246,188 346,188 337,200" fill="url(#stoneGrad)" stroke="#b3a784" stroke-width="0.8"></polygon>
+      <rect x="244" y="180" width="104" height="9" fill="url(#stoneGrad)" stroke="#b3a784" stroke-width="0.8"></rect>
+      <rect x="246" y="404" width="100" height="9" fill="url(#stoneGrad)" stroke="#b3a784" stroke-width="0.8"></rect>
+      <rect x="242" y="413" width="108" height="9" fill="url(#stoneGrad)" stroke="#b3a784" stroke-width="0.8"></rect>
+      <line x1="262" y1="204" x2="262" y2="400" stroke="#b9ab85" stroke-width="0.8" opacity="0.65"></line>
+      <line x1="279" y1="204" x2="279" y2="400" stroke="#b9ab85" stroke-width="0.8" opacity="0.65"></line>
+      <line x1="296" y1="204" x2="296" y2="400" stroke="#b9ab85" stroke-width="0.8" opacity="0.65"></line>
+      <line x1="313" y1="204" x2="313" y2="400" stroke="#b9ab85" stroke-width="0.8" opacity="0.65"></line>
+      <line x1="330" y1="204" x2="330" y2="400" stroke="#b9ab85" stroke-width="0.8" opacity="0.65"></line>
+
+      <text x="296" y="284" text-anchor="middle" class="lab">Government</text>
+      <text x="296" y="301" text-anchor="middle" class="lab">accountability</text>
+      <text x="296" y="326" text-anchor="middle" class="sub">judicial</text>
+      <text x="296" y="341" text-anchor="middle" class="sub">legislative</text>
+      <text x="296" y="356" text-anchor="middle" class="sub">executive</text>
+
+
+      <polygon points="378,404 383,200 465,200 470,404" fill="url(#colGrad)" stroke="#b3a784" stroke-width="0.8"></polygon>
+      <polygon points="456,200 465,200 470,404 461,404" fill="#000" opacity="0.06"></polygon>
+      <polygon points="383,200 374,188 474,188 465,200" fill="url(#stoneGrad)" stroke="#b3a784" stroke-width="0.8"></polygon>
+      <rect x="372" y="180" width="104" height="9" fill="url(#stoneGrad)" stroke="#b3a784" stroke-width="0.8"></rect>
+      <rect x="374" y="404" width="100" height="9" fill="url(#stoneGrad)" stroke="#b3a784" stroke-width="0.8"></rect>
+      <rect x="370" y="413" width="108" height="9" fill="url(#stoneGrad)" stroke="#b3a784" stroke-width="0.8"></rect>
+      <line x1="390" y1="204" x2="390" y2="400" stroke="#b9ab85" stroke-width="0.8" opacity="0.65"></line>
+      <line x1="407" y1="204" x2="407" y2="400" stroke="#b9ab85" stroke-width="0.8" opacity="0.65"></line>
+      <line x1="424" y1="204" x2="424" y2="400" stroke="#b9ab85" stroke-width="0.8" opacity="0.65"></line>
+      <line x1="441" y1="204" x2="441" y2="400" stroke="#b9ab85" stroke-width="0.8" opacity="0.65"></line>
+      <line x1="458" y1="204" x2="458" y2="400" stroke="#b9ab85" stroke-width="0.8" opacity="0.65"></line>
+
+      <text x="424" y="284" text-anchor="middle" class="lab">Media &amp;</text>
+      <text x="424" y="301" text-anchor="middle" class="lab">information</text>
+      <text x="424" y="326" text-anchor="middle" class="sub">an informed</text>
+      <text x="424" y="341" text-anchor="middle" class="sub">citizenry</text>
+
+
+      <polygon points="506,404 511,200 593,200 598,404" fill="url(#colGrad)" stroke="#b3a784" stroke-width="0.8"></polygon>
+      <polygon points="584,200 593,200 598,404 589,404" fill="#000" opacity="0.06"></polygon>
+      <polygon points="511,200 502,188 602,188 593,200" fill="url(#stoneGrad)" stroke="#b3a784" stroke-width="0.8"></polygon>
+      <rect x="500" y="180" width="104" height="9" fill="url(#stoneGrad)" stroke="#b3a784" stroke-width="0.8"></rect>
+      <rect x="502" y="404" width="100" height="9" fill="url(#stoneGrad)" stroke="#b3a784" stroke-width="0.8"></rect>
+      <rect x="498" y="413" width="108" height="9" fill="url(#stoneGrad)" stroke="#b3a784" stroke-width="0.8"></rect>
+      <line x1="518" y1="204" x2="518" y2="400" stroke="#b9ab85" stroke-width="0.8" opacity="0.65"></line>
+      <line x1="535" y1="204" x2="535" y2="400" stroke="#b9ab85" stroke-width="0.8" opacity="0.65"></line>
+      <line x1="552" y1="204" x2="552" y2="400" stroke="#b9ab85" stroke-width="0.8" opacity="0.65"></line>
+      <line x1="569" y1="204" x2="569" y2="400" stroke="#b9ab85" stroke-width="0.8" opacity="0.65"></line>
+      <line x1="586" y1="204" x2="586" y2="400" stroke="#b9ab85" stroke-width="0.8" opacity="0.65"></line>
+
+      <text x="552" y="284" text-anchor="middle" class="lab">Civic</text>
+      <text x="552" y="301" text-anchor="middle" class="lab">participation</text>
+      <text x="552" y="326" text-anchor="middle" class="sub">deliberation</text>
+      <text x="552" y="341" text-anchor="middle" class="sub">&amp; engagement</text>
+
+
+  
+  <rect x="80" y="430" width="560" height="60" fill="url(#navGrad)"></rect>
+  <rect x="80" y="430" width="560" height="5" fill="#cb1e27"></rect>
+  <text x="360" y="461" text-anchor="middle" class="disp" font-size="15" font-weight="700" letter-spacing="2.5" fill="#f9e2a9">ELECTORAL SYSTEM REFORM</text>
+  <text x="360" y="479" text-anchor="middle" class="serif" font-style="italic" font-size="11.5" fill="#a4b6bc">the foundation — it determines who holds power</text>
+
+  
+  <rect x="72" y="490" width="576" height="17" fill="#d8cba6" stroke="#b3a784" stroke-width="0.6"></rect>
+  <rect x="54" y="507" width="612" height="17" fill="#e0d4b4" stroke="#b3a784" stroke-width="0.6"></rect>
+  <rect x="36" y="524" width="648" height="17" fill="#ece3cb" stroke="#b3a784" stroke-width="0.6"></rect>
+</svg>

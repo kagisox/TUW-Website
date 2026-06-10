@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Brand" name="Website — The Representation System" subtitle="Central concept: interactive representation funnel + levers" viewport="1300x900" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Representation System — The Unfinished Work</title>
+<meta name="description" content="Elections are a machine: laws, maps, money, and rules that turn a whole population into the few who hold power. See how it works — and where it can be repaired.">
+<link rel="icon" href="../assets/logo/favicon.svg">
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="../foundations.css">
+<link rel="stylesheet" href="site.css">
+<style>
+  .stage { position:relative; border-radius: var(--radius-md); color: var(--cream);
+    padding: 22px 24px; cursor: pointer; transition: filter var(--dur-fast); overflow:hidden; }
+  .stage:hover { filter: brightness(1.06); }
+  .stage__top { display:flex; align-items:baseline; gap:14px; }
+  .stage__num { font-family: var(--font-display); font-weight:800; font-size: clamp(1.6rem,3vw,2.2rem); line-height:1; }
+  .stage__name { font-family: var(--font-sans); font-weight:700; font-size:16px; }
+  .stage__role { margin-left:auto; font-family: var(--font-mono); font-size:12px; opacity:0.85; }
+  .stage__detail { font-family: var(--font-serif); font-size:15.5px; line-height:1.5; color: rgba(250,244,225,0.9);
+    max-height:0; overflow:hidden; transition: max-height var(--dur-slow) var(--ease-standard), margin var(--dur-slow); }
+  .stage.open .stage__detail { max-height:160px; margin-top:12px; }
+  .stage__hint { font-family: var(--font-sans); font-size:11px; letter-spacing:0.1em; text-transform:uppercase;
+    opacity:0.7; margin-top:8px; display:flex; align-items:center; gap:5px; }
+
+  .lever { background: var(--bg-elevated); border:1px solid var(--border); border-radius: var(--radius-md);
+    border-top: 3px solid var(--brick-600); padding: 24px; }
+  .lever h3 { margin:0 0 4px; }
+  .lever .prob { font-family: var(--font-serif); font-size:16px; line-height:1.5; color: var(--ink-soft); margin:8px 0 14px; }
+  .lever .fix { display:flex; gap:10px; align-items:flex-start; font-family: var(--font-sans); font-size:14px;
+    color: var(--navy-800); background: var(--steel-200); border-radius: var(--radius-sm); padding:10px 12px; }
+  .lever .fix b { color: var(--navy-900); }
+
+  .twocol { display:grid; grid-template-columns:1fr 1fr; gap:0; border:2px solid var(--ink); border-radius: var(--radius-md); overflow:hidden; }
+  .twocol > div { padding: 30px 28px; }
+  .twocol > div:first-child { border-right:2px solid var(--ink); }
+  @media (max-width:760px){ .twocol{ grid-template-columns:1fr } .twocol>div:first-child{ border-right:none; border-bottom:2px solid var(--ink);} }
+</style>
+</head>
+<body data-page="machine">
+
+<div id="site-nav"></div>
+
+<!-- HERO -->
+<section class="phero">
+  <i class="phero__bands" aria-hidden="true"><i style="background:var(--steel-400)"></i><i style="background:var(--brick-600)"></i><i style="background:var(--cream)"></i><i style="background:var(--steel-400)"></i><i style="background:var(--navy-700)"></i></i>
+  <div class="phero__inner">
+    <span class="eyebrow eyebrow--light">Our central concept</span>
+    <h1 class="h-xl on-dark" style="margin:18px 0 0; max-width:18ch;">The Representation System</h1>
+    <p class="lede" style="color:var(--sand); margin-top:20px;">An election is a machine. It takes in a whole
+      population and outputs the handful of people who govern. Learn its parts and you learn exactly where
+      representation leaks — and which bolts a community can tighten.</p>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="section">
+  <div class="wrap wrap--narrow reveal">
+    <p class="prose-serif" style="font-size:1.35rem; line-height:1.6;">
+      We don't talk about "the system" as something that happens <em>to</em> us. We talk about a
+      <strong>machine</strong> — designed, built, and adjustable. Every part was a choice someone made.
+      That means every part can be chosen again.</p>
+    <hr class="stars" style="margin:36px auto; width:140px;">
+    <p class="prose-serif">The machine has two halves. On one side, <strong>Participation</strong>: how a
+      population of 340 million becomes the votes that are actually counted. On the other,
+      <strong>Competition</strong>: which candidates are even allowed to be viable. What the two produce
+      together is <strong>representation</strong> — and on average, it's a winner chosen by about a fifth
+      of the people.</p>
+  </div>
+</section>
+
+<!-- THE FUNNEL (interactive) -->
+<section class="section" style="background:var(--navy-900);">
+  <div class="wrap on-dark">
+    <div class="reveal" style="max-width:680px; margin-bottom:38px;">
+      <span class="eyebrow eyebrow--light">The participation funnel</span>
+      <h2 class="h-lg on-dark" style="margin:14px 0 0;">Follow one vote down the machine.</h2>
+      <p class="lede" style="color:var(--sand); margin-top:14px;">Each stage filters the last. Tap any stage to
+        see the rules and barriers doing the filtering.</p>
+    </div>
+    <div class="reveal" style="display:flex; flex-direction:column; gap:8px;">
+
+      <div class="stage open" style="background:var(--steel-500);">
+        <div class="stage__top"><span class="stage__num">340M</span><span class="stage__name">Total population</span><span class="stage__role">everyone</span></div>
+        <div class="stage__detail">Every person the government represents — including children, non-citizens, and the disenfranchised. The whole point of the machine is to turn this into legitimate, accountable power.</div>
+      </div>
+      <div style="text-align:center;color:var(--steel-300)" data-icon="caret-down" data-size="22"></div>
+
+      <div class="stage" style="background:var(--steel-400); width:90%; color:var(--navy-950);">
+        <div class="stage__top"><span class="stage__num">235M</span><span class="stage__name">Eligible to vote</span><span class="stage__role" style="color:var(--navy-800)">−105M</span></div>
+        <div class="stage__hint" style="color:var(--navy-800)" data-icon="plus" data-size="13"><span>Who's filtered out here</span></div>
+        <div class="stage__detail" style="color:var(--navy-900)">Age, citizenship, residency, and felony-disenfranchisement laws set the eligible pool. Where you live changes the rules — and U.S. territories have no vote for president at all.</div>
+      </div>
+      <div style="text-align:center;color:var(--steel-300)" data-icon="caret-down" data-size="22"></div>
+
+      <div class="stage" style="background:var(--brick-700); width:72%;">
+        <div class="stage__top"><span class="stage__num">~158M</span><span class="stage__name">Registered</span><span class="stage__role">−77M</span></div>
+        <div class="stage__hint" data-icon="plus" data-size="13"><span>Who's filtered out here</span></div>
+        <div class="stage__detail">Registration deadlines, ID requirements, purges, and access gaps decide who can actually cast a ballot before the vote even begins.</div>
+      </div>
+      <div style="text-align:center;color:var(--steel-300)" data-icon="caret-down" data-size="22"></div>
+
+      <div class="stage" style="background:var(--brick-600); width:54%;">
+        <div class="stage__top"><span class="stage__num">Turnout</span><span class="stage__name">Who shows up</span><span class="stage__role">varies</span></div>
+        <div class="stage__hint" data-icon="plus" data-size="13"><span>What suppresses it</span></div>
+        <div class="stage__detail">Polling-place access, work schedules, mail rules, and — most of all — the sense that your vote won't matter in a safe district. Primaries decide most "safe" seats at a fraction of general turnout.</div>
+      </div>
+      <div style="text-align:center;color:var(--steel-300)" data-icon="caret-down" data-size="22"></div>
+
+      <div class="stage" style="background:var(--barn-900); width:34%;">
+        <div class="stage__top"><span class="stage__num">21%</span><span class="stage__name">Elects the winner</span></div>
+        <div class="stage__detail">After every filter, the average winner is chosen by roughly one in five of the people they'll represent. That's the machine's real output — and the number reform is built to change.</div>
+      </div>
+
+    </div>
+    <p style="font-family:var(--font-mono);font-size:12px;color:var(--steel-300);margin-top:20px;">Figures are illustrative national averages, rounded — used to show the shape of the funnel, not certify a specific election.</p>
+  </div>
+</section>
+
+<!-- TWO HALVES -->
+<section class="section">
+  <div class="wrap">
+    <div class="reveal" style="max-width:680px; margin-bottom:36px;">
+      <span class="eyebrow">Two halves of one machine</span>
+      <h2 class="h-lg" style="margin:14px 0 0;">Participation and Competition.</h2>
+    </div>
+    <div class="twocol reveal">
+      <div>
+        <span class="tag tag--navy">Participation</span>
+        <h3 class="h-md" style="margin:16px 0 8px;">Does every voice make it in?</h3>
+        <p class="prose-serif" style="font-size:1.05rem;">Enfranchisement laws, registration access, district maps, and turnout barriers decide whose preferences are counted at all. Gerrymandering and winner-take-all rules can make millions of votes effectively silent before a single ballot is cast.</p>
+      </div>
+      <div style="background:var(--bg-subtle);">
+        <span class="tag tag--red">Competition</span>
+        <h3 class="h-md" style="margin:16px 0 8px;">Is there a real choice?</h3>
+        <p class="prose-serif" style="font-size:1.05rem;">Ballot-access laws, closed primaries, debate rules, and the cost of running decide who's even viable. When money and party gatekeeping narrow the field to two pre-selected options, the "choice" was made long before November.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORIGINAL SCHEMATIC -->
+<section class="section--tight" style="background:var(--bg-subtle); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+  <div class="wrap reveal">
+    <div style="display:flex; gap:14px; align-items:baseline; flex-wrap:wrap; margin-bottom:20px;">
+      <span class="eyebrow">The full schematic</span>
+      <span style="font-family:var(--font-serif);font-style:italic;color:var(--ink-faint);">The whole machine on one page — funnels, levers, and outputs.</span>
+    </div>
+    <figure style="margin:0; border:3px solid var(--ink); background:var(--paper-white); padding:14px;">
+      <svg viewBox="0 0 1080 640" style="display:block;width:100%;height:auto;" role="img" aria-label="The representation process. A Participation funnel on the left (total population, eligible voters, structural disincentives, voting barriers, ending in voter turnout) and a Competition funnel on the right (candidate pool, financial viability, primary elections, ballot access rules, ending in final candidates) converge on the general election ballot. The ballot passes through a counting method to the winner, whose performance produces REPRESENTATION — the product of participation and competition — which constitutes the government. Feedback arrows run from government back into every gate of both funnels.">
+        <style>.mc{font-family:'Public Sans',Arial,sans-serif;font-weight:800}.ms{font-family:'EB Garamond',Georgia,serif}.mt{font-family:'Public Sans',Arial,sans-serif}</style>
+
+      <rect x="0" y="0" width="1080" height="640" fill="#fbf3dd"></rect>
+
+      <!-- REPRESENTATION zone: the whole ballot-to-government chain is representation -->
+      <rect x="338" y="84" width="404" height="526" rx="26" fill="#cb1e27" fill-opacity="0.06" stroke="#cb1e27" stroke-opacity="0.55" stroke-width="2"></rect>
+
+      <text class="mc" x="540" y="30" text-anchor="middle" font-size="24" letter-spacing="1.5" fill="#0d2330">THE REPRESENTATION PROCESS</text>
+      <text class="ms" x="540" y="50" text-anchor="middle" font-size="13" font-style="italic" fill="#6a7b84">aka the electoral system</text>
+
+      <text class="mc" x="40" y="66" text-anchor="start" font-size="17" fill="#09324c">PARTICIPATION</text>
+      <text class="mt" x="40" y="84" text-anchor="start" font-size="11.5" font-weight="600" fill="#36505c">Determines who actually shows up to vote.</text>
+
+      <text class="mc" x="1040" y="66" text-anchor="end" font-size="17" fill="#09324c">COMPETITION</text>
+      <text class="mt" x="1040" y="84" text-anchor="end" font-size="11.5" font-weight="600" fill="#36505c">Determines the choices on the ballot.</text>
+
+      <!-- left funnel: PARTICIPATION -->
+      <polygon points="40,95 143,111.3 143,278.7 40,295" fill="#15506f" stroke="#fbf3dd" stroke-width="2"></polygon>
+      <polygon points="143,111.3 246,127.5 246,262.5 143,278.7" fill="#1f6a8c" stroke="#fbf3dd" stroke-width="2"></polygon>
+      <polygon points="246,127.5 349,143.8 349,246.2 246,262.5" fill="#577680" stroke="#fbf3dd" stroke-width="2"></polygon>
+      <polygon points="349,143.8 452,160 452,230 349,246.2" fill="#cb1e27" stroke="#fbf3dd" stroke-width="2"></polygon>
+      <text class="mt" x="91" y="188" text-anchor="middle" font-size="25" font-weight="800" fill="#fdf8ec">340M</text>
+      <text class="mt" x="91" y="206" text-anchor="middle" font-size="9" font-weight="700" letter-spacing="0.3" fill="#cfe0e6">TOTAL POPULATION</text>
+      <text class="mt" x="194" y="188" text-anchor="middle" font-size="23" font-weight="800" fill="#fdf8ec">235M</text>
+      <text class="mt" x="194" y="206" text-anchor="middle" font-size="9" font-weight="700" letter-spacing="0.3" fill="#cfe0e6">ELIGIBLE TO VOTE</text>
+      <text class="mt" x="297" y="190" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fdf8ec">STRUCTURAL</text>
+      <text class="mt" x="297" y="207" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fdf8ec">DISINCENTIVES</text>
+      <text class="mt" x="400" y="190" text-anchor="middle" font-size="12" font-weight="800" fill="#fdf8ec">VOTING</text>
+      <text class="mt" x="400" y="207" text-anchor="middle" font-size="12" font-weight="800" fill="#fdf8ec">BARRIERS</text>
+
+      <!-- right funnel: COMPETITION -->
+      <polygon points="628,160 731,143.8 731,246.2 628,230" fill="#cb1e27" stroke="#fbf3dd" stroke-width="2"></polygon>
+      <polygon points="731,143.8 834,127.5 834,262.5 731,246.2" fill="#577680" stroke="#fbf3dd" stroke-width="2"></polygon>
+      <polygon points="834,127.5 937,111.3 937,278.7 834,262.5" fill="#1f6a8c" stroke="#fbf3dd" stroke-width="2"></polygon>
+      <polygon points="937,111.3 1040,95 1040,295 937,278.7" fill="#15506f" stroke="#fbf3dd" stroke-width="2"></polygon>
+      <text class="mt" x="679" y="190" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fdf8ec">BALLOT ACCESS</text>
+      <text class="mt" x="679" y="207" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fdf8ec">RULES</text>
+      <text class="mt" x="782" y="190" text-anchor="middle" font-size="13" font-weight="800" fill="#fdf8ec">PRIMARY</text>
+      <text class="mt" x="782" y="207" text-anchor="middle" font-size="13" font-weight="800" fill="#fdf8ec">ELECTIONS</text>
+      <text class="mt" x="885" y="190" text-anchor="middle" font-size="13" font-weight="800" fill="#fdf8ec">FINANCIAL</text>
+      <text class="mt" x="885" y="207" text-anchor="middle" font-size="13" font-weight="800" fill="#fdf8ec">VIABILITY</text>
+      <text class="mt" x="988" y="168" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fdf8ec">Republicans</text>
+      <text class="mt" x="988" y="184" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fdf8ec">Democrats</text>
+      <text class="mt" x="988" y="200" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fdf8ec">Third Parties</text>
+      <text class="mt" x="988" y="216" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fdf8ec">Independents</text>
+
+      <!-- funnel output bars -->
+      <rect x="454" y="120" width="24" height="150" rx="10" fill="#09324c"></rect>
+      <text class="mt" x="466" y="195" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="800" letter-spacing="1" fill="#f9e2a9" transform="rotate(-90 466 195)">VOTER TURNOUT</text>
+      <rect x="602" y="120" width="24" height="150" rx="10" fill="#09324c"></rect>
+      <text class="mt" x="614" y="195" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="800" letter-spacing="1" fill="#f9e2a9" transform="rotate(-90 614 195)">FINAL CANDIDATES</text>
+
+      <!-- general election ballot -->
+      <rect x="480" y="95" width="120" height="175" rx="9" fill="#fdf8ec" stroke="#d8cfb2" stroke-width="1.5"></rect>
+      <rect x="482" y="99" width="116" height="60" rx="6" fill="#09324c"></rect>
+      <text class="mt" x="540" y="118" text-anchor="middle" font-size="13" font-weight="800" letter-spacing="0.4" fill="#f9e2a9">GENERAL</text>
+      <text class="mt" x="540" y="135" text-anchor="middle" font-size="13" font-weight="800" letter-spacing="0.4" fill="#f9e2a9">ELECTION</text>
+      <text class="mt" x="540" y="152" text-anchor="middle" font-size="13" font-weight="800" letter-spacing="0.4" fill="#f9e2a9">BALLOT</text>
+      <g fill="none" stroke="#36505c" stroke-width="1.4">
+        <rect x="494" y="178" width="12" height="12" rx="2"></rect>
+        <rect x="494" y="206" width="12" height="12" rx="2"></rect>
+        <rect x="494" y="234" width="12" height="12" rx="2"></rect>
+      </g>
+      <rect x="494" y="206" width="12" height="12" rx="2" fill="#cb1e27"></rect>
+      <path d="M496.5,212 l2.5,2.5 l4,-5" fill="none" stroke="#fdf8ec" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+      <g fill="#c1c1a5">
+        <rect x="514" y="182" width="74" height="3.5" rx="1.75"></rect>
+        <rect x="514" y="210" width="74" height="3.5" rx="1.75"></rect>
+        <rect x="514" y="238" width="74" height="3.5" rx="1.75"></rect>
+      </g>
+
+      <!-- ballot -> counting -->
+      <polygon points="532,279 548,279 540,291" fill="#cb1e27"></polygon>
+      <rect x="405" y="300" width="270" height="50" rx="9" fill="#f9e2a9" stroke="#d8cfb2" stroke-width="1.5"></rect>
+      <text class="mt" x="540" y="320" text-anchor="middle" font-size="13" font-weight="800" letter-spacing="1.2" fill="#cb1e27">COUNTING METHOD</text>
+      <text class="ms" x="540" y="339" text-anchor="middle" font-size="13.5" fill="#0d2330">Plurality · RCV · Approval · STAR</text>
+
+      <!-- counting -> winner -->
+      <polygon points="532,388 548,388 540,400" fill="#cb1e27"></polygon>
+      <rect x="452" y="420" width="176" height="58" rx="11" fill="#09324c" stroke="#cb1e27" stroke-width="2"></rect>
+      <text class="mt" x="540" y="444" text-anchor="middle" font-size="12" font-weight="800" letter-spacing="2.5" fill="#f9e2a9">THE WINNER</text>
+      <text class="ms" x="540" y="464" text-anchor="middle" font-size="13.5" fill="#a4b6bc">takes office</text>
+
+      <!-- winner -> government -->
+      <polygon points="532,516 548,516 540,528" fill="#cb1e27"></polygon>
+      <rect x="370" y="544" width="340" height="58" rx="11" fill="#15506f"></rect>
+      <text class="mc" x="540" y="569" text-anchor="middle" font-size="16" letter-spacing="2" fill="#f9e2a9">GOVERNMENT</text>
+      <text class="mt" x="540" y="589" text-anchor="middle" font-size="12" font-weight="600" letter-spacing="0.3" fill="#a4b6bc">Electoral Policies, Norms and Laws</text>
+      <!-- the whole chain, labelled -->
+      <text class="mc" x="354" y="347" text-anchor="middle" font-size="17" letter-spacing="3" fill="#cb1e27" transform="rotate(-90 354 347)">REPRESENTATION</text>
+
+      <!-- feedback arrows: government sets every gate -->
+      <g stroke="#cb1e27" stroke-width="2.6" fill="none" opacity="1" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M372,546 L194,300 V272"></path>
+        <path d="M372,546 L297,300 V256"></path>
+        <path d="M372,546 L400,300 V240"></path>
+        <path d="M708,546 L679,300 V240"></path>
+        <path d="M708,546 L782,300 V256"></path>
+        <path d="M708,546 L885,300 V272"></path>
+      </g>
+      <g fill="#cb1e27">
+        <polygon points="188,272 200,272 194,262"></polygon>
+        <polygon points="291,256 303,256 297,246"></polygon>
+        <polygon points="394,240 406,240 400,230"></polygon>
+        <polygon points="673,240 685,240 679,230"></polygon>
+        <polygon points="776,256 788,256 782,246"></polygon>
+        <polygon points="879,272 891,272 885,262"></polygon>
+      </g>
+      <line x1="14" y1="627" x2="46" y2="627" stroke="#cb1e27" stroke-width="2.6"></line>
+      <text class="mt" x="52" y="631" font-size="10" font-weight="700" fill="#36505c">Feedback — government sets every gate that follows, by action or inaction</text>
+    </svg>
+    </figure>
+  </div>
+</section>
+
+<!-- LEVERS / WHAT REFORM CHANGES -->
+<section class="section">
+  <div class="wrap">
+    <div class="reveal" style="max-width:680px; margin-bottom:40px;">
+      <span class="eyebrow">The levers</span>
+      <h2 class="h-lg" style="margin:14px 0 0;">Four parts a community can actually move.</h2>
+      <p class="lede" style="margin-top:14px;">Reform isn't abstract. Each of these is a specific, winnable change — and each one lets more people back into the room.</p>
+    </div>
+    <div class="grid grid-2 reveal">
+      <div class="lever">
+        <div style="color:var(--brick-600);margin-bottom:12px" data-icon="scales" data-size="32"></div>
+        <h3 class="h-md" style="font-size:20px;">District maps</h3>
+        <p class="prob">When mapmakers pick their voters, safe seats lock out competition for a decade.</p>
+        <div class="fix"><span data-icon="check-circle" data-size="18"></span><span><b>Independent redistricting commissions</b> take the pen out of partisan hands.</span></div>
+      </div>
+      <div class="lever">
+        <div style="color:var(--brick-600);margin-bottom:12px" data-icon="check-square" data-size="32"></div>
+        <h3 class="h-md" style="font-size:20px;">Primaries</h3>
+        <p class="prob">Closed, low-turnout primaries hand the real decision to a narrow few.</p>
+        <div class="fix"><span data-icon="check-circle" data-size="18"></span><span><b>Open &amp; nonpartisan primaries</b> let every voter help choose the finalists.</span></div>
+      </div>
+      <div class="lever">
+        <div style="color:var(--brick-600);margin-bottom:12px" data-icon="sliders" data-size="32"></div>
+        <h3 class="h-md" style="font-size:20px;">How votes are counted</h3>
+        <p class="prob">Plurality voting can crown a winner a majority actively opposed.</p>
+        <div class="fix"><span data-icon="check-circle" data-size="18"></span><span><b>Ranked-choice &amp; approval voting</b> reward broad support, not the loudest base.</span></div>
+      </div>
+      <div class="lever">
+        <div style="color:var(--brick-600);margin-bottom:12px" data-icon="bank" data-size="32"></div>
+        <h3 class="h-md" style="font-size:20px;">Money &amp; the megaphone</h3>
+        <p class="prob">A few large donors can decide which voices voters ever hear.</p>
+        <div class="fix"><span data-icon="check-circle" data-size="18"></span><span><b>Small-donor matching &amp; transparency</b> widen who can be heard.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="background:var(--navy-950); color:var(--cream);">
+  <div class="wrap" style="padding:78px 32px; text-align:center;">
+    <h2 class="h-display" style="color:var(--cream); font-size:clamp(2rem,4.4vw,3rem);">Now you can see the machine.<br>Come help repair it.</h2>
+    <div class="btn-row" style="justify-content:center; margin-top:28px;">
+      <a class="btn btn--stamp btn--lg" href="gatherings.html">Find a gathering</a>
+      <a class="btn btn--outline btn--lg" href="resources.html" style="color:var(--cream);border-color:var(--steel-400);">Get the explainers</a>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="icons.js"></script>
+<script src="chrome.js"></script>
+<script>
+  document.querySelectorAll('.stage').forEach(function(s){
+    s.addEventListener('click', function(){ s.classList.toggle('open'); });
+  });
+</script>
+</body>
+</html>

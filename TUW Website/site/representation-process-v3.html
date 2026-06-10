@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Representation Process — Participation × Competition</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;background:#f3ead0;}
+  body{font-family:'Public Sans',system-ui,sans-serif;color:#0d2330;
+    display:flex;flex-direction:column;align-items:center;min-height:100vh;padding:40px 20px 64px;}
+  .frame{width:min(1040px,100%);background:#fbf3dd;border:3px solid #0d2330;
+    box-shadow:0 18px 50px rgba(13,35,48,.18);}
+  .eyebrow{width:min(1040px,100%);font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+    color:#cb1e27;margin:0 0 10px;}
+  figcaption{width:min(1040px,100%);margin-top:18px;font-family:'EB Garamond',Georgia,serif;
+    font-size:18px;line-height:1.5;color:#3a3326;}
+  figcaption b{color:#cb1e27;}
+  svg{display:block;width:100%;height:auto;}
+  .mc{font-family:'Public Sans',Arial,sans-serif;font-weight:800;}
+  .ms{font-family:'EB Garamond',Georgia,serif;}
+  .mt{font-family:'Public Sans',Arial,sans-serif;}
+</style>
+</head>
+<body>
+  <p class="eyebrow">The electoral system, reframed</p>
+  <figure class="frame" style="margin:0;">
+    <svg viewBox="0 0 1080 640" role="img" aria-label="The representation process. A Participation funnel on the left (total population, eligible voters, structural disincentives, voting barriers, ending in voter turnout) and a Competition funnel on the right (candidate pool, financial viability, primary elections, ballot access rules, ending in final candidates) converge on the general election ballot. The ballot passes through a counting method to the winner, whose performance produces REPRESENTATION — the product of participation and competition — which constitutes the government. Feedback arrows run from government back into every gate of both funnels.">
+
+      <rect x="0" y="0" width="1080" height="640" fill="#fbf3dd"></rect>
+
+      <!-- REPRESENTATION zone: the whole ballot-to-government chain is representation -->
+      <rect x="338" y="84" width="404" height="526" rx="26" fill="#cb1e27" fill-opacity="0.06" stroke="#cb1e27" stroke-opacity="0.55" stroke-width="2"></rect>
+
+      <text class="mc" x="540" y="30" text-anchor="middle" font-size="24" letter-spacing="1.5" fill="#0d2330">THE REPRESENTATION PROCESS</text>
+      <text class="ms" x="540" y="50" text-anchor="middle" font-size="13" font-style="italic" fill="#6a7b84">aka the electoral system</text>
+
+      <text class="mc" x="40" y="66" text-anchor="start" font-size="17" fill="#09324c">PARTICIPATION</text>
+      <text class="mt" x="40" y="84" text-anchor="start" font-size="11.5" font-weight="600" fill="#36505c">Determines who actually shows up to vote.</text>
+
+      <text class="mc" x="1040" y="66" text-anchor="end" font-size="17" fill="#09324c">COMPETITION</text>
+      <text class="mt" x="1040" y="84" text-anchor="end" font-size="11.5" font-weight="600" fill="#36505c">Determines the choices on the ballot.</text>
+
+      <!-- left funnel: PARTICIPATION -->
+      <polygon points="40,95 143,111.3 143,278.7 40,295" fill="#15506f" stroke="#fbf3dd" stroke-width="2"></polygon>
+      <polygon points="143,111.3 246,127.5 246,262.5 143,278.7" fill="#1f6a8c" stroke="#fbf3dd" stroke-width="2"></polygon>
+      <polygon points="246,127.5 349,143.8 349,246.2 246,262.5" fill="#577680" stroke="#fbf3dd" stroke-width="2"></polygon>
+      <polygon points="349,143.8 452,160 452,230 349,246.2" fill="#cb1e27" stroke="#fbf3dd" stroke-width="2"></polygon>
+      <text class="mt" x="91" y="188" text-anchor="middle" font-size="25" font-weight="800" fill="#fdf8ec">340M</text>
+      <text class="mt" x="91" y="206" text-anchor="middle" font-size="9" font-weight="700" letter-spacing="0.3" fill="#cfe0e6">TOTAL POPULATION</text>
+      <text class="mt" x="194" y="188" text-anchor="middle" font-size="23" font-weight="800" fill="#fdf8ec">235M</text>
+      <text class="mt" x="194" y="206" text-anchor="middle" font-size="9" font-weight="700" letter-spacing="0.3" fill="#cfe0e6">ELIGIBLE TO VOTE</text>
+      <text class="mt" x="297" y="190" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fdf8ec">STRUCTURAL</text>
+      <text class="mt" x="297" y="207" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fdf8ec">DISINCENTIVES</text>
+      <text class="mt" x="400" y="190" text-anchor="middle" font-size="12" font-weight="800" fill="#fdf8ec">VOTING</text>
+      <text class="mt" x="400" y="207" text-anchor="middle" font-size="12" font-weight="800" fill="#fdf8ec">BARRIERS</text>
+
+      <!-- right funnel: COMPETITION -->
+      <polygon points="628,160 731,143.8 731,246.2 628,230" fill="#cb1e27" stroke="#fbf3dd" stroke-width="2"></polygon>
+      <polygon points="731,143.8 834,127.5 834,262.5 731,246.2" fill="#577680" stroke="#fbf3dd" stroke-width="2"></polygon>
+      <polygon points="834,127.5 937,111.3 937,278.7 834,262.5" fill="#1f6a8c" stroke="#fbf3dd" stroke-width="2"></polygon>
+      <polygon points="937,111.3 1040,95 1040,295 937,278.7" fill="#15506f" stroke="#fbf3dd" stroke-width="2"></polygon>
+      <text class="mt" x="679" y="190" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fdf8ec">BALLOT ACCESS</text>
+      <text class="mt" x="679" y="207" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fdf8ec">RULES</text>
+      <text class="mt" x="782" y="190" text-anchor="middle" font-size="13" font-weight="800" fill="#fdf8ec">PRIMARY</text>
+      <text class="mt" x="782" y="207" text-anchor="middle" font-size="13" font-weight="800" fill="#fdf8ec">ELECTIONS</text>
+      <text class="mt" x="885" y="190" text-anchor="middle" font-size="13" font-weight="800" fill="#fdf8ec">FINANCIAL</text>
+      <text class="mt" x="885" y="207" text-anchor="middle" font-size="13" font-weight="800" fill="#fdf8ec">VIABILITY</text>
+      <text class="mt" x="988" y="168" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fdf8ec">Republicans</text>
+      <text class="mt" x="988" y="184" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fdf8ec">Democrats</text>
+      <text class="mt" x="988" y="200" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fdf8ec">Third Parties</text>
+      <text class="mt" x="988" y="216" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fdf8ec">Independents</text>
+
+      <!-- funnel output bars -->
+      <rect x="454" y="120" width="24" height="150" rx="10" fill="#09324c"></rect>
+      <text class="mt" x="466" y="195" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="800" letter-spacing="1" fill="#f9e2a9" transform="rotate(-90 466 195)">VOTER TURNOUT</text>
+      <rect x="602" y="120" width="24" height="150" rx="10" fill="#09324c"></rect>
+      <text class="mt" x="614" y="195" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="800" letter-spacing="1" fill="#f9e2a9" transform="rotate(-90 614 195)">FINAL CANDIDATES</text>
+
+      <!-- general election ballot -->
+      <rect x="480" y="95" width="120" height="175" rx="9" fill="#fdf8ec" stroke="#d8cfb2" stroke-width="1.5"></rect>
+      <rect x="482" y="99" width="116" height="60" rx="6" fill="#09324c"></rect>
+      <text class="mt" x="540" y="118" text-anchor="middle" font-size="13" font-weight="800" letter-spacing="0.4" fill="#f9e2a9">GENERAL</text>
+      <text class="mt" x="540" y="135" text-anchor="middle" font-size="13" font-weight="800" letter-spacing="0.4" fill="#f9e2a9">ELECTION</text>
+      <text class="mt" x="540" y="152" text-anchor="middle" font-size="13" font-weight="800" letter-spacing="0.4" fill="#f9e2a9">BALLOT</text>
+      <g fill="none" stroke="#36505c" stroke-width="1.4">
+        <rect x="494" y="178" width="12" height="12" rx="2"></rect>
+        <rect x="494" y="206" width="12" height="12" rx="2"></rect>
+        <rect x="494" y="234" width="12" height="12" rx="2"></rect>
+      </g>
+      <rect x="494" y="206" width="12" height="12" rx="2" fill="#cb1e27"></rect>
+      <path d="M496.5,212 l2.5,2.5 l4,-5" fill="none" stroke="#fdf8ec" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+      <g fill="#c1c1a5">
+        <rect x="514" y="182" width="74" height="3.5" rx="1.75"></rect>
+        <rect x="514" y="210" width="74" height="3.5" rx="1.75"></rect>
+        <rect x="514" y="238" width="74" height="3.5" rx="1.75"></rect>
+      </g>
+
+      <!-- ballot -> counting -->
+      <polygon points="532,279 548,279 540,291" fill="#cb1e27"></polygon>
+      <rect x="405" y="300" width="270" height="50" rx="9" fill="#f9e2a9" stroke="#d8cfb2" stroke-width="1.5"></rect>
+      <text class="mt" x="540" y="320" text-anchor="middle" font-size="13" font-weight="800" letter-spacing="1.2" fill="#cb1e27">COUNTING METHOD</text>
+      <text class="ms" x="540" y="339" text-anchor="middle" font-size="13.5" fill="#0d2330">Plurality · RCV · Approval · STAR</text>
+
+      <!-- counting -> winner -->
+      <polygon points="532,388 548,388 540,400" fill="#cb1e27"></polygon>
+      <rect x="452" y="420" width="176" height="58" rx="11" fill="#09324c" stroke="#cb1e27" stroke-width="2"></rect>
+      <text class="mt" x="540" y="444" text-anchor="middle" font-size="12" font-weight="800" letter-spacing="2.5" fill="#f9e2a9">THE WINNER</text>
+      <text class="ms" x="540" y="464" text-anchor="middle" font-size="13.5" fill="#a4b6bc">takes office</text>
+
+      <!-- winner -> government -->
+      <polygon points="532,516 548,516 540,528" fill="#cb1e27"></polygon>
+      <rect x="370" y="544" width="340" height="58" rx="11" fill="#15506f"></rect>
+      <text class="mc" x="540" y="569" text-anchor="middle" font-size="16" letter-spacing="2" fill="#f9e2a9">GOVERNMENT</text>
+      <text class="mt" x="540" y="589" text-anchor="middle" font-size="12" font-weight="600" letter-spacing="0.3" fill="#a4b6bc">Electoral Policies, Norms and Laws</text>
+      <!-- the whole chain, labelled -->
+      <text class="mc" x="354" y="347" text-anchor="middle" font-size="17" letter-spacing="3" fill="#cb1e27" transform="rotate(-90 354 347)">REPRESENTATION</text>
+
+      <!-- feedback arrows: government sets every gate -->
+      <g stroke="#cb1e27" stroke-width="2.6" fill="none" opacity="1" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M372,546 L194,300 V272"></path>
+        <path d="M372,546 L297,300 V256"></path>
+        <path d="M372,546 L400,300 V240"></path>
+        <path d="M708,546 L679,300 V240"></path>
+        <path d="M708,546 L782,300 V256"></path>
+        <path d="M708,546 L885,300 V272"></path>
+      </g>
+      <g fill="#cb1e27">
+        <polygon points="188,272 200,272 194,262"></polygon>
+        <polygon points="291,256 303,256 297,246"></polygon>
+        <polygon points="394,240 406,240 400,230"></polygon>
+        <polygon points="673,240 685,240 679,230"></polygon>
+        <polygon points="776,256 788,256 782,246"></polygon>
+        <polygon points="879,272 891,272 885,262"></polygon>
+      </g>
+      <line x1="14" y1="627" x2="46" y2="627" stroke="#cb1e27" stroke-width="2.6"></line>
+      <text class="mt" x="52" y="631" font-size="10" font-weight="700" fill="#36505c">Feedback — government sets every gate that follows, by action or inaction</text>
+    </svg>
+  </figure>
+  <figcaption>
+    Two funnels feed one outcome. <b>Participation</b> decides who actually casts a ballot; <b>Competition</b> decides what choices exist to vote for.
+    Everything they set in motion — from the ballot, through the count, to the winner and the government that results — is <b>Representation</b>, only ever as faithful as the narrowest gate in either funnel allows.
+  </figcaption>
+</body>
+</html>
